@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大相撲を楽しもう｜はじめての方へ、やさしく解説</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root{
+  --sumi:        #070A0F;   /* 墨 */
+  --sumi-2:      #0E141D;   /* 藍墨 */
+  --sumi-3:      #16202C;
+  --kinari:      #EDE6D8;   /* 生成り */
+  --kinari-dim:  #BFB6A4;
+  --kin:         #C08B3E;   /* 金茶 */
+  --kin-lt:      #E3C489;
+  --hi:          #A6272C;   /* 緋（落款） */
+  --suna:        #C9A57A;   /* 土俵の砂 */
+  --rule:        rgba(224,201,150,.20);
+  --rule-soft:   rgba(224,201,150,.10);
+
+  --header-h: 76px;
+  --gut: clamp(20px, 5vw, 72px);
+  --maxw: 1240px;
+
+  --mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --gothic: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  background:var(--sumi);
+  color:var(--kinari);
+  font-family:var(--gothic);
+  font-weight:400;
+  line-height:1.9;
+  letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+:focus-visible{ outline:2px solid var(--kin-lt); outline-offset:3px; }
+
+/* 紙・フィルムの粒子感（のっぺりしたCG感を消す） */
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:90;
+  opacity:.055; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+/* ============================================================
+   相撲字（風）の見出し
+   太く、隙間を詰めた「客が入るように」の書体感を明朝で近似
+   ============================================================ */
+.sumoji{
+  font-family:var(--mincho);
+  font-weight:800;
+  letter-spacing:-.04em;
+  -webkit-text-stroke:.045em currentColor;
+  paint-order:stroke fill;
+  text-shadow:0 .04em .12em rgba(0,0,0,.55);
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.header{
+  position:absolute; inset:0 0 auto; z-index:40;
+  height:var(--header-h);
+  display:flex; align-items:center; gap:24px;
+  padding:0 var(--gut);
+  border-bottom:1px solid var(--rule-soft);
+  background:linear-gradient(180deg, rgba(6,9,14,.72), rgba(6,9,14,0));
+}
+.brand{ display:flex; align-items:center; gap:12px; }
+.brand__mark{ width:34px; height:34px; flex:none; }
+.brand__name{
+  font-family:var(--mincho); font-weight:700; font-size:19px;
+  letter-spacing:.06em; line-height:1.2;
+}
+.brand__note{
+  display:block; margin-top:3px;
+  font-size:10.5px; font-weight:400; letter-spacing:.14em;
+  color:var(--kinari-dim); font-family:var(--gothic);
+}
+.nav{ margin-left:auto; display:flex; align-items:center; gap:34px; }
+.nav a{
+  position:relative; font-size:13.5px; letter-spacing:.09em; color:#DCD5C6;
+  padding:6px 0; transition:color .25s;
+}
+.nav a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--kin); transform:scaleX(0); transform-origin:left;
+  transition:transform .3s ease;
+}
+.nav a:hover{ color:var(--kin-lt); }
+.nav a:hover::after{ transform:scaleX(1); }
+
+.burger{ display:none; margin-left:auto; width:40px; height:40px; }
+.burger span{ display:block; height:1.5px; background:var(--kinari); margin:7px 0; transition:.3s; }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:clamp(560px, 84vh, 780px);
+  display:flex; align-items:center;
+  background:var(--sumi);
+}
+.hero__media{ position:absolute; inset:0; z-index:-2; }
+.hero__media img{
+  width:100%; height:100%; object-fit:cover; object-position:78% 52%;
+  filter:saturate(.88) contrast(1.04);
+}
+.hero__scrim{
+  position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(96deg, rgba(6,9,14,.96) 0%, rgba(6,9,14,.9) 26%, rgba(7,10,15,.5) 52%, rgba(7,10,15,.18) 70%, rgba(7,10,15,.72) 100%),
+    linear-gradient(180deg, rgba(6,9,14,.55) 0%, transparent 22%, transparent 62%, rgba(6,9,14,.9) 100%);
+}
+
+.hero__inner{
+  width:100%; max-width:var(--maxw); margin:0 auto;
+  padding:calc(var(--header-h) + 40px) var(--gut) 64px;
+}
+.hero__copy{ max-width:47ch; }
+
+.eyebrow{
+  display:flex; align-items:center; gap:14px;
+  font-size:12.5px; letter-spacing:.2em; color:var(--suna); margin:0 0 22px;
+}
+.eyebrow::before{
+  content:""; width:42px; height:1px; background:var(--kin); opacity:.8;
+}
+
+.hero h1{
+  margin:0 0 26px;
+  font-family:var(--mincho); font-weight:700;
+  font-size:clamp(27px, 4.1vw, 55px);
+  line-height:1.46; letter-spacing:.035em; white-space:nowrap;
+  text-shadow:0 2px 24px rgba(0,0,0,.6);
+}
+.hero h1 .l1{ display:block; font-size:.82em; color:#E7E0D2; }
+
+.hero__lead{
+  margin:0; max-width:33ch;
+  font-size:clamp(13.5px, 1.1vw, 15px);
+  line-height:2.15; color:#CFC8B9;
+}
+
+/* 右端の縦組み帯 */
+.hero__band{
+  position:absolute; top:0; bottom:0; right:0; z-index:1;
+  width:clamp(96px, 13vw, 186px);
+  display:flex; align-items:center; justify-content:center; gap:clamp(14px,1.6vw,26px);
+  padding:var(--header-h) 0 40px;
+  flex-direction:row-reverse;
+  border-left:1px solid var(--rule);
+  background:linear-gradient(90deg, rgba(5,8,12,0) 0%, rgba(5,8,12,.7) 30%, rgba(5,8,12,.93) 72%);
+}
+.hero__band p{
+  display:flex; flex-direction:column; align-items:center; line-height:1;
+}
+.hero__band .band-sub{
+  margin:0; font-family:var(--mincho); font-size:clamp(12px,1.05vw,14px);
+  color:#BDB29C; gap:.62em;
+}
+.hero__band .band-sub .pt{ height:.42em; transform:translate(.44em,-.44em); }
+.hero__band .band-main{
+  margin:0; font-size:clamp(46px, 6.2vw, 84px);
+  color:#E9DCBE; gap:.05em;   /* 相撲字は字間を詰める */
+}
+
+/* ============================================================
+   導線（番付の木札をイメージした縦長パネル）
+   ============================================================ */
+.gateway{
+  position:relative; z-index:2;
+  max-width:var(--maxw); margin:0 auto;
+  padding:0 var(--gut) clamp(40px,5vw,64px);
+  margin-top:clamp(-56px,-4vw,-40px);
+}
+.gateway__list{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  list-style:none; margin:0; padding:0;
+}
+.gateway__list > li{ display:flex; }
+.card{
+  position:relative; flex:1; display:flex; align-items:center; gap:14px;
+  padding:20px 18px; min-height:86px;
+  background:linear-gradient(160deg, rgba(22,32,44,.96), rgba(12,18,26,.96));
+  border:1px solid var(--rule); border-radius:3px;
+  transition:border-color .3s, background .3s, transform .3s;
+}
+.card::before{
+  content:""; position:absolute; left:0; top:0; width:100%; height:2px;
+  background:linear-gradient(90deg, var(--kin), rgba(192,139,62,0));
+  opacity:.65;
+}
+.card:hover{ border-color:rgba(224,201,150,.5); transform:translateY(-2px); }
+.card__icon{ width:40px; height:40px; flex:none; color:var(--suna); }
+.card__label{
+  font-family:var(--mincho); font-weight:700; font-size:15px;
+  letter-spacing:.06em; line-height:1.5;
+}
+.card__arrow{ margin-left:auto; width:18px; height:18px; color:var(--kin-lt); transition:transform .3s; }
+.card:hover .card__arrow{ transform:translateX(4px); }
+
+/* ============================================================
+   Load sequence（1回だけの演出）
+   ============================================================ */
+@media (prefers-reduced-motion:no-preference){
+  .rise{ opacity:0; transform:translateY(14px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .rise:nth-of-type(1){ animation-delay:.05s }
+  .hero h1{ animation-delay:.18s }
+  .hero__lead{ animation-delay:.3s }
+  .hero__band{ opacity:0; animation:fade 1.4s ease .5s forwards; }
+  @keyframes rise{ to{ opacity:1; transform:none } }
+  @keyframes fade{ to{ opacity:1 } }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1024px){
+  .gateway__list{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:820px){
+  :root{ --header-h:64px; }
+  .nav{ display:none; }
+  .burger{ display:block; }
+  /* SPは写真を上部の帯として見せ、下は墨地に落として本文を読ませる */
+  .hero{ min-height:auto; }
+  .hero__media{ top:var(--header-h); bottom:auto; height:46vh; }
+  .hero__media img{ object-position:98% 50%; }
+  .hero__media::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg,
+      rgba(6,9,14,.2) 0%, rgba(6,9,14,0) 22%, rgba(6,9,14,.18) 48%,
+      rgba(7,10,15,.88) 84%, #070A0F 100%);
+  }
+  .hero__scrim{ background:none; }
+  .hero__inner{ padding:calc(var(--header-h) + 46vh - 46px) var(--gut) 40px; }
+  .hero__copy{ max-width:none; }
+  .hero__lead{ max-width:none; font-size:13px; line-height:2.05; }
+  .hero__band{ display:none; }
+  .gateway{ margin-top:-24px; }
+  .gateway__list{ grid-template-columns:1fr; gap:10px; }
+  .card{ padding:15px 16px; }
+  .card__icon{ width:32px; height:32px; }
+  .card__label{ font-size:14.5px; }
+}
+
+/* モバイルメニュー */
+.drawer{
+  position:fixed; inset:0; z-index:60; display:none;
+  background:rgba(7,10,15,.97); padding:calc(var(--header-h) + 24px) var(--gut) 40px;
+}
+.drawer.is-open{ display:block; }
+.drawer a{
+  display:block; padding:18px 0; border-bottom:1px solid var(--rule-soft);
+  font-family:var(--mincho); font-size:17px; letter-spacing:.08em;
+}
+.drawer__close{ position:absolute; top:12px; right:calc(var(--gut) - 8px); width:44px; height:44px; font-size:22px; }
+
+/* ============================================================
+   番付ブロック
+   ============================================================ */
+.banzuke{
+  position:relative; isolation:isolate;
+  background:#E9DFC9;
+  color:#231F18;
+  padding:clamp(132px,15vw,200px) 0 clamp(58px,7.5vw,104px);
+}
+.banzuke__paper{
+  position:absolute; left:0; right:0; top:0; z-index:-2; overflow:hidden;
+  height:clamp(104px,13vw,168px);
+}
+.banzuke__paper img{ width:100%; height:100%; object-fit:cover; object-position:50% 62%; }
+.banzuke__paper::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,
+    rgba(7,10,15,.82) 0%, rgba(7,10,15,.22) 40%, rgba(233,223,201,.45) 80%, #E9DFC9 100%);
+}
+/* 和紙の繊維 */
+.banzuke::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  opacity:.5; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.6' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0.12 0'/></filter><rect width='240' height='240' filter='url(%23f)'/></svg>");
+}
+.banzuke__inner{ position:relative; }
+.banzuke__inner{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); }
+
+.sec-head{ display:flex; align-items:center; gap:14px; margin:0 0 clamp(26px,3.4vw,44px); }
+.sec-head svg{ width:34px; height:34px; flex:none; }
+.sec-head h2{
+  margin:0; font-family:var(--mincho); font-weight:700;
+  font-size:clamp(23px,2.9vw,34px); letter-spacing:.06em; line-height:1.3;
+}
+.sec-head h2 small{ font-size:.5em; font-weight:500; letter-spacing:.04em; color:#5E5648; }
+
+.banzuke__grid{
+  display:grid; gap:clamp(28px,3.4vw,48px);
+  grid-template-columns:minmax(225px,.9fr) 1.5fr minmax(185px,.78fr);
+  align-items:start;
+}
+
+.lede{ margin:0 0 26px; font-size:14.5px; line-height:2.1; color:#332E25; max-width:32ch; }
+.check{
+  margin:0; padding:20px 20px 18px; background:rgba(255,252,243,.62);
+  border:1px solid rgba(60,48,28,.18); border-radius:2px;
+}
+.check__title{
+  display:flex; align-items:center; gap:8px; margin:0 0 12px;
+  font-family:var(--mincho); font-weight:700; font-size:15px; letter-spacing:.05em; color:#8A6A22;
+}
+.check__title svg{ width:17px; height:17px; }
+.check dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:9px 12px; }
+.check dt{
+  font-family:var(--mincho); font-weight:700; font-size:13.5px; letter-spacing:.04em;
+  white-space:nowrap; color:#231F18;
+}
+.check dd{ margin:0; font-size:12.5px; line-height:1.75; color:#4A4335; }
+.check dt::after{ content:"…"; margin-left:6px; color:#9A8E76; }
+
+/* --- ピラミッド --- */
+.pyramid{
+  display:grid; align-items:stretch;
+  grid-template-columns:minmax(0,auto) minmax(200px,1fr) auto;
+  grid-template-rows:repeat(10, clamp(32px,3.4vw,40px));
+  column-gap:clamp(8px,1.2vw,16px);
+}
+.pyramid__stack{
+  grid-column:2; grid-row:1/-1; margin:0; padding:0; list-style:none;
+  display:grid; grid-template-rows:repeat(10,1fr);
+  clip-path:polygon(29% 0, 71% 0, 100% 100%, 0 100%);
+}
+.pyramid__stack li{
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mincho); font-weight:700;
+  font-size:clamp(12.5px,1.25vw,15px); letter-spacing:.08em;
+  border-bottom:1px solid rgba(255,255,255,.28);
+}
+.pyramid__stack li:last-child{ border-bottom:0; }
+.r1{ background:#9C2B25; color:#F6EEDE; }
+.r2{ background:#AE4A2A; color:#F6EEDE; }
+.r3{ background:#BB7130; color:#F8F1E1; }
+.r4{ background:#C79B41; color:#2A2113; }
+.r5{ background:#B9A55C; color:#2A2113; }
+.r6{ background:#2F5470; color:#EFE8DA; }
+.r7{ background:#4E7085; color:#EFE8DA; }
+.r8{ background:#79878C; color:#F2EEE5; }
+.r9{ background:#9AA29F; color:#26241F; }
+.r10{ background:#B7B9B0; color:#26241F; }
+
+/* 左の注記 */
+.note{
+  grid-column:1; display:flex; align-items:center; justify-content:flex-end;
+  font-size:11.5px; line-height:1.75; color:#4A4335;
+}
+.note span{
+  display:block; padding:8px 11px; background:rgba(255,252,243,.72);
+  border:1px solid rgba(60,48,28,.16); border-radius:2px; max-width:20em;
+}
+.note--a{ grid-row:1/3; }
+.note--b{ grid-row:5/7; }
+.note--c{ grid-row:7/9; }
+
+/* 右の括弧 */
+.brk{ grid-column:3; display:flex; align-items:center; gap:9px; }
+.brk::before{
+  content:""; width:10px; align-self:stretch; margin:5px 0;
+  border:1px solid rgba(60,48,28,.42); border-left:0;
+}
+.brk b{
+  font-family:var(--mincho); font-weight:700; font-size:13px; letter-spacing:.06em;
+  white-space:nowrap; color:#2B261D;
+}
+.brk--makuuchi{ grid-row:1/6; }
+.brk--juryo{ grid-row:6/7; }
+.brk--makushita{ grid-row:7/8; }
+
+/* --- 墨絵 --- */
+.ink{
+  margin:0; display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(8px,1vw,16px); align-items:start;
+}
+.ink figure, .ink__panel{ margin:0; }
+.ink__panel{
+  position:relative; background:#0A0D12;
+  border:1px solid rgba(35,31,24,.5);
+  box-shadow:0 14px 34px rgba(46,36,18,.22);
+}
+.ink__panel img{ width:100%; height:auto; display:block; opacity:.94; }
+.ink__panel::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(10,13,18,.4), rgba(10,13,18,0) 30%);
+}
+.ink__side{ display:flex; flex-direction:column; align-items:center; gap:18px; padding-top:6px; }
+.ink__words{
+  margin:0; display:flex; flex-direction:column; align-items:center; line-height:1; gap:.44em;
+  font-family:var(--mincho); font-weight:700;
+  font-size:clamp(14px,1.45vw,18px); color:#1E1A13;
+}
+.ink__words .pt{ height:.42em; transform:translate(.44em,-.44em); }
+.ink__seal{
+  width:31px; height:31px; flex:none; display:grid; place-items:center;
+  background:#96271F; color:#F2E7D5; border-radius:2px; transform:rotate(-2.5deg);
+  font-family:var(--mincho); font-weight:700; font-size:17px; line-height:1; opacity:.94;
+}
+
+@media (max-width:1080px){
+  .banzuke__grid{ grid-template-columns:minmax(220px,.9fr) 1.5fr; }
+  /* 掛軸のように中央へ回す */
+  .ink{
+    grid-column:1/-1; justify-content:center;
+    grid-template-columns:auto minmax(0,260px); margin-top:6px;
+  }
+}
+@media (max-width:820px){
+  .banzuke__grid{ grid-template-columns:1fr; gap:26px; }
+  .banzuke__inner .lede{ max-width:none; }
+  .pyramid{
+    grid-template-columns:1fr; grid-template-rows:repeat(10, 30px);
+    width:100%; max-width:340px; margin-inline:auto;
+  }
+  .pyramid__stack{ grid-column:1; clip-path:polygon(24% 0, 76% 0, 100% 100%, 0 100%); }
+  .note, .brk{ display:none; }
+  .order-check{ display:contents; }
+  .lede{ order:1; }
+  .pyramid{ order:2; }
+  .check{ order:3; }
+  .ink{ order:4; grid-template-columns:auto minmax(0,215px); gap:12px; }
+}
+
+/* ============================================================
+   結び（CTA）とフッター
+   ============================================================ */
+.closing{
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:clamp(360px,42vw,470px);
+  display:flex; align-items:center;
+  background:var(--sumi); color:var(--kinari);
+}
+.closing__media{ position:absolute; inset:0; z-index:-2; }
+.closing__media img{
+  width:100%; height:100%; object-fit:cover; object-position:50% 56%;
+  filter:saturate(.92) brightness(1.14);
+}
+.closing__scrim{
+  position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(90deg, rgba(6,9,14,.93) 0%, rgba(6,9,14,.74) 32%, rgba(6,9,14,.22) 60%, rgba(6,9,14,.45) 100%),
+    linear-gradient(180deg, rgba(6,9,14,.75) 0%, rgba(6,9,14,.06) 28%, rgba(6,9,14,.5) 100%);
+}
+.closing__inner{
+  width:100%; max-width:var(--maxw); margin:0 auto;
+  padding:clamp(54px,7vw,86px) var(--gut);
+}
+.closing__body{ max-width:560px; }
+.closing h2{
+  margin:0 0 18px; font-family:var(--mincho); font-weight:700;
+  font-size:clamp(20px,2.7vw,33px); letter-spacing:.05em; line-height:1.5; white-space:nowrap;
+}
+.closing p{ margin:0 0 28px; font-size:14px; line-height:2.05; color:#CFC8B9; max-width:30em; }
+
+.basho{
+  display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+  margin:0 0 22px; padding-bottom:14px; border-bottom:1px solid var(--rule-soft);
+  font-size:12.5px; letter-spacing:.08em; color:var(--suna);
+}
+.basho b{ font-family:var(--mincho); font-size:15px; letter-spacing:.06em; color:var(--kin-lt); }
+.basho span{ white-space:nowrap; }
+
+.btn{
+  display:inline-flex; align-items:center; gap:12px;
+  padding:14px 26px; border:1px solid var(--kin);
+  font-family:var(--mincho); font-weight:700; font-size:14.5px; letter-spacing:.08em;
+  color:var(--kin-lt); background:rgba(10,14,20,.45);
+  transition:background .3s, color .3s, border-color .3s;
+}
+.btn svg{ width:17px; height:17px; transition:transform .3s; }
+.btn:hover{ background:var(--kin); color:#0A0D12; border-color:var(--kin); }
+.btn:hover svg{ transform:translateX(4px); }
+
+.footer{
+  background:#05080C; border-top:1px solid var(--rule-soft);
+  padding:clamp(28px,3.4vw,40px) 0;
+}
+.footer__inner{
+  max-width:var(--maxw); margin:0 auto; padding:0 var(--gut);
+  display:flex; align-items:center; gap:28px 40px; flex-wrap:wrap;
+}
+.footer nav{ display:flex; gap:26px; flex-wrap:wrap; }
+.footer nav a{ font-size:12.5px; letter-spacing:.08em; color:#BFB6A4; }
+.footer nav a:hover{ color:var(--kin-lt); }
+.footer small{ margin-left:auto; font-size:11px; letter-spacing:.06em; color:#6E6759; }
+
+@media (max-width:820px){
+  .closing{ min-height:auto; }
+  .closing__media img{ object-position:50% 60%; }
+  .closing__scrim{
+    background:linear-gradient(180deg, rgba(6,9,14,.8) 0%, rgba(6,9,14,.34) 26%, rgba(6,9,14,.9) 56%, rgba(6,9,14,.97) 100%);
+  }
+  .closing__inner{ padding:clamp(150px,34vw,220px) var(--gut) 44px; }
+  .closing__body, .closing p{ max-width:none; }
+  .closing h2{ white-space:normal; }
+  .basho{ gap:8px 10px; }
+  .btn{ width:100%; justify-content:center; }
+  .footer__inner{ gap:18px; }
+  .footer nav{ gap:14px 20px; }
+  .footer small{ margin-left:0; }
+}
+
+/* ============================================================
+   基本を知ろう
+   ============================================================ */
+.basics{
+  position:relative; background:#0C1219; color:var(--kinari);
+  padding:clamp(56px,6.5vw,92px) 0 clamp(56px,7vw,96px);
+  border-top:1px solid rgba(224,201,150,.14);
+}
+.basics__inner{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); }
+.basics .sec-head h2{ color:var(--kinari); }
+.basics .sec-head{ align-items:baseline; flex-wrap:wrap; }
+.sec-head__note{
+  font-size:12.5px; letter-spacing:.1em; color:var(--suna); margin:0 0 0 4px;
+}
+
+.kw{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,1.4vw,20px);
+  list-style:none; margin:0 0 clamp(24px,3vw,38px); padding:0;
+}
+.kw li{ display:flex; }
+.kw__card{
+  flex:1; display:flex; flex-direction:column;
+  background:rgba(20,29,40,.72); border:1px solid var(--rule);
+  overflow:hidden; transition:border-color .3s;
+}
+.kw__card:hover{ border-color:rgba(224,201,150,.48); }
+.kw__shot{ position:relative; aspect-ratio:4/3; overflow:hidden; }
+.kw__shot img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  filter:saturate(.9) brightness(1.05); transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.kw__card:hover .kw__shot img{ transform:scale(1.04); }
+.kw__shot::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(8,11,16,0) 55%, rgba(8,11,16,.72) 100%);
+}
+.kw__body{ padding:14px 16px 18px; }
+.kw__body h3{
+  margin:0 0 8px; font-family:var(--mincho); font-weight:700;
+  font-size:16px; letter-spacing:.06em;
+}
+.kw__body h3 span{ font-size:.68em; font-weight:500; color:#A79C86; margin-left:4px; }
+.kw__body p{ margin:0; font-size:12.5px; line-height:1.95; color:#B9B2A2; }
+
+/* 補足の3項目 */
+.kw-sub{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  list-style:none; margin:0; padding:0;
+  border-top:1px solid var(--rule-soft);
+}
+.kw-sub li{
+  display:flex; gap:14px; padding:22px 22px 22px 0;
+  border-right:1px solid var(--rule-soft);
+}
+.kw-sub li:last-child{ border-right:0; }
+.kw-sub li + li{ padding-left:22px; }
+.kw-sub svg{ width:30px; height:30px; flex:none; color:var(--suna); margin-top:2px; }
+.kw-sub h3{
+  margin:0 0 6px; font-family:var(--mincho); font-weight:700;
+  font-size:15px; letter-spacing:.06em;
+}
+.kw-sub h3 span{ font-size:.68em; font-weight:500; color:#A79C86; margin-left:4px; }
+.kw-sub p{ margin:0; font-size:12.5px; line-height:1.9; color:#B9B2A2; }
+
+@media (max-width:1000px){
+  .kw{ grid-template-columns:repeat(2,1fr); }
+  .kw-sub{ grid-template-columns:1fr; }
+  .kw-sub li{ border-right:0; border-bottom:1px solid var(--rule-soft); padding:18px 0; }
+  .kw-sub li + li{ padding-left:0; }
+  .kw-sub li:last-child{ border-bottom:0; }
+}
+@media (max-width:560px){
+  .kw{ gap:10px; }
+  .kw__body{ padding:12px 13px 15px; }
+  .kw__body h3{ font-size:14.5px; }
+  .kw__body h3 span{ display:block; margin:2px 0 0; font-size:.72em; }
+  .kw__body p{ font-size:11.5px; line-height:1.85; }
+}
+
+/* ============================================================
+   今場所の見どころ
+   ============================================================ */
+.basho-sec{
+  background:#F1EBDF; color:#231F18;
+  padding:clamp(52px,6.2vw,88px) 0 clamp(56px,7vw,96px);
+}
+.basho-sec__inner{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); }
+.basho-sec .sec-head{ align-items:baseline; flex-wrap:wrap; margin-bottom:clamp(18px,2.2vw,26px); }
+.basho-sec .sec-head__note{ color:#6B6252; }
+.basho-sec .lede{
+  margin:0 0 clamp(26px,3.2vw,40px); max-width:64ch;
+  font-size:14.5px; line-height:2.1; color:#332E25;
+}
+
+.mikoro{
+  display:grid; gap:clamp(14px,1.6vw,22px);
+  grid-template-columns:1.15fr .95fr .95fr; align-items:stretch;
+}
+.panel{
+  background:rgba(255,253,247,.72); border:1px solid rgba(60,48,28,.18);
+  border-radius:2px; padding:20px 20px 18px;
+}
+.panel > h3{
+  margin:0 0 14px; font-family:var(--mincho); font-weight:700;
+  font-size:15px; letter-spacing:.06em;
+}
+
+/* 力士一覧 */
+.rikishi{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:11px 13px; align-items:baseline; }
+.rikishi dt{ display:flex; }
+.rikishi dd{ margin:0; font-size:13px; line-height:1.8; color:#332E25; }
+.rikishi dd em{ font-style:normal; color:#7A7263; font-size:11.5px; }
+.rank{
+  display:inline-block; min-width:3.6em; text-align:center;
+  padding:3px 7px; font-family:var(--mincho); font-weight:700;
+  font-size:12px; letter-spacing:.05em; line-height:1.4; color:#F6EEDE;
+}
+.rank--yokozuna{ background:#9C2B25; }
+.rank--ozeki{ background:#AE4A2A; }
+.rank--sekiwake{ background:#BB7130; }
+.rank--komusubi{ background:#C79B41; color:#2A2113; }
+.rank--juryo{ background:#2F5470; }
+.rank--makushita{ background:#4E7085; }
+
+/* 注目トピック */
+.topics{ display:grid; gap:clamp(14px,1.6vw,22px); align-content:start; }
+.topic{ display:flex; gap:12px; }
+.topic svg{ width:20px; height:20px; flex:none; margin-top:3px; }
+.topic h3{ margin:0 0 6px; font-family:var(--mincho); font-weight:700; font-size:14.5px; letter-spacing:.05em; }
+.topic p{ margin:0; font-size:12.5px; line-height:1.95; color:#4A4335; }
+.topic--gold svg{ color:#B07C22; }
+.topic--indigo svg{ color:#2F5470; }
+
+/* 幕下注目パネル */
+.spotlight{
+  background:linear-gradient(165deg,#16202C,#0C1219); color:var(--kinari);
+  border:1px solid rgba(224,201,150,.24); border-radius:2px;
+  padding:22px 22px 20px; position:relative; overflow:hidden;
+}
+.spotlight h3{
+  margin:0 0 12px; font-family:var(--mincho); font-weight:700;
+  font-size:16px; letter-spacing:.05em; line-height:1.7; color:var(--kin-lt);
+}
+.spotlight h3 span{ display:block; font-size:.78em; color:#BFB6A4; }
+.spotlight p{ margin:0 0 14px; font-size:12.5px; line-height:1.95; color:#C4BCAB; }
+.spotlight ul{ margin:0; padding:0; list-style:none; border-top:1px solid var(--rule-soft); }
+.spotlight li{
+  display:flex; justify-content:space-between; gap:10px;
+  padding:9px 0; border-bottom:1px solid var(--rule-soft);
+  font-size:12.5px; color:#CFC8B9;
+}
+.spotlight li b{ font-family:var(--mincho); font-weight:700; color:var(--kinari); }
+
+.basho-sec__note{
+  margin:clamp(20px,2.4vw,30px) 0 0; font-size:11.5px; line-height:1.9; color:#7A7263;
+}
+
+@media (max-width:980px){
+  .mikoro{ grid-template-columns:1fr 1fr; }
+  .spotlight{ grid-column:1/-1; }
+}
+@media (max-width:640px){
+  .mikoro{ grid-template-columns:1fr; }
+  .panel{ padding:17px 16px 15px; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 共通アイコン定義 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gunbai" viewBox="0 0 24 24">
+    <path d="M12 2.6c3.5 0 6.1 2.3 6.1 5.3S15.5 13.4 12 13.4 5.9 11 5.9 7.9 8.5 2.6 12 2.6Z"
+          fill="currentColor"/>
+    <path d="M12 5.4l.8 1.9 2 .2-1.5 1.4.4 2-1.7-1-1.7 1 .4-2L9.2 7.5l2-.2.8-1.9Z" fill="#0C121A"/>
+    <path d="M12 13.4v7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-dohyo" viewBox="0 0 40 40">
+    <ellipse cx="20" cy="17" rx="13" ry="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <ellipse cx="20" cy="17" rx="8.6" ry="4.1" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+    <path d="M7 17v6.5c0 3.5 5.8 6.4 13 6.4s13-2.9 13-6.4V17" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="i-banzuke" viewBox="0 0 40 40">
+    <path d="M20 8l4.6 6.4h-9.2L20 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M13.6 17.2h12.8M10.6 22.6h18.8M7.6 28h24.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M20 8 6.6 30.6h26.8L20 8Z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+  </symbol>
+  <symbol id="i-keshomawashi" viewBox="0 0 40 40">
+    <rect x="8" y="9" width="24" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M13.4 13.6h13.2l1.6 12.2H11.8l1.6-12.2Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M12.2 25.8v4.4M16.1 25.8v4.4M20 25.8v4.4M23.9 25.8v4.4M27.8 25.8v4.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+    <path d="M20 16.6c2 1.4 2.9 3 2.9 4.6S21.7 24 20 24s-2.9-1.2-2.9-2.8 .9-3.2 2.9-4.6Z" fill="currentColor" opacity=".5"/>
+  </symbol>
+  <symbol id="i-ticket" viewBox="0 0 40 40">
+    <path d="M6 15.4V12h28v3.4a3.2 3.2 0 0 0 0 6.4V28H6v-6.2a3.2 3.2 0 0 0 0-6.4Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M15.4 14.6v10.8" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 2.6"/>
+    <path d="M21 18.4h7M21 22h4.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-kimarite" viewBox="0 0 40 40">
+    <path d="M11 27c2.4-1.6 4-4 4.6-6.6M29 27c-2.4-1.6-4-4-4.6-6.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M15.6 20.4c1.6-2 4.2-3.2 6.8-2.6 1.6.4 2.6 1.4 3.4 2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="15.4" cy="13.6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="25.6" cy="13.6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M8 30h24" stroke="currentColor" stroke-width="1.1" opacity=".5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-shikiri" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="11.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M20 12.6V20l5 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 5.6v2.4M31.6 20h2.4M20 34.4V32M6 20H8.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="i-15days" viewBox="0 0 40 40">
+    <rect x="7.6" y="10" width="24.8" height="22" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M7.6 16.6h24.8M14 7.4v5M26 7.4v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M16.6 27.4V21l-2 1.2M21.8 21h3.6l-.8 2.4c1.6 0 2.6 1 2.6 2.2s-1 2.2-2.6 2.2c-1 0-1.8-.4-2.4-1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 18 18">
+    <path d="M2 9h13M10.4 4.2 15.2 9l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="header">
+  <a class="brand" href="#">
+    <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/>
+      <circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/>
+      <g transform="translate(6.6 6) scale(1.12)" color="#EDE6D8">
+        <use href="#i-gunbai" width="24" height="24"/>
+      </g>
+    </svg>
+    <span class="brand__name">大相撲を楽しもう
+      <span class="brand__note">はじめての方へ、やさしく解説</span>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="#">ホーム</a>
+    <a href="#">相撲の基礎知識</a>
+    <a href="/rikishi">番付・力士</a>
+    <a href="#">今場所の見どころ</a>
+    <a href="#">観戦ガイド</a>
+  </nav>
+
+  <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="モバイルメニュー">
+  <button class="drawer__close" id="drawerClose" aria-label="メニューを閉じる">×</button>
+  <a href="#">ホーム</a>
+  <a href="#">相撲の基礎知識</a>
+  <a href="/rikishi">番付・力士</a>
+  <a href="#">今場所の見どころ</a>
+  <a href="#">観戦ガイド</a>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="hero__media">
+      <img src="assets/hero-rikishi.jpg" alt="土俵の上で塩を撒き、四股を踏む力士">
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow rise">はじめての大相撲観戦ガイド</p>
+        <h1 class="rise">
+          <span class="l1">知るともっと</span>
+          面白い、相撲の世界へ
+        </h1>
+        <p class="hero__lead rise">
+          力士たちの熱い取り組み、伝統の文化、そして人間ドラマ。はじめての方でも楽しめるように、大相撲の基本から今場所の見どころまで、わかりやすくご紹介します。
+        </p>
+      </div>
+    </div>
+
+    <div class="hero__band" aria-hidden="true">
+      <p class="band-sub"><span>伝</span><span>統</span><span>が</span><span>生</span><span>む</span><span class="pt">、</span><span>熱</span><span>い</span><span>闘</span><span>い</span><span class="pt">。</span></p>
+      <p class="band-main sumoji"><span>大</span><span>相</span><span>撲</span></p>
+    </div>
+
+  </section>
+
+  <section class="gateway" aria-label="主なコンテンツ">
+    <ul class="gateway__list">
+      <li>
+        <a class="card" href="#">
+          <svg class="card__icon" aria-hidden="true"><use href="#i-dohyo"/></svg>
+          <span class="card__label">大相撲の<br>基本を知る</span>
+          <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="/rikishi">
+          <svg class="card__icon" aria-hidden="true"><use href="#i-banzuke"/></svg>
+          <span class="card__label">番付を知る</span>
+          <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="#">
+          <svg class="card__icon" aria-hidden="true"><use href="#i-keshomawashi"/></svg>
+          <span class="card__label">今場所の<br>見どころ</span>
+          <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="#">
+          <svg class="card__icon" aria-hidden="true"><use href="#i-ticket"/></svg>
+          <span class="card__label">観戦ガイド</span>
+          <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="banzuke" aria-labelledby="banzuke-title">
+    <div class="banzuke__paper" aria-hidden="true">
+      <img src="assets/banzuke-paper.jpg" alt="">
+    </div>
+
+    <div class="banzuke__inner">
+      <div class="sec-head">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#231F18"/>
+        <circle cx="20" cy="20" r="15.6" fill="none" stroke="#E9DFC9" stroke-width=".6" opacity=".5"/>
+        <g transform="translate(6.6 6) scale(1.12)" color="#E9DFC9"><use href="#i-gunbai" width="24" height="24"/></g>
+      </svg>
+        <h2 id="banzuke-title">番付<small>（ばんづけ）</small>とは？</h2>
+      </div>
+
+      <div class="banzuke__grid">
+        <div class="order-check">
+          <p class="lede">力士の地位を表す、相撲界のランキングです。上位ほど強い力士が並び、下に行くほど、これからの力士や若手が中心となります。</p>
+          <div class="check">
+            <p class="check__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 3.4l2.5 5.3 5.7.8-4.1 4.1 1 5.8-5.1-2.8-5.1 2.8 1-5.8L3.8 9.5l5.7-.8L12 3.4Z" stroke-linejoin="round"/>
+              </svg>ここをチェック！
+            </p>
+            <dl>
+              <dt>幕内</dt><dd>横綱・大関・関脇・小結・前頭。取組の中心となる最上位</dd>
+              <dt>十両</dt><dd>ここから「関取」。給金が支給され、付け人がつきます</dd>
+              <dt>幕下</dt><dd>関取を目指す力士たちの登竜門</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="pyramid">
+          <p class="note note--a"><span>三役以上。番付の頂点に立つ</span></p>
+          <p class="note note--b"><span>十両以上が「関取」。待遇が変わります</span></p>
+          <p class="note note--c"><span>幕下上位は昇進をかけた激戦区</span></p>
+
+          <ol class="pyramid__stack">
+          <li class="r1">横綱</li>
+          <li class="r2">大関</li>
+          <li class="r3">関脇</li>
+          <li class="r4">小結</li>
+          <li class="r5">前頭</li>
+          <li class="r6">十両</li>
+          <li class="r7">幕下</li>
+          <li class="r8">三段目</li>
+          <li class="r9">序二段</li>
+          <li class="r10">序ノ口</li>
+          </ol>
+
+          <p class="brk brk--makuuchi"><b>幕内</b></p>
+          <p class="brk brk--juryo"><b>十両</b></p>
+          <p class="brk brk--makushita"><b>幕下</b></p>
+        </div>
+
+        <figure class="ink">
+          <div class="ink__side">
+          <figcaption class="ink__words"><span>相</span><span>撲</span><span>は</span><span class="pt">、</span><span>人</span><span>生</span><span>を</span><span>映</span><span>す</span><span>鏡</span><span>で</span><span>あ</span><span>る</span><span class="pt">。</span></figcaption>
+          <span class="ink__seal" aria-hidden="true">番</span>
+          </div>
+          <div class="ink__panel"><img src="assets/rikishi-back.jpg" alt="土俵入りの構えをとる力士"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="basics" aria-labelledby="basics-title">
+    <div class="basics__inner">
+      <div class="sec-head">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#E9DFC9"/>
+          <circle cx="20" cy="20" r="15.6" fill="none" stroke="#0C1219" stroke-width=".6" opacity=".4"/>
+          <g transform="translate(6.6 6) scale(1.12)" color="#0C1219"><use href="#i-gunbai" width="24" height="24"/></g>
+        </svg>
+        <h2 id="basics-title">大相撲の基本を知ろう</h2>
+        <p class="sec-head__note">はじめて観戦する方のための、7つのキーワード</p>
+      </div>
+
+      <ul class="kw">
+        <li>
+          <article class="kw__card">
+            <div class="kw__shot"><img src="assets/dohyo.jpg" alt="照明の当たる土俵と、円を描く俵"></div>
+            <div class="kw__body">
+              <h3>土俵<span>（どひょう）</span></h3>
+              <p>力士が戦う、直径4.55メートルの円。この土の上で、すべてが決まります。</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="kw__card">
+            <div class="kw__shot"><img style="object-position:50% 56%" src="assets/tachiai.jpg" alt="土俵中央でぶつかり合う二人の力士"></div>
+            <div class="kw__body">
+              <h3>立ち合い<span>（たちあい）</span></h3>
+              <p>一瞬のぶつかり合い。ここから力士たちの真剣勝負が始まります。</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="kw__card">
+            <div class="kw__shot"><img style="object-position:50% 47%" src="assets/mawashi.jpg" alt="力士の腰に締められたまわしの寄り"></div>
+            <div class="kw__body">
+              <h3>まわし</h3>
+              <p>腰に締める帯。どこをつかむかひとつで、勝敗は大きく変わります。</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="kw__card">
+            <div class="kw__shot"><img style="object-position:44% 42%" src="assets/gyoji.jpg" alt="軍配を掲げる紫装束の行司"></div>
+            <div class="kw__body">
+              <h3>行司と軍配<span>（ぎょうじ）</span></h3>
+              <p>取組をさばき、軍配で勝った力士を指し示します。装束の色は格を表します。</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+
+      <ul class="kw-sub">
+        <li>
+          <svg aria-hidden="true"><use href="#i-kimarite"/></svg>
+          <div>
+            <h3>決まり手<span>（きまりて）</span></h3>
+            <p>投げ、押し、寄りなど、勝敗を決めた技の名前。全部で82手あります。</p>
+          </div>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="#i-shikiri"/></svg>
+          <div>
+            <h3>仕切り<span>（しきり）</span></h3>
+            <p>立ち合い前に呼吸を合わせる時間。幕内では4分の制限時間があります。</p>
+          </div>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="#i-15days"/></svg>
+          <div>
+            <h3>15日間の流れ</h3>
+            <p>本場所は15日間、1日1番。8勝の勝ち越しを目指して番付が動きます。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="basho-sec" aria-labelledby="mikoro-title">
+    <div class="basho-sec__inner">
+      <div class="sec-head">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#231F18"/>
+          <circle cx="20" cy="20" r="15.6" fill="none" stroke="#F1EBDF" stroke-width=".6" opacity=".45"/>
+          <g transform="translate(6.6 6) scale(1.12)" color="#F1EBDF"><use href="#i-gunbai" width="24" height="24"/></g>
+        </svg>
+        <h2 id="mikoro-title">今場所の見どころ</h2>
+        <p class="sec-head__note">令和八年 九月場所（秋場所）／9月13日（日）〜9月27日（日）・両国国技館</p>
+      </div>
+
+      <p class="lede">秋場所は、綱取りに挑む大関・霧島と、大関昇進をうかがう関脇・熱海富士が軸になります。加えて、藤ノ川と伯乃富士がそろって初の三役へ。横綱・豊昇龍が初日から休場するなか、上位の顔ぶれがどう入れ替わるかが最大の焦点です。</p>
+
+      <div class="mikoro">
+        <div class="panel">
+          <h3>今場所の主な力士</h3>
+          <dl class="rikishi">
+            <dt><span class="rank rank--yokozuna">横綱</span></dt>
+            <dd>大の里／豊昇龍 <em>（初日から休場）</em></dd>
+            <dt><span class="rank rank--ozeki">大関</span></dt>
+            <dd>霧島 <em>（綱取り）</em>／琴櫻／安青錦</dd>
+            <dt><span class="rank rank--sekiwake">関脇</span></dt>
+            <dd>熱海富士 <em>（大関とり）</em>／藤ノ川</dd>
+            <dt><span class="rank rank--komusubi">小結</span></dt>
+            <dd>伯乃富士／大栄翔</dd>
+            <dt><span class="rank rank--juryo">十両</span></dt>
+            <dd>丹治・時不動が新十両、生田目が再十両</dd>
+            <dt><span class="rank rank--makushita">幕下</span></dt>
+            <dd>上位五枚目までが関取の座を争います</dd>
+          </dl>
+        </div>
+
+        <div class="panel topics">
+          <div class="topic topic--gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 3.4l2.5 5.3 5.7.8-4.1 4.1 1 5.8-5.1-2.8-5.1 2.8 1-5.8L3.8 9.5l5.7-.8L12 3.4Z" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <h3>ふたつの昇進がかかる場所</h3>
+              <p>霧島は2場所連続優勝なら横綱昇進が見えます。熱海富士も直近2場所で21勝と、大関昇進の目安に手が届く位置。上位陣の一番一番に、番付が動く重みがあります。</p>
+            </div>
+          </div>
+          <div class="topic topic--indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 3.6c3.2 0 5.6 2.2 5.6 5s-2.4 5-5.6 5-5.6-2.2-5.6-5 2.4-5 5.6-5Z"/>
+              <path d="M4.6 20.4c1.2-3.2 4-5 7.4-5s6.2 1.8 7.4 5" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h3>初めて三役に座るふたり</h3>
+              <p>前頭筆頭から関脇に上がった藤ノ川と、三枚目から小結に飛び込んだ伯乃富士。同じ場所で新三役がふたり出るのは3年ぶりです。上位との初対戦が続きます。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight">
+          <h3>幕内だけじゃない。<span>十両・幕下にも注目しよう</span></h3>
+          <p>関取まであと一歩の幕下上位は、勝ち越し一つで人生が変わる場所です。ここから次の関取が生まれます。テレビ中継の前、午後の早い時間の取組です。</p>
+          <ul>
+            <li><b>新十両</b><span>丹治・時不動</span></li>
+            <li><b>再十両</b><span>生田目</span></li>
+            <li><b>幕下上位</b><span>五枚目までが昇進圏</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="basho-sec__note">番付・力士情報は、令和8年8月31日発表の九月場所番付にもとづきます。取組結果により随時更新してください。</p>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="closing__media" aria-hidden="true">
+      <img src="assets/kokugikan.jpg" alt="取組前の両国国技館。土俵と吊り屋根、四方を囲む枡席">
+    </div>
+    <div class="closing__scrim" aria-hidden="true"></div>
+
+    <div class="closing__inner">
+      <div class="closing__body">
+        <p class="basho"><b>令和八年 九月場所</b><span>9月13日（日）〜9月27日（日）／両国国技館</span></p>
+        <h2 id="closing-title">大相撲を、もっと楽しむために。</h2>
+        <p>相撲のことを知ると、観戦はもっと面白くなる。このガイドを読んで、ぜひ国技館へ足を運んでみてください。</p>
+        <a class="btn" href="#">観戦ガイドを見る<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <a class="brand" href="#">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/>
+        <circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/>
+        <g transform="translate(6.6 6) scale(1.12)" color="#EDE6D8"><use href="#i-gunbai" width="24" height="24"/></g>
+      </svg>
+      <span class="brand__name">大相撲を楽しもう
+        <span class="brand__note">はじめての方へ、やさしく解説</span>
+      </span>
+    </a>
+    <nav aria-label="フッターメニュー">
+      <a href="#">ホーム</a>
+      <a href="#">相撲の基礎知識</a>
+      <a href="/rikishi">番付・力士</a>
+      <a href="#">今場所の見どころ</a>
+      <a href="#">観戦ガイド</a>
+    </nav>
+    <small>© 2026 大相撲を楽しもう</small>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const drawer = document.getElementById('drawer');
+  const close  = document.getElementById('drawerClose');
+  const toggle = (open) => {
+    drawer.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => toggle(true));
+  close.addEventListener('click', () => toggle(false));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+</script>
+</body>
+</html>

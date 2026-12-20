@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>力士を探す（詳細検索）</title>
+<style>
+:root{
+  --bg:#f5f3ef; --panel:#fff; --ink:#1c1a17; --sub:#6b6560;
+  --line:#ded8d0; --accent:#8b2a2a; --accent-soft:#f6ecec; --chip:#efe9e1;
+  --tag:#eef3ee; --tag-ink:#2a5a3a; --tag-line:#cfe0d2;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16151a; --panel:#1f1e24; --ink:#eae7e2; --sub:#a09a94;
+    --line:#35333c; --accent:#d98a8a; --accent-soft:#2b2125; --chip:#2a2830;
+    --tag:#1c2b21; --tag-ink:#9fd4ae; --tag-line:#2e4a37;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16151a; --panel:#1f1e24; --ink:#eae7e2; --sub:#a09a94;
+  --line:#35333c; --accent:#d98a8a; --accent-soft:#2b2125; --chip:#2a2830;
+  --tag:#1c2b21; --tag-ink:#9fd4ae; --tag-line:#2e4a37;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  font-size:15px; line-height:1.7;
+}
+.sitebar{
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:11px 14px;margin:-16px -14px 16px;
+}
+.sitebar a{color:var(--sub);font-size:13px;text-decoration:none}
+.sitebar a:hover{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 64px}
+header h1{font-size:19px;margin:0 0 4px;letter-spacing:.02em}
+header p{margin:0 0 16px;color:var(--sub);font-size:12.5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.fs{border:0;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.fs:last-of-type{border-bottom:0}
+.fs>legend{display:none}
+.fh{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:none;border:0;color:var(--ink);font:inherit;font-weight:700;
+  padding:13px 14px;cursor:pointer;text-align:left
+}
+.fh .cnt{font-weight:400;font-size:12px;color:var(--accent)}
+.fh .arw{color:var(--sub);font-size:11px;transition:transform .15s}
+.fs.open .arw{transform:rotate(180deg)}
+.fb{padding:0 14px 14px;display:none}
+.fs.open .fb{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip span{
+  display:inline-block;padding:6px 11px;border:1px solid var(--line);border-radius:999px;
+  background:var(--chip);font-size:13px;cursor:pointer;user-select:none
+}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+label.f{display:block;font-size:12.5px;color:var(--sub);margin:12px 0 5px}
+label.f:first-child{margin-top:0}
+input[type=text],select{
+  width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;
+  background:var(--bg);color:var(--ink);font:inherit;font-size:15px
+}
+.sl{padding:2px 4px 0}
+.slv{text-align:center;font-weight:700;font-size:15.5px;margin-bottom:12px}
+.slt{position:relative;height:28px}
+.slt::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:var(--line)}
+.slf{position:absolute;top:12px;height:4px;border-radius:2px;background:var(--accent)}
+.slt input{
+  position:absolute;left:0;top:0;width:100%;height:28px;margin:0;
+  background:none;pointer-events:none;-webkit-appearance:none;appearance:none
+}
+.slt input::-webkit-slider-thumb{
+  -webkit-appearance:none;pointer-events:auto;width:26px;height:26px;border-radius:50%;
+  background:var(--panel);border:3px solid var(--accent);cursor:grab
+}
+.slt input::-moz-range-thumb{
+  pointer-events:auto;width:26px;height:26px;border-radius:50%;box-sizing:border-box;
+  background:var(--panel);border:3px solid var(--accent);cursor:grab
+}
+.slt input:focus{outline:none}
+.slx{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:8px}
+.bar{
+  position:sticky;bottom:0;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:18px;box-shadow:0 -2px 12px rgba(0,0,0,.07)
+}
+.bar b{color:var(--accent);font-size:19px}
+.bar .n{font-size:13px}
+.bar button{
+  background:none;border:1px solid var(--line);color:var(--sub);
+  border-radius:7px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer
+}
+.activeq{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--tag);border:1px solid var(--tag-line);color:var(--tag-ink);
+  border-radius:9px;padding:9px 12px;margin-bottom:12px;font-size:13px
+}
+.activeq button{
+  background:none;border:1px solid var(--tag-line);color:var(--tag-ink);
+  border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer
+}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:13px 14px;margin-bottom:10px
+}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .rank{font-size:12px;color:var(--accent);white-space:nowrap}
+.card .nm{font-size:17px;font-weight:700}
+.card .kn{font-size:11.5px;color:var(--sub);font-weight:400;margin-left:6px}
+.card dl{display:grid;grid-template-columns:76px 1fr;gap:3px 10px;margin:9px 0 0;font-size:13px}
+.card dt{color:var(--sub)}
+.card dd{margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--line);color:var(--accent)}
+.card a{display:inline-block;margin-top:9px;font-size:12.5px;color:var(--accent)}
+.nodata{font-size:11.5px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.empty{text-align:center;color:var(--sub);padding:34px 10px;font-size:13.5px}
+footer{color:var(--sub);font-size:11.5px;margin-top:24px;line-height:1.8}
+
+.qbox{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.qtitle{font-size:11.5px;color:var(--sub);margin-bottom:7px}
+.qrow{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.qrow:last-child{margin-bottom:0}
+.qlabel{font-size:11px;color:var(--sub);white-space:nowrap;padding-top:5px;min-width:118px}
+.qtags{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.qtag{
+  display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;cursor:pointer;
+  background:var(--tag);color:var(--tag-ink);border:1px solid var(--tag-line)
+}
+.qtag:active{opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sitebar"><a href="/">← 大相撲を楽しもう</a></div>
+<header>
+  <h1>力士を探す（詳細検索）</h1>
+  <p>幕内力士42名 ／ 日本相撲協会公式サイトのデータをもとに作成</p>
+</header>
+
+<div class="panel" id="panel"></div>
+
+<div id="activeQBar"></div>
+
+<div class="bar">
+  <div class="n">該当 <b id="hit">42</b> 名</div>
+  <button type="button" id="reset">条件をクリア</button>
+</div>
+
+<div id="list"></div>
+
+<footer>
+  出典：日本相撲協会公式サイト（力士データ・力士アンケート）。番付・所属部屋は取得時点のものです。<br>
+  タグをタップすると、同じ回答の力士だけに絞り込めます。
+</footer>
+</div>
+
+<script>
+const R = [{"r": "東横綱", "rr": "横綱", "n": "大の里", "k": "おおのさと", "p": "石川県", "b": "二所ノ関", "id": 4227, "d": {"city": "石川県河北郡津幡町", "h": 190, "w": 188, "t": ["突き", "押し", "右四つ", "寄り"], "top": "横綱", "v": {"幕内": 5, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 2, "敢闘賞": 3, "技能賞": 3, "金星": 0}, "born": "平成12年6月7日（26歳）", "real": "中村 泰輝", "q": {"start_age": "7歳", "food": "魚", "hobby": "スイーツ巡り", "music": "湘南乃風", "manga": "インフォーマ", "tv": "水曜日のダウンタウン", "team": "阪神タイガース/鹿島アントラーズ", "motto": "信は力なり"}}}, {"r": "西横綱", "rr": "横綱", "n": "豊昇龍", "k": "ほうしょうりゅう", "p": "モンゴル", "b": "立浪", "id": 3842, "d": {"city": "モンゴル・ウランバートル", "h": 188, "w": 148, "t": ["右四つ", "寄り", "投げ"], "top": "横綱", "v": {"幕内": 2, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 1, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 1, "技能賞": 2, "金星": 0}, "born": "平成11年5月22日（27歳）", "real": "スガラグチャー・ビャンバスレン", "q": {"start_age": "17歳", "food": "肉", "hobby": "music", "music": "モンゴルの音楽", "manga": "ハリーポッター/BLEACH", "tv": "なし", "team": "なし", "motto": "稽古は嘘をつかない"}}}, {"r": "東大関", "rr": "大関", "n": "霧島", "k": "きりしま", "p": "モンゴル", "b": "音羽山", "id": 3622, "d": {"city": "モンゴル・ドルノドゥ", "h": 186, "w": 150, "t": ["左四つ", "寄り", "投げ"], "top": "大関", "v": {"幕内": 3, "十両": 0, "幕下": 1, "三段目": 1, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 1, "敢闘賞": 4, "技能賞": 4, "金星": 0}, "born": "平成8年4月24日（30歳）", "real": "ビャンブチュルン・ハグワスレン", "q": {"start_age": "18歳", "food": "肉", "hobby": "ゲーム/筋トレ", "music": "長渕剛", "manga": "なし", "tv": "親方ちゃんねる", "team": "バスケ", "motto": "一生懸命"}}}, {"r": "西大関", "rr": "大関", "n": "琴櫻", "k": "ことざくら", "p": "千葉県", "b": "佐渡ヶ嶽", "id": 3661, "d": {"city": "千葉県松戸市", "h": 189, "w": 177, "t": ["右四つ", "寄り", "押し"], "top": "大関", "v": {"幕内": 1, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 5, "技能賞": 1, "金星": 0}, "born": "平成9年11月19日（28歳）", "real": "鎌谷 将且", "q": {"start_age": "2歳", "food": "焼肉", "hobby": "睡眠", "music": "スキマスイッチ/EXILE/ET-KING", "manga": "ONE PIECE", "tv": "なし", "team": "プロ野球 立松由宇選手/レスリング 日下尚選手", "motto": "感謝の気持ちと思いやり"}}}, {"r": "東大関", "rr": "大関", "n": "安青錦", "k": "あおにしき", "p": "ウクライナ", "b": "安治川", "id": 4230, "d": {"city": "ウクライナ・ヴィンニツャ", "h": 182, "w": 142, "t": ["右四つ", "寄り"], "top": "大関", "v": {"幕内": 3, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 1, "序ノ口": 1}, "pz": {"殊勲賞": 1, "敢闘賞": 2, "技能賞": 4, "金星": 1}, "born": "平成16年3月23日（22歳）", "real": "ヤブグシシン・ダニーロ", "q": {"start_age": "7歳", "food": "肉", "hobby": "サウナ", "music": "河島英五", "manga": "はじめの一歩", "tv": "ジャンクSPORTS", "team": "ボクシング オレクサンドル・ウシク選手", "motto": "ありがとうございます"}}}, {"r": "東関脇", "rr": "関脇", "n": "熱海富士", "k": "あたみふじ", "p": "静岡県", "b": "伊勢ヶ濱", "id": 4055, "d": {"city": "静岡県熱海市", "h": 185, "w": 198, "t": ["右四つ", "寄り"], "top": "関脇", "v": {"幕内": 0, "十両": 1, "幕下": 0, "三段目": 0, "序二段": 1, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 4, "技能賞": 0, "金星": 2}, "born": "平成14年9月3日（24歳）", "real": "武井 朔太郎", "q": {"start_age": "12歳", "food": "寿司/お茶漬け/プリン", "hobby": "音楽聴く", "music": "back number/Saucy Dog/クリープハイプ", "manga": "アイシールド21", "tv": "さんまのお笑い向上委員会/東海オンエア", "team": "なし", "motto": "堅忍不抜"}}}, {"r": "西関脇", "rr": "関脇", "n": "藤ノ川", "k": "ふじのかわ", "p": "京都府", "b": "伊勢ノ海", "id": 4191, "d": {"city": "京都府京都市西京区", "h": 177, "w": 125, "t": ["押し"], "top": "関脇", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 1, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 1, "敢闘賞": 1, "技能賞": 1, "金星": 4}, "born": "平成17年2月22日（21歳）", "real": "齋藤 成剛", "q": {"start_age": "5歳", "food": "うなぎ", "hobby": "サウナ", "music": "THE BLUE HEARTS", "manga": "ダンダダン", "tv": "水曜日のダウンタウン", "team": "なし", "motto": "夢なき者に成功なし"}}}, {"r": "東小結", "rr": "小結", "n": "伯乃富士", "k": "はくのふじ", "p": "鳥取県", "b": "伊勢ヶ濱", "id": 4187, "d": {"city": "鳥取県倉吉市", "h": 181, "w": 159, "t": ["突き", "押し", "左四つ", "寄り"], "top": "小結", "v": {"幕内": 0, "十両": 0, "幕下": 1, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 1, "敢闘賞": 2, "技能賞": 1, "金星": 5}, "born": "平成15年8月22日（23歳）", "real": "落合 哲也", "q": {"start_age": "10歳", "food": "肉", "hobby": "サウナ", "music": "演歌", "manga": "クレヨンしんちゃん", "tv": "しゃべくり007", "team": "サッカー", "motto": "腹を決める"}}}, {"r": "西小結", "rr": "小結", "n": "大栄翔", "k": "だいえいしょう", "p": "埼玉県", "b": "追手風", "id": 3376, "d": {"city": "埼玉県朝霞市", "h": 182, "w": 163, "t": ["突き", "押し"], "top": "関脇", "v": {"幕内": 1, "十両": 1, "幕下": 0, "三段目": 1, "序二段": 0, "序ノ口": 1}, "pz": {"殊勲賞": 5, "敢闘賞": 0, "技能賞": 2, "金星": 6}, "born": "平成5年11月10日（32歳）", "real": "高西 勇人", "q": {"start_age": "7歳", "food": "焼肉", "hobby": "ゴルフ", "music": "長渕剛", "manga": "僕のヒーローアカデミア/ONE PIECE", "tv": "相撲系", "team": "レスリング 日下尚選手", "motto": "感謝の気持ちと思いやり"}}}, {"r": "東前頭筆頭", "rr": "前頭", "n": "琴勝峰", "k": "ことしょうほう", "p": "千葉県", "b": "佐渡ヶ嶽", "id": 3840, "d": {"city": "千葉県柏市", "h": 189, "w": 170, "t": ["右四つ", "寄り"], "top": "関脇", "v": {"幕内": 1, "十両": 3, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 1, "敢闘賞": 3, "技能賞": 0, "金星": 1}, "born": "平成11年8月26日（27歳）", "real": "手計 富士紀", "q": {"start_age": "3歳", "food": "焼き肉/寿司", "hobby": "ゲーム", "music": "たくさん", "manga": "キングダム", "tv": "亀仙人 Kame Sento", "team": "柏レイソル", "motto": "睡眠"}}}, {"r": "西前頭筆頭", "rr": "前頭", "n": "琴栄峰", "k": "ことえいほう", "p": "千葉県", "b": "佐渡ヶ嶽", "id": 4120, "d": {"city": "千葉県柏市", "h": 184, "w": 140, "t": ["右四つ", "寄り"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 1, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 1, "技能賞": 0, "金星": 0}, "born": "平成15年7月8日（23歳）", "real": "手計 太希", "q": {"start_age": "6歳", "food": "韓国料理", "hobby": "銭湯巡り", "music": "あまり聞かない", "manga": "ドラゴンボール", "tv": "水曜日のダウンタウン", "team": "なし", "motto": "感謝の気持ちと思いやり"}}}, {"r": "東前頭二枚目", "rr": "前頭", "n": "高安", "k": "たかやす", "p": "茨城県", "b": "田子ノ浦", "id": 2775, "d": {"city": "茨城県土浦市", "h": 188, "w": 173, "t": ["突き", "押し"], "top": "大関", "v": {"幕内": 0, "十両": 0, "幕下": 1, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 4, "敢闘賞": 7, "技能賞": 3, "金星": 6}, "born": "平成2年2月28日（36歳）", "real": "高安 晃", "q": {"start_age": "15歳", "food": "トンカツ", "hobby": "カラオケ", "music": "杜このみ", "manga": "ONE PIECE", "tv": "うたコン/新・BS日本のうた", "team": "プロレス タイチ選手", "motto": "百折不撓"}}}, {"r": "西前頭二枚目", "rr": "前頭", "n": "義ノ富士", "k": "よしのふじ", "p": "熊本県", "b": "伊勢ヶ濱", "id": 4279, "d": {"city": "熊本県宇土市", "h": 185, "w": 162, "t": ["右四つ", "寄り"], "top": "小結", "v": {"幕内": 0, "十両": 2, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 1, "敢闘賞": 2, "技能賞": 2, "金星": 3}, "born": "平成13年6月25日（25歳）", "real": "草野 直哉", "q": {"start_age": "6歳", "food": "寿司", "hobby": "サウナ", "music": "浜田省吾", "manga": "名探偵コナン", "tv": "水曜日のダウンタウン", "team": "なし", "motto": "感謝"}}}, {"r": "東前頭三枚目", "rr": "前頭", "n": "豪ノ山", "k": "ごうのやま", "p": "大阪府", "b": "武隈", "id": 4079, "d": {"city": "大阪府寝屋川市", "h": 178, "w": 163, "t": ["突き", "押し"], "top": "前頭", "v": {"幕内": 0, "十両": 1, "幕下": 1, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 1, "技能賞": 0, "金星": 1}, "born": "平成10年4月7日（28歳）", "real": "西川 登輝", "q": {"start_age": "6歳", "food": "ハラミ", "hobby": "さんぽ", "music": "田園", "manga": "ONE PIECE", "tv": "水曜日のダウンタウン", "team": "競輪 東矢圭吾選手", "motto": "感謝の気持ちと思いやり"}}}, {"r": "西前頭三枚目", "rr": "前頭", "n": "美ノ海", "k": "ちゅらのうみ", "p": "沖縄県", "b": "木瀬", "id": 3711, "d": {"city": "沖縄県うるま市", "h": 176, "w": 157, "t": ["左四つ", "寄り"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 1, "三段目": 1, "序二段": 1, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 1, "技能賞": 0, "金星": 0}, "born": "平成5年5月6日（33歳）", "real": "木崎 信志", "q": {"start_age": "5歳", "food": "ラーメン", "hobby": "サウナ", "music": "洋楽", "manga": "ONE PIECE", "tv": "テレビ千鳥", "team": "なし", "motto": "七転八起"}}}, {"r": "東前頭四枚目", "rr": "前頭", "n": "隆の勝", "k": "たかのしょう", "p": "千葉県", "b": "湊川", "id": 3265, "d": {"city": "千葉県柏市", "h": 184, "w": 176, "t": ["押し"], "top": "関脇", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 1, "敢闘賞": 5, "技能賞": 0, "金星": 3}, "born": "平成6年11月14日（31歳）", "real": "石井 伸明", "q": {"start_age": "9歳", "food": "ひつまぶし/焼ふぐ", "hobby": "アニメ映画鑑賞/ポケポケ/ブロックゲーム", "music": "ONE OK ROCK/Vaundy", "manga": "ハイキュー!!/僕のヒーローアカデミア", "tv": "SUSURU/テレビ千鳥/相席食堂", "team": "柏レイソル", "motto": "笑う門には福来たる"}}}, {"r": "西前頭四枚目", "rr": "前頭", "n": "藤凌駕", "k": "ふじりょうが", "p": "愛知県", "b": "藤島", "id": 4336, "d": {"city": "愛知県春日井市", "h": 180, "w": 184, "t": ["押し"], "top": "前頭", "v": {"幕内": 0, "十両": 1, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成15年2月27日（23歳）", "real": "五島 雅治", "q": {"start_age": "9歳", "food": "刺身", "hobby": "銭湯巡り(サウナはなし)", "music": "ONE OK ROCK", "manga": "斉木楠雄のψ難", "tv": "水曜日のダウンタウン", "team": "拓大相撲部 箕島", "motto": "勢い"}}}, {"r": "東前頭五枚目", "rr": "前頭", "n": "狼雅", "k": "ろうが", "p": "ロシア", "b": "二子山", "id": 3907, "d": {"city": "ロシア・トゥヴァ", "h": 185, "w": 159, "t": ["右四つ", "寄り"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 1, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成11年3月2日（27歳）", "real": "アマルトゥブシン・アマルサナー", "q": {"start_age": "15歳", "food": "肉/魚", "hobby": "なし", "music": "なし", "manga": "キングダム", "tv": "なし", "team": "なし", "motto": "なし"}}}, {"r": "西前頭五枚目", "rr": "前頭", "n": "欧勝馬", "k": "おうしょうま", "p": "モンゴル", "b": "鳴戸", "id": 4108, "d": {"city": "モンゴル・トブ", "h": 190, "w": 162, "t": ["押し", "いなし"], "top": "小結", "v": {"幕内": 0, "十両": 1, "幕下": 1, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 1, "技能賞": 0, "金星": 0}, "born": "平成9年4月9日（29歳）", "real": "プレブスレン・デルゲルバヤル", "q": {"start_age": "18歳", "food": "ラム肉", "hobby": "なし", "music": "なし", "manga": "韓国ドラマ", "tv": "なし", "team": "なし", "motto": "やればできる"}}}, {"r": "東前頭六枚目", "rr": "前頭", "n": "朝乃山", "k": "あさのやま", "p": "富山県", "b": "高砂", "id": 3682, "d": {"city": "富山県富山市", "h": 188, "w": 172, "t": ["押し", "右四つ", "寄り"], "top": "大関", "v": {"幕内": 1, "十両": 1, "幕下": 1, "三段目": 2, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 2, "敢闘賞": 3, "技能賞": 1, "金星": 1}, "born": "平成6年3月1日（32歳）", "real": "石橋 広暉", "q": {"start_age": "10歳", "food": "ブリ/茶碗蒸し", "hobby": "ご飯", "music": "特になし", "manga": "サカモトファブル", "tv": "IPPONグランプリ", "team": "同郷のスポーツ選手", "motto": "一生懸命/不屈"}}}, {"r": "西前頭六枚目", "rr": "前頭", "n": "一山本", "k": "いちやまもと", "p": "北海道", "b": "放駒", "id": 3753, "d": {"city": "北海道岩内郡岩内町", "h": 190, "w": 160, "t": ["突き", "押し"], "top": "前頭", "v": {"幕内": 0, "十両": 2, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 2, "技能賞": 0, "金星": 1}, "born": "平成5年10月1日（32歳）", "real": "山本 大生", "q": {"start_age": "8歳", "food": "枝豆", "hobby": "若隆景グッズ集め", "music": "ジェニーハイ", "manga": "宇宙兄弟", "tv": "ざっくりYouTube", "team": "若隆景関", "motto": "推しは推せる時に推せ"}}}, {"r": "東前頭七枚目", "rr": "前頭", "n": "藤青雲", "k": "ふじせいうん", "p": "熊本県", "b": "藤島", "id": 4093, "d": {"city": "熊本県熊本市西区", "h": 185, "w": 149, "t": ["右四つ", "寄り"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 1, "三段目": 2, "序二段": 0, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 1, "技能賞": 0, "金星": 0}, "born": "平成9年12月5日（28歳）", "real": "東 龍輝", "q": {"start_age": "6歳", "food": "ステーキ", "hobby": "トレーニング", "music": "桑田佳祐", "manga": "ONE PIECE", "tv": "東京03", "team": "ドジャース", "motto": "一進一退"}}}, {"r": "西前頭七枚目", "rr": "前頭", "n": "錦富士", "k": "にしきふじ", "p": "青森県", "b": "伊勢ヶ濱", "id": 3742, "d": {"city": "青森県十和田市", "h": 184, "w": 155, "t": ["左四つ", "寄り"], "top": "前頭", "v": {"幕内": 0, "十両": 1, "幕下": 1, "三段目": 0, "序二段": 1, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 1, "技能賞": 0, "金星": 0}, "born": "平成8年7月22日（30歳）", "real": "小笠原 隆聖", "q": {"start_age": "9歳", "food": "寿司", "hobby": "サッカー/野球", "music": "AK-69", "manga": "名探偵コナン", "tv": "水曜日のダウンタウン", "team": "インテルナツィオナーレ・ミラノ/読売巨人軍", "motto": "明日野郎は馬鹿野郎"}}}, {"r": "東前頭八枚目", "rr": "前頭", "n": "尊富士", "k": "たけるふじ", "p": "青森県", "b": "伊勢ヶ濱", "id": 4171, "d": {"city": "青森県五所川原市", "h": 186, "w": 149, "t": ["突き", "押し"], "top": "前頭", "v": {"幕内": 1, "十両": 2, "幕下": 0, "三段目": 0, "序二段": 1, "序ノ口": 1}, "pz": {"殊勲賞": 1, "敢闘賞": 1, "技能賞": 1, "金星": 0}, "born": "平成11年4月9日（27歳）", "real": "石岡 弥輝也", "q": {"start_age": "", "food": "ヨーグルト", "hobby": "寝る", "music": "EXILE", "manga": "なし", "tv": "情熱大陸", "team": "10人ニキ", "motto": "休む"}}}, {"r": "西前頭八枚目", "rr": "前頭", "n": "平戸海", "k": "ひらどうみ", "p": "長崎県", "b": "境川", "id": 3705, "d": {"city": "長崎県平戸市", "h": 178, "w": 142, "t": ["突き", "押し", "右四つ", "寄り"], "top": "小結", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 1, "金星": 0}, "born": "平成12年4月20日（26歳）", "real": "坂口 雄貴", "q": {"start_age": "6歳", "food": "オムライス", "hobby": "映画鑑賞", "music": "EXILE", "manga": "なし", "tv": "しゃべくり007", "team": "なし", "motto": "なし"}}}, {"r": "東前頭九枚目", "rr": "前頭", "n": "宇良", "k": "うら", "p": "大阪府", "b": "木瀬", "id": 3616, "d": {"city": "大阪府寝屋川市", "h": 173, "w": 138, "t": ["押し", "足取り"], "top": "小結", "v": {"幕内": 0, "十両": 1, "幕下": 0, "三段目": 2, "序二段": 1, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 1, "金星": 2}, "born": "平成4年6月22日（34歳）", "real": "宇良 和輝", "q": {"start_age": "4歳", "food": "肉(ステーキヒレ)", "hobby": "オタマトーン", "music": "かりゆし58", "manga": "カイジ", "tv": "将棋放浪記", "team": "キックボクシング 大崎兄弟,小澤海斗", "motto": "吾唯足知"}}}, {"r": "西前頭九枚目", "rr": "前頭", "n": "獅司", "k": "しし", "p": "ウクライナ", "b": "雷", "id": 3990, "d": {"city": "ウクライナ・ザポリジャ", "h": 193, "w": 182, "t": ["押し"], "top": "前頭", "v": {"幕内": 0, "十両": 1, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成9年1月16日（29歳）", "real": "ソコロフスキー・セルギイ", "q": {"start_age": "21歳", "food": "寿司(特に甘エビ)", "hobby": "寝ること", "music": "なし", "manga": "MARVEL", "tv": "おもしろいやつ", "team": "レスリング", "motto": "なし"}}}, {"r": "東前頭十枚目", "rr": "前頭", "n": "王鵬", "k": "おうほう", "p": "東京都", "b": "大嶽", "id": 3844, "d": {"city": "東京都江東区", "h": 192, "w": 185, "t": ["突き", "押し"], "top": "関脇", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 1, "金星": 3}, "born": "平成12年2月14日（26歳）", "real": "納谷 幸之介", "q": {"start_age": "6歳", "food": "からあげ/果物/ピーマンの肉詰め", "hobby": "ゲーム", "music": "なし", "manga": "ドラゴンボール/ポケットモンスター/ONE PIECE", "tv": "もこうの実況/大和田伸也の隠れ家", "team": "なし", "motto": "なし"}}}, {"r": "西前頭十枚目", "rr": "前頭", "n": "金峰山", "k": "きんぼうざん", "p": "カザフスタン", "b": "木瀬", "id": 4112, "d": {"city": "カザフスタン・アルマティ", "h": 194, "w": 181, "t": ["突き", "押し"], "top": "前頭", "v": {"幕内": 0, "十両": 1, "幕下": 1, "三段目": 1, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 2, "技能賞": 0, "金星": 0}, "born": "平成9年6月24日（29歳）", "real": "バルタグル・イェルシン", "q": {"start_age": "19歳", "food": "寿司", "hobby": "サウナ", "music": "なし", "manga": "ワイルド・スピード", "tv": "クッキング", "team": "UFC", "motto": "まぁまぁね"}}}, {"r": "東前頭十一枚目", "rr": "前頭", "n": "若元春", "k": "わかもとはる", "p": "福島県", "b": "荒汐", "id": 3371, "d": {"city": "福島県福島市", "h": 186, "w": 149, "t": ["左四つ", "寄り"], "top": "関脇", "v": {"幕内": 0, "十両": 0, "幕下": 2, "三段目": 0, "序二段": 0, "序ノ口": 1}, "pz": {"殊勲賞": 1, "敢闘賞": 0, "技能賞": 1, "金星": 3}, "born": "平成5年10月5日（32歳）", "real": "大波 港", "q": {"start_age": "7歳", "food": "寿司", "hobby": "プロレス/ゴルフ", "music": "エドシーラン/aiko", "manga": "ハリーポッター/鋼の錬金術師/CLAMP", "tv": "有吉の壁", "team": "新日本プロレス/STARDOM/NOAH", "motto": "泰然自若"}}}, {"r": "西前頭十一枚目", "rr": "前頭", "n": "正代", "k": "しょうだい", "p": "熊本県", "b": "時津風", "id": 3521, "d": {"city": "熊本県宇土市", "h": 184, "w": 168, "t": ["右四つ", "寄り"], "top": "大関", "v": {"幕内": 1, "十両": 1, "幕下": 1, "三段目": 0, "序二段": 0, "序ノ口": 1}, "pz": {"殊勲賞": 1, "敢闘賞": 6, "技能賞": 0, "金星": 2}, "born": "平成3年11月5日（34歳）", "real": "正代 直也", "q": {"start_age": "7歳", "food": "オムライス", "hobby": "車", "music": "マカロニえんぴつ", "manga": "ダンダダン", "tv": "ダンダダン", "team": "プロ野球 吉田輝星選手", "motto": "思いやり"}}}, {"r": "東前頭十二枚目", "rr": "前頭", "n": "若隆景", "k": "わかたかかげ", "p": "福島県", "b": "荒汐", "id": 3761, "d": {"city": "福島県福島市", "h": 183, "w": 138, "t": ["右四つ", "寄り"], "top": "関脇", "v": {"幕内": 2, "十両": 1, "幕下": 2, "三段目": 1, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 1, "敢闘賞": 0, "技能賞": 7, "金星": 1}, "born": "平成6年12月6日（31歳）", "real": "大波 渥", "q": {"start_age": "7歳", "food": "寿司", "hobby": "なし", "music": "なし", "manga": "ONE PIECE一筋", "tv": "酒のツマミになる話", "team": "なし", "motto": "一意専心"}}}, {"r": "西前頭十二枚目", "rr": "前頭", "n": "朝白龍", "k": "あさはくりゅう", "p": "モンゴル", "b": "高砂", "id": 4175, "d": {"city": "モンゴル・ウランバートル", "h": 185, "w": 157, "t": ["右四つ", "寄り"], "top": "前頭", "v": {"幕内": 0, "十両": 1, "幕下": 1, "三段目": 0, "序二段": 0, "序ノ口": 1}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成11年1月8日（27歳）", "real": "ラグチャー・ジャミントクトホ", "q": {"start_age": "16歳", "food": "肉", "hobby": "ゲーム", "music": "なし", "manga": "ドラゴンボール", "tv": "Hikakin TV", "team": "なし", "motto": "パワー"}}}, {"r": "東前頭十三枚目", "rr": "前頭", "n": "朝紅龍", "k": "あさこうりゅう", "p": "大阪府", "b": "高砂", "id": 4101, "d": {"city": "大阪府四條畷市", "h": 178, "w": 122, "t": ["押し", "右四つ", "寄り"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 1, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成10年9月24日（27歳）", "real": "石崎 拓馬", "q": {"start_age": "8歳", "food": "ハンバーグ", "hobby": "トレーニング", "music": "AMEFURASSHI/King Gnu/WILYWNKA", "manga": "バキ", "tv": "水曜日のダウンタウン", "team": "俺", "motto": "なんとかなるでしょ"}}}, {"r": "西前頭十三枚目", "rr": "前頭", "n": "阿炎", "k": "あび", "p": "埼玉県", "b": "錣山", "id": 3485, "d": {"city": "埼玉県越谷市", "h": 186, "w": 167, "t": ["突き", "押し"], "top": "関脇", "v": {"幕内": 1, "十両": 2, "幕下": 3, "三段目": 1, "序二段": 1, "序ノ口": 0}, "pz": {"殊勲賞": 2, "敢闘賞": 4, "技能賞": 0, "金星": 5}, "born": "平成6年5月4日（32歳）", "real": "堀切 洸助", "q": {"start_age": "9歳", "food": "バナナ", "hobby": "PCゲーム", "music": "Mrs. GREEN APPLE", "manga": "ONE PIECE/クローズ", "tv": "親方ちゃんねる", "team": "東京グレートベアーズ/アビスパ福岡", "motto": "人生一度きり"}}}, {"r": "東前頭十四枚目", "rr": "前頭", "n": "翔猿", "k": "とびざる", "p": "東京都", "b": "追手風", "id": 3594, "d": {"city": "東京都江戸川区", "h": 173, "w": 135, "t": ["押し"], "top": "小結", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 1, "敢闘賞": 1, "技能賞": 0, "金星": 3}, "born": "平成4年4月24日（34歳）", "real": "岩崎 正也", "q": {"start_age": "7歳", "food": "フルーツ", "hobby": "写真/トランプ", "music": "玉置浩二/やしきたかじん", "manga": "金色のガッシュ!!", "tv": "愛のハイエナ", "team": "東京ヤクルトスワローズ", "motto": "感謝の気持ちと思いやり"}}}, {"r": "西前頭十四枚目", "rr": "前頭", "n": "千代翔馬", "k": "ちよしょうま", "p": "モンゴル", "b": "九重", "id": 3207, "d": {"city": "モンゴル・ウランバートル", "h": 184, "w": 144, "t": ["押し", "左四つ", "寄り"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 1, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 1}, "born": "平成3年7月20日（35歳）", "real": "石橋 翔馬", "q": {"start_age": "17歳", "food": "肉/魚", "hobby": "観光", "music": "長渕剛", "manga": "ドラゴンボール", "tv": "有吉ゼミ", "team": "侍ジャパン", "motto": "頑張れば良事(いいこと)がある!"}}}, {"r": "東前頭十五枚目", "rr": "前頭", "n": "朝翠龍", "k": "あさすいりゅう", "p": "大阪府", "b": "高砂", "id": 4285, "d": {"city": "大阪府四條畷市", "h": 175, "w": 120, "t": ["押し"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成12年8月9日（26歳）", "real": "石崎 涼馬", "q": {"start_age": "9歳", "food": "焼肉", "hobby": "銭湯巡り", "music": "サカナクション", "manga": "ベルセルク", "tv": "クレイジージャーニー", "team": "なし", "motto": "継続は力なり"}}}, {"r": "西前頭十五枚目", "rr": "前頭", "n": "時疾風", "k": "ときはやて", "p": "宮城県", "b": "時津風", "id": 3933, "d": {"city": "宮城県栗原市", "h": 179, "w": 135, "t": ["左四つ", "寄り", "上手投げ"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 1, "三段目": 0, "序二段": 1, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成8年8月25日（30歳）", "real": "冨栄 秀喜", "q": {"start_age": "8歳", "food": "米", "hobby": "アニメ鑑賞", "music": "サンボマスター", "manga": "ハイキュー!!", "tv": "世界の果てまでイッテQ!", "team": "なし", "motto": "不撓不屈"}}}, {"r": "東前頭十六枚目", "rr": "前頭", "n": "若ノ勝", "k": "わかのしょう", "p": "栃木県", "b": "湊川", "id": 4121, "d": {"city": "栃木県宇都宮市", "h": 178, "w": 143, "t": ["突き", "押し"], "top": "前頭", "v": {"幕内": 0, "十両": 1, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成15年8月22日（23歳）", "real": "竹田 章一郎", "q": {"start_age": "10歳", "food": "焼肉/タン", "hobby": "釣り", "music": "エレファントカシマシ", "manga": "進撃の巨人", "tv": "月曜から夜ふかし/ジャンクSPORTS", "team": "宇都宮ブレックス", "motto": "感謝の気持ちと思いやり"}}}, {"r": "西前頭十六枚目", "rr": "前頭", "n": "寿之富士", "k": "としのふじ", "p": "モンゴル", "b": "伊勢ヶ濱", "id": 4243, "d": {"city": "モンゴル・ウランバートル", "h": 195, "w": 156, "t": ["右四つ", "寄り", "上手投げ"], "top": "前頭", "v": {"幕内": 0, "十両": 0, "幕下": 0, "三段目": 0, "序二段": 1, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 0, "技能賞": 0, "金星": 0}, "born": "平成12年8月24日（26歳）", "real": "ウスフバヤル・デミデジャムツ", "q": {"start_age": "16歳", "food": "ラーメン/肉", "hobby": "バスケ観戦/相撲観戦", "music": "Bruno Mars", "manga": "ONE PIECE", "tv": "月曜から夜ふかし", "team": "NBA Sacramento Kings", "motto": "勝ち越し"}}}, {"r": "東前頭十七枚目", "rr": "前頭", "n": "湘南乃海", "k": "しょうなんのうみ", "p": "神奈川県", "b": "高田川", "id": 3553, "d": {"city": "神奈川県中郡大磯町", "h": 193, "w": 180, "t": ["左四つ", "寄り", "押し"], "top": "前頭", "v": {"幕内": 0, "十両": 1, "幕下": 0, "三段目": 0, "序二段": 0, "序ノ口": 0}, "pz": {"殊勲賞": 0, "敢闘賞": 1, "技能賞": 0, "金星": 0}, "born": "平成10年4月8日（28歳）", "real": "谷松 将人", "q": {"start_age": "15歳", "food": "寿司", "hobby": "動画鑑賞", "music": "湘南乃風/サザンオールスターズ", "manga": "NARUTO -ナルト-", "tv": "世界の果てまでイッテQ!", "team": "MLB 山本由伸選手", "motto": "明鏡止水"}}}];
+
+const RANKS=["横綱","大関","関脇","小結","前頭"];
+const TOPS=["横綱","大関","関脇","小結","前頭"];
+const TECH=["突き","押し","右四つ","左四つ","寄り","投げ","いなし","上手投げ","足取り"];
+const DIV=["幕内","十両","幕下","三段目","序二段","序ノ口"];
+const PRZ=["殊勲賞","敢闘賞","技能賞","金星"];
+const PREFS=[...new Set(R.map(x=>x.p))];
+const HS=[170,175,180,185,190,195];
+const WS=[100,120,140,160,180,200];
+const QFIELDS=[
+  {k:"start_age",label:"相撲を始めた年齢",icon:"🥋"},
+  {k:"food",label:"好きな食べ物",icon:"🍖"},
+  {k:"hobby",label:"趣味・マイブーム",icon:"🎯"},
+  {k:"music",label:"好きな音楽",icon:"🎵"},
+  {k:"manga",label:"好きな漫画・アニメ・映画",icon:"📚"},
+  {k:"tv",label:"好きなテレビ・YouTube",icon:"📺"},
+  {k:"team",label:"応援するチーム・選手",icon:"⚽"},
+  {k:"motto",label:"座右の銘・好きな言葉",icon:"✒️"}
+];
+
+function parseTags(raw){
+  if(!raw) return [];
+  return String(raw).split(/[\/／、,]/).map(s=>s.trim()).filter(Boolean);
+}
+function cityMap(){
+  const m={};
+  R.forEach(x=>{ if(x.d && x.d.city){ (m[x.p]=m[x.p]||new Set()).add(x.d.city); } });
+  const out={};
+  Object.keys(m).forEach(p=>out[p]=[...m[p]].sort());
+  return out;
+}
+const CITY_MAP = cityMap();
+
+const S={rank:[],name:"",pref:"",city:"",hMin:"",hMax:"",wMin:"",wMax:"",tech:[],top:[],win:[],prize:[],qField:"",qValue:""};
+
+function chips(key,arr){
+  return '<div class="chips">'+arr.map(v=>
+    `<label class="chip"><input type="checkbox" data-k="${key}" value="${v}"><span>${v}</span></label>`
+  ).join("")+'</div>';
+}
+function slider(key,min,max,step,unit,mid){
+  return `<div class="sl" data-key="${key}" data-min="${min}" data-max="${max}" data-step="${step}" data-unit="${unit}">
+    <div class="slv"></div>
+    <div class="slt">
+      <div class="slf"></div>
+      <input type="range" class="lo" min="${min-step}" max="${max}" step="${step}" value="${min-step}" aria-label="${unit}の下限">
+      <input type="range" class="hi" min="${min}" max="${max+step}" step="${step}" value="${max+step}" aria-label="${unit}の上限">
+    </div>
+    <div class="slx"><span>${min}${unit}未満</span><span>${mid}${unit}</span><span>${max}${unit}以上</span></div>
+  </div>`;
+}
+
+document.getElementById("panel").innerHTML = [
+ ["番付","rank",chips("rank",RANKS)],
+ ["力士名","name",`<label class="f">しこ名・よみがなの一部で検索</label>
+   <input type="text" data-k="name" placeholder="例：富士">`],
+ ["出身地","place",`<label class="f">都道府県・国</label>
+   <select id="prefSel"><option value="">すべて</option>${PREFS.map(p=>`<option>${p}</option>`).join("")}</select>
+   <div id="citySelWrap" style="display:none">
+     <label class="f">市区町村（登録があるものだけ表示）</label>
+     <select id="citySel"><option value="">すべて</option></select>
+   </div>`],
+ ["身長","h",slider("h",165,200,1,"cm",185)],
+ ["体重","w",slider("w",100,220,5,"kg",160)],
+ ["得意技","tech",chips("tech",TECH)],
+ ["最高位","top",chips("top",TOPS)],
+ ["戦歴（優勝経験）","win",chips("win",DIV)],
+ ["受賞歴","prize",chips("prize",PRZ)]
+].map(([t,k,body])=>`
+ <fieldset class="fs" data-g="${k}">
+   <legend>${t}</legend>
+   <button type="button" class="fh"><span>${t}<span class="cnt" data-c="${k}"></span></span><span class="arw">▼</span></button>
+   <div class="fb">${body}</div>
+ </fieldset>`).join("");
+
+document.querySelectorAll(".fh").forEach(b=>{
+  b.addEventListener("click",()=>b.closest(".fs").classList.toggle("open"));
+});
+document.getElementById("panel").addEventListener("change",e=>{
+  const k=e.target.dataset.k; if(!k)return;
+  if(e.target.type==="checkbox"){
+    const a=S[k]; const v=e.target.value;
+    e.target.checked ? a.push(v) : a.splice(a.indexOf(v),1);
+  } else S[k]=e.target.value;
+  render();
+});
+document.getElementById("panel").addEventListener("input",e=>{
+  if(e.target.type==="text"){ S[e.target.dataset.k]=e.target.value; render(); }
+});
+
+/* 出身地：都道府県→市区町村の連動プルダウン */
+function refreshCitySel(keepCity){
+  const wrap=document.getElementById("citySelWrap");
+  const sel=document.getElementById("citySel");
+  const cities = CITY_MAP[S.pref] || [];
+  if(S.pref && cities.length){
+    wrap.style.display="block";
+    sel.innerHTML = `<option value="">すべて</option>`+cities.map(c=>`<option ${c===keepCity?"selected":""}>${c}</option>`).join("");
+  }else{
+    wrap.style.display="none";
+    sel.innerHTML = `<option value="">すべて</option>`;
+  }
+}
+document.getElementById("prefSel").addEventListener("change",e=>{
+  S.pref=e.target.value; S.city="";
+  refreshCitySel();
+  render();
+});
+document.getElementById("citySel").addEventListener("change",e=>{
+  S.city=e.target.value;
+  render();
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  Object.keys(S).forEach(k=>{
+    if(k==="qField"||k==="qValue") S[k]="";
+    else S[k]=Array.isArray(S[k])?[]:"";
+  });
+  document.querySelectorAll("#panel input[type=checkbox]").forEach(c=>c.checked=false);
+  document.querySelectorAll("#panel input[type=text]").forEach(c=>c.value="");
+  document.getElementById("prefSel").value="";
+  refreshCitySel();
+  document.querySelectorAll(".sl").forEach(el=>el._reset());
+  render();
+});
+
+document.querySelectorAll(".sl").forEach(el=>{
+  const key=el.dataset.key, min=+el.dataset.min, max=+el.dataset.max,
+        step=+el.dataset.step, unit=el.dataset.unit;
+  const lmin=min-step, hmax=max+step;
+  const lo=el.querySelector(".lo"), hi=el.querySelector(".hi"),
+        fill=el.querySelector(".slf"), out=el.querySelector(".slv");
+  function upd(){
+    const l=+lo.value, h=+hi.value;
+    S[key+"Min"] = l<=lmin ? "" : String(l);
+    S[key+"Max"] = h>=hmax ? "" : String(h);
+    out.textContent = (l<=lmin?"下限なし":l+unit+"以上") + "　〜　" + (h>=hmax?"上限なし":h+unit+"以下");
+    const pos=v=>(v-lmin)/(hmax-lmin)*100;
+    fill.style.left=pos(l)+"%";
+    fill.style.right=(100-pos(h))+"%";
+    render();
+  }
+  lo.addEventListener("input",()=>{ if(+lo.value>+hi.value) hi.value=lo.value; upd(); });
+  hi.addEventListener("input",()=>{ if(+hi.value<+lo.value) lo.value=hi.value; upd(); });
+  el._reset=()=>{ lo.value=lmin; hi.value=hmax; upd(); };
+  el._reset();
+});
+
+function match(x){
+  if(S.rank.length && !S.rank.includes(x.rr)) return false;
+  if(S.name && !(x.n.includes(S.name)||x.k.includes(S.name))) return false;
+  if(S.pref && x.p!==S.pref) return false;
+  if(S.qField && !(x.d && x.d.q && parseTags(x.d.q[S.qField]).includes(S.qValue))) return false;
+  const needDetail = S.city||S.hMin||S.hMax||S.wMin||S.wMax||S.tech.length||S.top.length||S.win.length||S.prize.length;
+  if(needDetail && !x.d) return false;
+  if(!x.d) return true;
+  const d=x.d;
+  if(S.city && !(d.city||"").includes(S.city)) return false;
+  if(S.hMin && d.h < +S.hMin) return false;
+  if(S.hMax && d.h > +S.hMax) return false;
+  if(S.wMin && d.w < +S.wMin) return false;
+  if(S.wMax && d.w > +S.wMax) return false;
+  if(S.tech.length && !S.tech.every(t=>d.t.includes(t))) return false;
+  if(S.top.length && !S.top.includes(d.top)) return false;
+  if(S.win.length && !S.win.every(v=>d.v[v]>0)) return false;
+  if(S.prize.length && !S.prize.every(p=>d.pz[p]>0)) return false;
+  return true;
+}
+
+function renderQ(d){
+  if(!d || !d.q) return "";
+  const rows = QFIELDS.map(f=>{
+    const raw=d.q[f.k]; if(!raw) return "";
+    const tags=parseTags(raw);
+    const chipsHtml=tags.map(t=>`<span class="qtag" data-qf="${f.k}" data-qv="${t.replace(/"/g,"&quot;")}">${t}</span>`).join("");
+    return `<div class="qrow"><span class="qlabel">${f.icon} ${f.label}</span><div class="qtags">${chipsHtml}</div></div>`;
+  }).join("");
+  if(!rows) return "";
+  return `<div class="qbox"><div class="qtitle">力士アンケート（タップで同じ回答の力士を絞り込み）</div>${rows}</div>`;
+}
+
+function render(){
+  const g={rank:S.rank.length,name:S.name?1:0,
+    place:(S.pref?1:0)+(S.city?1:0),
+    h:(S.hMin?1:0)+(S.hMax?1:0),w:(S.wMin?1:0)+(S.wMax?1:0),
+    tech:S.tech.length,top:S.top.length,win:S.win.length,prize:S.prize.length};
+  Object.entries(g).forEach(([k,v])=>{
+    const el=document.querySelector(`[data-c="${k}"]`); if(el) el.textContent=v?`　${v}件選択中`:"";
+  });
+
+  const qb=document.getElementById("activeQBar");
+  if(S.qField){
+    const f=QFIELDS.find(x=>x.k===S.qField);
+    qb.innerHTML=`<div class="activeq"><span>${f.icon} ${f.label}「${S.qValue}」の力士だけ表示中</span><button type="button" id="clearQ">解除</button></div>`;
+    document.getElementById("clearQ").onclick=()=>{ S.qField=""; S.qValue=""; render(); };
+  }else{
+    qb.innerHTML="";
+  }
+
+  const hits=R.filter(match);
+  document.getElementById("hit").textContent=hits.length;
+  document.getElementById("list").innerHTML = hits.length ? hits.map(x=>{
+    const d=x.d;
+    let badges="";
+    if(d){
+      badges=[...DIV.filter(v=>d.v[v]>0).map(v=>`${v}優勝 ${d.v[v]}回`),
+              ...PRZ.filter(p=>d.pz[p]>0).map(p=>`${p} ${d.pz[p]}${p==="金星"?"個":"回"}`)]
+             .map(t=>`<span class="badge">${t}</span>`).join("");
+    }
+    return `<div class="card">
+      <div class="top"><div class="nm">${x.n}<span class="kn">${x.k}</span></div><div class="rank">${x.r}</div></div>
+      <dl>
+        <dt>所属部屋</dt><dd>${x.b}</dd>
+        <dt>出身地</dt><dd>${d?d.city:x.p}</dd>
+        ${d?`<dt>身長・体重</dt><dd>${d.h}cm ／ ${d.w}kg</dd>
+        <dt>得意技</dt><dd>${d.t.join("・")}</dd>
+        <dt>最高位</dt><dd>${d.top}</dd>
+        <dt>生年月日</dt><dd>${d.born}</dd>`:""}
+      </dl>
+      ${badges?`<div class="badges">${badges}</div>`:""}
+      ${d?"":`<div class="nodata">身長・体重・得意技などの詳細データは未取得です</div>`}
+      ${renderQ(d)}
+      <a href="https://www.sumo.or.jp/ResultRikishiData/profile/${x.id}/" target="_blank" rel="noopener">公式プロフィールを見る →</a>
+    </div>`;
+  }).join("") : `<div class="empty">条件に合う力士はいませんでした。<br>条件をゆるめてお試しください。</div>`;
+}
+
+document.getElementById("list").addEventListener("click",e=>{
+  const el=e.target.closest(".qtag");
+  if(!el) return;
+  S.qField=el.dataset.qf; S.qValue=el.dataset.qv;
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+render();
+</script>
+</body>
+</html>
