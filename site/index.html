@@ -33,7 +33,7 @@
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
 body{
   margin:0;
   background:var(--sumi);
@@ -693,6 +693,93 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   .mikoro{ grid-template-columns:1fr; }
   .panel{ padding:17px 16px 15px; }
 }
+
+/* ============================================================
+   観戦ガイド
+   ============================================================ */
+.guide{
+  background:var(--sumi); color:var(--kinari);
+  padding:clamp(56px,6.6vw,96px) 0 clamp(60px,7vw,100px);
+  border-top:1px solid var(--rule-soft);
+}
+.guide__inner{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); }
+.guide .sec-head{ align-items:baseline; flex-wrap:wrap; }
+.guide .sec-head h2{ color:var(--kinari); }
+.guide .sec-head__note{ color:var(--kinari-dim); }
+.guide__lede{ margin:0 0 clamp(30px,3.6vw,46px); max-width:60ch; font-size:14.5px; line-height:2.1; color:#CFC8B9; }
+.guide h3{
+  margin:0 0 16px; font-family:var(--mincho); font-weight:700;
+  font-size:clamp(17px,1.7vw,20px); letter-spacing:.08em; color:var(--kin-lt);
+  display:flex; align-items:baseline; gap:12px;
+}
+.guide h3 span{ font-size:12px; letter-spacing:.06em; color:var(--kinari-dim); font-family:var(--gothic); font-weight:400; }
+
+/* 一日の流れ */
+.timeline{
+  list-style:none; margin:0 0 10px; padding:0;
+  display:grid; grid-template-columns:repeat(5,1fr);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+}
+.timeline li{ padding:20px 18px 22px; border-left:1px solid var(--rule-soft); }
+.timeline li:first-child{ border-left:0; padding-left:0; }
+.timeline time{
+  display:block; font-family:var(--mincho); font-weight:700;
+  font-size:clamp(22px,2.3vw,28px); letter-spacing:.02em; color:var(--kinari); line-height:1.2;
+}
+.timeline time small{ font-size:.5em; font-weight:500; color:var(--kinari-dim); margin-left:2px; }
+.timeline b{ display:block; margin:10px 0 6px; font-family:var(--mincho); font-size:15px; letter-spacing:.06em; color:var(--kin-lt); }
+.timeline p{ margin:0; font-size:12.5px; line-height:1.9; color:#B9B1A1; }
+.timeline .is-peak b{ color:#F0C98A; }
+.timeline .is-peak time{ color:#F6E3BE; }
+.guide__note{ margin:0 0 clamp(40px,4.6vw,60px); font-size:11.5px; line-height:1.9; color:#8E8676; }
+
+.guide__cols{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(32px,4vw,64px); align-items:start; }
+
+/* 席の種類 */
+.seats{ margin:0; }
+.seats div{ display:grid; grid-template-columns:7.5em 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--rule-soft); }
+.seats div:last-child{ border-bottom:1px solid var(--rule-soft); }
+.seats dt{ font-family:var(--mincho); font-weight:700; font-size:15px; letter-spacing:.06em; color:var(--kinari); }
+.seats dt small{ display:block; font-size:11px; font-weight:500; color:var(--kinari-dim); letter-spacing:.04em; }
+.seats dd{ margin:0; font-size:13px; line-height:1.9; color:#C4BCAB; }
+.guide__ticket{ margin:18px 0 0; font-size:13px; line-height:1.95; color:#C4BCAB; }
+.guide__ticket a{ color:var(--kin-lt); text-underline-offset:3px; }
+
+/* 観戦のマナー */
+.manners{ list-style:none; margin:0; padding:0; counter-reset:m; }
+.manners li{
+  position:relative; padding:13px 0 13px 2.6em; border-top:1px solid var(--rule-soft);
+  font-size:13px; line-height:1.9; color:#C4BCAB;
+}
+.manners li:last-child{ border-bottom:1px solid var(--rule-soft); }
+.manners li::before{
+  position:absolute; left:0; top:11px;
+  font-family:var(--mincho); font-weight:700; font-size:17px; color:var(--hi);
+}
+.manners li:nth-child(1)::before{ content:"一"; }
+.manners li:nth-child(2)::before{ content:"二"; }
+.manners li:nth-child(3)::before{ content:"三"; }
+.manners li:nth-child(4)::before{ content:"四"; }
+.manners b{ color:var(--kinari); font-weight:700; }
+.guide__home{
+  margin:26px 0 0; padding:16px 18px; border:1px solid var(--rule);
+  font-size:13px; line-height:1.95; color:#C4BCAB;
+}
+.guide__home b{ display:block; margin-bottom:4px; font-family:var(--mincho); color:var(--kin-lt); letter-spacing:.06em; }
+
+@media (max-width:980px){
+  .timeline{ grid-template-columns:1fr; border-bottom:0; }
+  .timeline li, .timeline li:first-child{
+    display:grid; grid-template-columns:5.2em 1fr; column-gap:16px;
+    padding:16px 0; border-left:0; border-bottom:1px solid var(--rule-soft);
+  }
+  .timeline time{ grid-row:1 / span 2; font-size:22px; }
+  .timeline b{ margin:0 0 4px; }
+  .guide__cols{ grid-template-columns:1fr; }
+}
+@media (max-width:640px){
+  .seats div{ grid-template-columns:1fr; gap:4px; }
+}
 </style>
 </head>
 <body>
@@ -750,7 +837,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 </svg>
 
 <header class="header">
-  <a class="brand" href="#">
+  <a class="brand" href="#top">
     <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
       <circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/>
       <circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/>
@@ -764,11 +851,11 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   </a>
 
   <nav class="nav" aria-label="メインメニュー">
-    <a href="#">ホーム</a>
-    <a href="#">相撲の基礎知識</a>
+    <a href="#top">ホーム</a>
+    <a href="#basics">相撲の基礎知識</a>
     <a href="/rikishi">番付・力士</a>
-    <a href="#">今場所の見どころ</a>
-    <a href="#">観戦ガイド</a>
+    <a href="#mikoro">今場所の見どころ</a>
+    <a href="#guide">観戦ガイド</a>
   </nav>
 
   <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
@@ -778,15 +865,15 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
 <nav class="drawer" id="drawer" aria-label="モバイルメニュー">
   <button class="drawer__close" id="drawerClose" aria-label="メニューを閉じる">×</button>
-  <a href="#">ホーム</a>
-  <a href="#">相撲の基礎知識</a>
+  <a href="#top">ホーム</a>
+  <a href="#basics">相撲の基礎知識</a>
   <a href="/rikishi">番付・力士</a>
-  <a href="#">今場所の見どころ</a>
-  <a href="#">観戦ガイド</a>
+  <a href="#mikoro">今場所の見どころ</a>
+  <a href="#guide">観戦ガイド</a>
 </nav>
 
 <main>
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="hero__media">
       <img src="assets/hero-rikishi.jpg" alt="土俵の上で塩を撒き、四股を踏む力士">
     </div>
@@ -815,7 +902,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   <section class="gateway" aria-label="主なコンテンツ">
     <ul class="gateway__list">
       <li>
-        <a class="card" href="#">
+        <a class="card" href="#basics">
           <svg class="card__icon" aria-hidden="true"><use href="#i-dohyo"/></svg>
           <span class="card__label">大相撲の<br>基本を知る</span>
           <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -829,14 +916,14 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
         </a>
       </li>
       <li>
-        <a class="card" href="#">
+        <a class="card" href="#mikoro">
           <svg class="card__icon" aria-hidden="true"><use href="#i-keshomawashi"/></svg>
           <span class="card__label">今場所の<br>見どころ</span>
           <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       </li>
       <li>
-        <a class="card" href="#">
+        <a class="card" href="#guide">
           <svg class="card__icon" aria-hidden="true"><use href="#i-ticket"/></svg>
           <span class="card__label">観戦ガイド</span>
           <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -845,7 +932,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
     </ul>
   </section>
 
-  <section class="banzuke" aria-labelledby="banzuke-title">
+  <section class="banzuke" id="banzuke" aria-labelledby="banzuke-title">
     <div class="banzuke__paper" aria-hidden="true">
       <img src="assets/banzuke-paper.jpg" alt="">
     </div>
@@ -912,7 +999,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   </section>
 
 
-  <section class="basics" aria-labelledby="basics-title">
+  <section class="basics" id="basics" aria-labelledby="basics-title">
     <div class="basics__inner">
       <div class="sec-head">
         <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -990,7 +1077,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   </section>
 
 
-  <section class="basho-sec" aria-labelledby="mikoro-title">
+  <section class="basho-sec" id="mikoro" aria-labelledby="mikoro-title">
     <div class="basho-sec__inner">
       <div class="sec-head">
         <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -1062,6 +1149,84 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
     </div>
   </section>
 
+  <section class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide__inner">
+      <div class="sec-head">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/>
+          <circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/>
+          <g transform="translate(8 8)" color="#EDE6D8"><use href="#i-ticket" width="24" height="24"/></g>
+        </svg>
+        <h2 id="guide-title">観戦ガイド</h2>
+        <p class="sec-head__note">はじめて国技館へ行く方へ</p>
+      </div>
+
+      <p class="guide__lede">本場所は、朝から夕方まで一日じゅう取組が続きます。番付の下の力士から順番に土俵に上がり、テレビでおなじみの力士が登場するのは午後から。はじめての観戦なら、十両の土俵入りに間に合うように出かけるのがおすすめです。</p>
+
+      <h3>一日の流れ<span>東京場所（両国国技館）の目安</span></h3>
+      <ol class="timeline">
+        <li>
+          <time>9:00<small>頃</small></time>
+          <b>取組がはじまる</b>
+          <p>序ノ口から。入門したばかりの若い力士たちの取組です。</p>
+        </li>
+        <li>
+          <time>14:15<small>頃</small></time>
+          <b>十両土俵入り</b>
+          <p>ここからが「関取」。色あざやかな化粧まわし姿で登場します。</p>
+        </li>
+        <li class="is-peak">
+          <time>15:40<small>頃</small></time>
+          <b>幕内・横綱土俵入り</b>
+          <p>一日でいちばん華やかな時間。横綱の土俵入りは必見です。</p>
+        </li>
+        <li class="is-peak">
+          <time>16:00<small>頃</small></time>
+          <b>幕内の取組</b>
+          <p>上位の力士が次々に登場。最後の一番を「結びの一番」と呼びます。</p>
+        </li>
+        <li>
+          <time>18:00<small>頃</small></time>
+          <b>弓取式</b>
+          <p>結びの一番のあとの締めくくりの儀式。跳ね太鼓に送られて帰ります。</p>
+        </li>
+      </ol>
+      <p class="guide__note">時間は日本相撲協会の観戦ガイドにもとづく目安です。13日目以降は取組の開始が遅くなるなど、日によって変わります。最新の情報は公式サイトでご確認ください。</p>
+
+      <div class="guide__cols">
+        <div>
+          <h3>席の種類</h3>
+          <dl class="seats">
+            <div>
+              <dt>タマリ席<small>土俵のすぐそば</small></dt>
+              <dd>力士がぶつかる音まで聞こえる、いちばん近い席。そのぶん決まりがきびしく、飲食や撮影はできません。</dd>
+            </div>
+            <div>
+              <dt>マス席<small>1階の座敷席</small></dt>
+              <dd>四角く区切られた席に座って観戦します。お弁当や飲みものを楽しみながら、ゆったり見られます。靴は席の後ろにしまいます。</dd>
+            </div>
+            <div>
+              <dt>イス席<small>2階のいす席</small></dt>
+              <dd>土俵全体を見わたせる席。手ごろな価格のものが多く、はじめての観戦にも向いています。</dd>
+            </div>
+          </dl>
+          <p class="guide__ticket">チケットは、<a href="https://www.sumo.or.jp/" target="_blank" rel="noopener">日本相撲協会公式サイト</a>の案内から購入できます。発売日は場所ごとに発表され、週末や千秋楽は早く売り切れることがあります。</p>
+        </div>
+
+        <div>
+          <h3>観戦のマナー</h3>
+          <ol class="manners">
+            <li><b>立ち合いの瞬間は静かに。</b>力士が呼吸を合わせる大事な時間です。</li>
+            <li><b>ヤジや指笛はしない。</b>声援は名前を呼ぶくらいがちょうどいいです。</li>
+            <li><b>物を投げない。</b>大きな番狂わせでも、座布団は投げません。</li>
+            <li><b>再入場は1日1回まで。</b>国技館では南門から、チケットを見せて入ります。</li>
+          </ol>
+          <p class="guide__home"><b>会場に行けない日は</b>テレビやネットの中継でも楽しめます。NHKでは夕方を中心に幕内の取組を中継しています。放送・配信の予定は、各局・各サービスでご確認ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="closing" aria-labelledby="closing-title">
     <div class="closing__media" aria-hidden="true">
       <img src="assets/kokugikan.jpg" alt="取組前の両国国技館。土俵と吊り屋根、四方を囲む枡席">
@@ -1072,8 +1237,8 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
       <div class="closing__body">
         <p class="basho"><b>次の本場所は 一月場所</b><span>両国国技館／日程は公式サイトでご確認ください</span></p>
         <h2 id="closing-title">大相撲を、もっと楽しむために。</h2>
-        <p>相撲のことを知ると、観戦はもっと面白くなる。このガイドを読んで、ぜひ国技館へ足を運んでみてください。</p>
-        <a class="btn" href="#">観戦ガイドを見る<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p>相撲のことを知ると、観戦はもっと面白くなります。日程やチケットの最新情報は、日本相撲協会の公式サイトで確認できます。</p>
+        <a class="btn" href="https://www.sumo.or.jp/" target="_blank" rel="noopener">日本相撲協会 公式サイトへ<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -1081,7 +1246,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
 <footer class="footer">
   <div class="footer__inner">
-    <a class="brand" href="#">
+    <a class="brand" href="#top">
       <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/>
         <circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/>
@@ -1092,11 +1257,11 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
       </span>
     </a>
     <nav aria-label="フッターメニュー">
-      <a href="#">ホーム</a>
-      <a href="#">相撲の基礎知識</a>
+      <a href="#top">ホーム</a>
+      <a href="#basics">相撲の基礎知識</a>
       <a href="/rikishi">番付・力士</a>
-      <a href="#">今場所の見どころ</a>
-      <a href="#">観戦ガイド</a>
+      <a href="#mikoro">今場所の見どころ</a>
+      <a href="#guide">観戦ガイド</a>
     </nav>
     <small>© 2026 大相撲を楽しもう</small>
   </div>

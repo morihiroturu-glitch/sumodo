@@ -1,2 +1,5 @@
 [build]
   publish = "site"
+  # site/ と netlify.toml に変更がないとき（ルールやバックログだけの変更）は、
+  # ビルドをスキップしてNetlifyのクレジットを節約する
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/ netlify.toml"
