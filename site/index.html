@@ -479,7 +479,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   font-size:12.5px; letter-spacing:.08em; color:var(--suna);
 }
 .basho b{ font-family:var(--mincho); font-size:15px; letter-spacing:.06em; color:var(--kin-lt); }
-.basho span{ white-space:nowrap; }
+.basho span{ white-space:normal; }
 
 .btn{
   display:inline-flex; align-items:center; gap:12px;
@@ -677,6 +677,13 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .basho-sec__note{
   margin:clamp(20px,2.4vw,30px) 0 0; font-size:11.5px; line-height:1.9; color:#7A7263;
 }
+.basho-sec__alert{
+  margin:0 0 clamp(20px,2.4vw,28px); max-width:64ch;
+  padding:12px 16px; border-left:3px solid var(--hi);
+  background:rgba(166,39,44,.06);
+  font-size:13px; line-height:1.9; color:#3A3328;
+}
+.basho-sec__alert b{ color:#8A2025; font-weight:700; }
 
 @media (max-width:980px){
   .mikoro{ grid-template-columns:1fr 1fr; }
@@ -995,6 +1002,8 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
         <p class="sec-head__note">令和八年 九月場所（秋場所）／9月13日（日）〜9月27日（日）・両国国技館</p>
       </div>
 
+      <p class="basho-sec__alert" role="note"><b>お知らせ</b>　この欄は、すでに終わった<b>令和八年 九月場所</b>の場所前の内容です。次の<b>一月場所</b>の番付が発表されたら、新しい見どころに更新します。</p>
+
       <p class="lede">秋場所は、綱取りに挑む大関・霧島と、大関昇進をうかがう関脇・熱海富士が軸になります。加えて、藤ノ川と伯乃富士がそろって初の三役へ。横綱・豊昇龍が初日から休場するなか、上位の顔ぶれがどう入れ替わるかが最大の焦点です。</p>
 
       <div class="mikoro">
@@ -1049,7 +1058,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
         </div>
       </div>
 
-      <p class="basho-sec__note">番付・力士情報は、令和8年8月31日発表の九月場所番付にもとづきます。取組結果により随時更新してください。</p>
+      <p class="basho-sec__note">番付・力士情報は、令和8年8月31日発表の九月場所番付にもとづく、場所前の情報です。最新の番付・成績は日本相撲協会公式サイトでご確認ください。</p>
     </div>
   </section>
 
@@ -1061,7 +1070,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
     <div class="closing__inner">
       <div class="closing__body">
-        <p class="basho"><b>令和八年 九月場所</b><span>9月13日（日）〜9月27日（日）／両国国技館</span></p>
+        <p class="basho"><b>次の本場所は 一月場所</b><span>両国国技館／日程は公式サイトでご確認ください</span></p>
         <h2 id="closing-title">大相撲を、もっと楽しむために。</h2>
         <p>相撲のことを知ると、観戦はもっと面白くなる。このガイドを読んで、ぜひ国技館へ足を運んでみてください。</p>
         <a class="btn" href="#">観戦ガイドを見る<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
