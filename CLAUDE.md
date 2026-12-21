@@ -1,7 +1,7 @@
 # 大相撲を楽しもう（sumodo）— 編集チームの共通ルール
 
 このファイルは、サイトを改善するClaudeの編集チーム全員が、作業の最初に必ず読むルールです。
-公開URL：https://sumodo.netlify.app （GitHubの main ブランチが Netlify で自動公開されます）
+公開URL：https://www.sumodo.jp （GitHubの main ブランチが Netlify で自動公開されます）
 
 ## サイトの目的と読者
 - 読者は **大相撲をはじめて見る人**。専門用語は必ずかみくだいて説明する

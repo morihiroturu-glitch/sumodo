@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sumodo.netlify.app/sitemap.xml
+Sitemap: https://www.sumodo.jp/sitemap.xml

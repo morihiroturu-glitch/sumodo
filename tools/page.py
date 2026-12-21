@@ -1,7 +1,7 @@
 """記事ページの共通の枠（ヘッダー・フッター・スタイル）を組み立てる。"""
 import json
 
-SITE = "https://sumodo.netlify.app"
+SITE = "https://www.sumodo.jp"
 
 CSS = r"""
 :root{
