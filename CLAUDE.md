@@ -1,7 +1,7 @@
 # 大相撲を楽しもう（sumodo）— 編集チームの共通ルール
 
 このファイルは、サイトを改善するClaudeの編集チーム全員が、作業の最初に必ず読むルールです。
-公開URL：https://www.sumodo.jp （GitHubの main ブランチが Netlify で自動公開されます）
+公開URL：https://www.sumodo.jp （GitHubの main ブランチが Netlify で自動公開されます）／X：@sumodo_jp（https://x.com/sumodo_jp）
 
 ## 費用の方針
 - **基本は無料の範囲で運用する**（GitHub Free、Netlify無料プラン、Buffer無料プランなど）。有料サービスやお金のかかる機能を使う提案は、理由と金額を書いてバックログの「人間の承認待ちの提案」に入れるまでにとどめる

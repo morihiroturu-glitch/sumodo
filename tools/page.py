@@ -134,7 +134,7 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
         "inLanguage": "ja", "mainEntityOfPage": url,
         "image": SITE + "/assets/hero-rikishi.jpg",
         "author": {"@type": "Organization", "name": "大相撲を楽しもう"},
-        "publisher": {"@type": "Organization", "name": "大相撲を楽しもう"},
+        "publisher": {"@type": "Organization", "name": "大相撲を楽しもう", "url": SITE + "/", "sameAs": ["https://x.com/sumodo_jp"]},
     }, {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p}
@@ -166,6 +166,7 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/hero-rikishi.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sumodo_jp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -190,7 +191,7 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
 </main>
 
 <footer class="foot"><div class="foot__in">
-  <a href="/">ホーム</a>{NAV}
+  <a href="/">ホーム</a>{NAV}<a href="https://x.com/sumodo_jp" target="_blank" rel="noopener me">X（@sumodo_jp）</a>
   <small>© 2026 大相撲を楽しもう</small>
 </div></footer>
 </body>

@@ -6,6 +6,7 @@
 - 新記事：初場所の番付発表号（news/2027-01-banzuke）、十両と幕下の違い（guide/juryo-makushita）
 - 力士ページを一月場所の番付に更新し、新入幕・再入幕・三役復帰・カド番・改名のバッジと絞り込みを追加。トップの見どころを初場所に差し替え
 - 独自ドメイン www.sumodo.jp（メイン）に合わせて、canonical・OGP・サイトマップなどの住所表記を変更
+- X（@sumodo_jp）へのリンクをフッターに追加し、構造化データ（sameAs）と twitter:site を設定
 - 検索対策：各ページの title・description・canonical・OGP・構造化データ、sitemap.xml・robots.txt を追加
 
 ## 2026-12-21（第2回 緊急編集会議・リニューアル第1弾）
