@@ -42,6 +42,9 @@ def src(items):
 SERIES = """<div class="related"><b>「両国で相撲を楽しむ」シリーズ</b><ul>
 <li><a href="/guide/ryogoku">両国で相撲を楽しむ一日（まとめ・モデルコース）</a></li>
 <li><a href="/guide/ryogoku-chanko">ちゃんこって何？　両国のちゃんこと国技館グルメ</a></li>
+<li><a href="/guide/ryogoku-walk">国技館から歩いて行けるお店・お土産・名所</a></li>
+<li><a href="/guide/chanko-kaerimichi">観戦の帰りに寄りたい、ちゃんこのお店（両国の外）</a></li>
+<li><a href="/guide/moto-rikishi-mise">元力士のお店をたずねる</a></li>
 <li><a href="/guide/ryogoku-omiyage">両国の相撲みやげ・グッズ</a></li>
 <li><a href="/guide/ryogoku-meisho">観戦の前後に寄りたい、相撲ゆかりの名所</a></li>
 <li><a href="/guide/kokugikan">両国国技館への行き方と、服装・持ち物のきほん</a></li>
@@ -105,6 +108,9 @@ HUB = f"""
 <a href="/guide/ryogoku-chanko"><b>ちゃんことグルメ</b><span>ちゃんこって何？　国技館の名物と、両国のちゃんこのお店</span></a>
 <a href="/guide/ryogoku-omiyage"><b>お土産・グッズ</b><span>国技館の売店、相撲グッズのお店、両国の和菓子</span></a>
 <a href="/guide/ryogoku-meisho"><b>相撲ゆかりの名所</b><span>相撲博物館、回向院、野見宿禰神社、江戸NORENの土俵</span></a>
+<a href="/guide/ryogoku-walk"><b>歩いて行ける所</b><span>国技館から近い順に、ちゃんこ・お土産・名所</span></a>
+<a href="/guide/chanko-kaerimichi"><b>帰り道のちゃんこ</b><span>錦糸町・上野・浅草・銀座など、両国の外のお店</span></a>
+<a href="/guide/moto-rikishi-mise"><b>元力士のお店</b><span>部屋の味を受けつぐ、両国と東京のお店</span></a>
 <a href="/guide/kokugikan"><b>国技館への行き方</b><span>最寄り駅、服装と持ち物、再入場のルール</span></a>
 </div>
 {NOTE}
