@@ -48,6 +48,7 @@ SERIES = """<div class="related"><b>「両国で相撲を楽しむ」シリー�
 <li><a href="/guide/ryogoku-omiyage">両国の相撲みやげ・グッズ</a></li>
 <li><a href="/guide/ryogoku-meisho">観戦の前後に寄りたい、相撲ゆかりの名所</a></li>
 <li><a href="/guide/kokugikan">両国国技館への行き方と、服装・持ち物のきほん</a></li>
+<li><a href="/guide/kokugikan-parking">国技館に車で行くなら？　駐車場の探し方</a></li>
 </ul></div>"""
 
 NOTE = ('<p style="font-size:13.5px;color:var(--ink-2)">※お店の情報は、下の情報源で確認できた範囲で書いています。'
