@@ -271,7 +271,8 @@ for path, title, desc, kicker, h1, body, faq, crumb in PAGES:
         crumbs.append(("両国で相撲を楽しむ", "/guide/ryogoku"))
     crumbs.append((crumb, path))
     html = page(path=path, title=title, description=desc, kicker=kicker, h1=h1,
-                published=DATE, modified=DATE, crumbs=crumbs, body=body, faq=faq)
+                published=DATE, modified=DATE, crumbs=crumbs, body=body, faq=faq,
+                alternates={"ja": "/guide/ryogoku", "en": "/en/guide/ryogoku"} if path == "/guide/ryogoku" else None)
     fn = os.path.join(out, path.lstrip("/") + ".html")
     open(fn, "w", encoding="utf-8").write(html)
     print("ok", fn, len(html), "desc", len(desc))

@@ -144,42 +144,63 @@ MARK = """<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r=
 NAV = """<a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a>"""
 
 
-def page(*, path, title, description, kicker, h1, published, modified, crumbs, body, faq=None, kind="Article"):
+NAV_EN = """<a href="/en/">Home</a><a href="/en/guide/kokugikan">Watching sumo at Kokugikan</a><a href="/en/guide/ryogoku">A day in Ryogoku</a><a href="/">日本語</a>"""
+
+T = {
+    "ja": dict(home="ホーム", homep="/", site="大相撲を楽しもう", sub="はじめての方へ、やさしく解説", faq="よくある質問",
+               nav=None, crumb="パンくずリスト", menu="メインメニュー", by="公開｜大相撲を楽しもう 編集部", copy="© 2026 大相撲を楽しもう"),
+    "en": dict(home="Home", homep="/en/", site="Enjoy Grand Sumo", sub="A gentle guide for first-timers", faq="FAQ",
+               nav=None, crumb="Breadcrumb", menu="Main menu", by="| sumodo.jp editors", copy="© 2026 Enjoy Grand Sumo (sumodo.jp)"),
+}
+
+
+def page(*, path, title, description, kicker, h1, published, modified, crumbs, body, faq=None, kind="Article", lang="ja", alternates=None):
+    t = T[lang]
+    nav = NAV if lang == "ja" else NAV_EN
     url = SITE + path
     ld = [{
         "@context": "https://schema.org", "@type": kind,
         "headline": h1, "description": description,
         "datePublished": published, "dateModified": modified,
-        "inLanguage": "ja", "mainEntityOfPage": url,
+        "inLanguage": lang, "mainEntityOfPage": url,
         "image": SITE + "/assets/hero-rikishi.jpg",
-        "author": {"@type": "Organization", "name": "大相撲を楽しもう"},
+        "author": {"@type": "Organization", "name": t["site"]},
         "publisher": {"@type": "Organization", "name": "大相撲を楽しもう", "url": SITE + "/", "sameAs": ["https://x.com/sumodo_jp"]},
     }, {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p}
-                            for i, (n, p) in enumerate([("ホーム", "/")] + crumbs)],
+                            for i, (n, p) in enumerate([(t["home"], t["homep"])] + crumbs)],
     }]
     if faq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage",
                    "mainEntity": [{"@type": "Question", "name": q,
                                    "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
-        faq_html = '<h2 id="faq">よくある質問</h2>\n<dl class="faq">' + "".join(
+        faq_html = f'<h2 id="faq">{t["faq"]}</h2>\n<dl class="faq">' + "".join(
             f"<dt>{q}</dt><dd>{a}</dd>" for q, a in faq) + "</dl>"
         body = body.replace("<!--FAQ-->", faq_html)
-    crumb_html = '<li><a href="/">ホーム</a></li>' + "".join(
+    crumb_html = f'<li><a href="{t["homep"]}">{t["home"]}</a></li>' + "".join(
         f'<li><a href="{p}">{n}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{n}</li>'
         for i, (n, p) in enumerate(crumbs))
-    pub_disp = published.replace("-", "年", 1).replace("-", "月", 1) + "日"
+    if lang == "ja":
+        pub_disp = published.replace("-", "年", 1).replace("-", "月", 1) + "日"
+    else:
+        import datetime
+        pub_disp = datetime.date.fromisoformat(published).strftime("%b %-d, %Y")
+    alt = ""
+    if alternates:
+        alt = "".join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in alternates.items())
+        alt += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{alternates.get("ja", path)}">'
+    fonts = "Shippori+Mincho+B1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700"
     return f"""<!DOCTYPE html>
-<html lang="ja">
+<html lang="{lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{alt}
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="大相撲を楽しもう">
+<meta property="og:site_name" content="{t['site']}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
@@ -194,24 +215,24 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
 </head>
 <body>
 <header class="top"><div class="top__in">
-  <a class="brand" href="/">{MARK}<span><b>大相撲を楽しもう</b><small>はじめての方へ、やさしく解説</small></span></a>
-  <nav aria-label="メインメニュー">{NAV}</nav>
+  <a class="brand" href="{t['homep']}">{MARK}<span><b>{t['site']}</b><small>{t['sub']}</small></span></a>
+  <nav aria-label="{t['menu']}">{nav}</nav>
 </div></header>
 
-<nav class="crumb" aria-label="パンくずリスト"><ol>{crumb_html}</ol></nav>
+<nav class="crumb" aria-label="{t['crumb']}"><ol>{crumb_html}</ol></nav>
 
 <main>
 <article class="art">
 <p class="art__kicker">{kicker}</p>
 <h1>{h1}</h1>
-<p class="art__meta"><time datetime="{published}">{pub_disp}</time> 公開｜大相撲を楽しもう 編集部</p>
+<p class="art__meta"><time datetime="{published}">{pub_disp}</time> {t['by']}</p>
 {body}
 </article>
 </main>
 
 <footer class="foot"><div class="foot__in">
-  <a href="/">ホーム</a>{NAV}<a href="https://x.com/sumodo_jp" target="_blank" rel="noopener me">X（@sumodo_jp）</a>
-  <small>© 2026 大相撲を楽しもう</small>
+  <a href="{t['homep']}">{t['home']}</a>{nav}<a href="https://x.com/sumodo_jp" target="_blank" rel="noopener me">X（@sumodo_jp）</a>
+  <small>{t['copy']}</small>
 </div></footer>
 </body>
 </html>

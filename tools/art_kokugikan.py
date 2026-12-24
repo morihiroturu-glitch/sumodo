@@ -106,7 +106,7 @@ html = page(
     h1="両国国技館への行き方と、服装・持ち物のきほん",
     published="2026-12-23", modified="2026-12-23",
     crumbs=[("観戦ガイド", "/#guide"), ("国技館への行き方と服装・持ち物", "/guide/kokugikan")],
-    body=BODY, faq=FAQ,
+    body=BODY, faq=FAQ, alternates={"ja": "/guide/kokugikan", "en": "/en/guide/kokugikan"},
 )
 open(sys.argv[1], "w", encoding="utf-8").write(html)
 print("ok", len(html))
