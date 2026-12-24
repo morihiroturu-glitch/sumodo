@@ -150,6 +150,43 @@ img{max-width:100%;display:block}
 .flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .flow li b{font-family:var(--mincho)}
 
+/* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
+.art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
+.art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
+.art__lead{padding:0;background:none;border:0;font-size:16px}
+.toc{padding:16px 0 12px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc b{font-size:14px}
+.toc ol{list-style:none;padding:0;font-size:14.5px;line-height:2.1;counter-reset:t}
+.toc li::before{counter-increment:t;content:counter(t) ". ";color:#8A5A1C}
+.toc li:has(a[href="#faq"])::before{content:none}
+.art h2{position:relative;margin:56px 0 18px;padding:13px 14px 13px 24px;border:1px solid rgba(192,139,62,.55);background:#FBF7EE;font-size:clamp(19px,2.4vw,23px)}
+.art h2::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--kin)}
+.art h3{position:relative;margin:30px 0 12px;padding:0 0 6px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+.art h3::before{content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;background:linear-gradient(var(--kin-lt) 50%,var(--hi) 50%)}
+.term{background:none;border-left:3px solid var(--suna);padding:4px 0 4px 14px;border-radius:0}
+.term dt{color:var(--ink)}
+.term dt::before{content:"用語";color:#6B4A18;background:none;border:1px solid #C9A57A;padding:0 6px}
+.spot{padding:16px 18px 12px;background:#FFFDF8;border:1px solid rgba(60,48,28,.14);border-radius:3px;margin:0 0 16px}
+.spot h3{margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.spot__cat{display:none}
+.spot__info{margin:0 0 4px}
+.spot__links{gap:0;font-size:13px}
+.spot__links a::after{content:none}
+.spot__links a+a::before{content:"｜";margin:0 8px;color:#9C9282;display:inline-block}
+.cards{gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+@media (min-width:640px){.cards{grid-template-columns:1fr}}
+.cards a{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.cards a b{color:#8A5A1C;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.cards a span{color:var(--ink-2)}
+.flow{border-left:0}
+.flow li{padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:none}
+.related{background:#FBF7EE;color:var(--ink);border-top:2px solid var(--kin);padding:18px 20px}
+.related b{color:var(--ink)}
+.related a{color:#8A5A1C}
+.byline{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.9}
+.byline b{display:block;font-family:var(--mincho);font-size:14.5px;margin-bottom:4px}
+
 /* フッター */
 .foot{background:var(--sumi);color:var(--kinari-dim);font-size:12px}
 .foot__in{max-width:1240px;margin:0 auto;padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -183,7 +220,7 @@ img{max-width:100%;display:block}
 <li><a href="#faq">よくある質問</a></li>
 </ol></nav>
 
-<h2 id="where">両国国技館はどこにある？</h2>
+<h2 id="where">1. 両国国技館はどこにある？</h2>
 <p>両国国技館は、東京都墨田区にある相撲の聖地です。年6回ある本場所のうち、<b>一月・五月・九月の3場所</b>がここで開かれます。</p>
 <div class="tbl-wrap"><table class="tbl cmp">
 <tbody>
@@ -193,33 +230,38 @@ img{max-width:100%;display:block}
 </tbody></table></div>
 <p>次の東京場所は<b>令和九年一月場所</b>で、2027年1月10日（日）が初日、1月24日（日）が千秋楽（最終日）です。</p>
 
-<h2 id="access">最寄り駅からの行き方は？</h2>
+<h2 id="access">2. 最寄り駅からの行き方は？</h2>
 <h3>JR総武線で行く場合（いちばん近い）</h3>
 <p>JR両国駅の<b>西口</b>で降りると、国技館まで歩いて2分ほどです。いちばん近いので、はじめての方にはこの行き方がおすすめです。</p>
 <h3>都営地下鉄大江戸線で行く場合</h3>
 <p>大江戸線の両国駅からは、歩いて5分ほどです。駅の名前は同じ「両国」ですが、JRの駅とは場所が少し離れています。</p>
 <dl class="term"><dt>本場所（ほんばしょ）</dt><dd>番付や給料に関わる、正式な大相撲の興行のこと。1年に6回、15日間ずつ開かれます。東京では両国国技館で一月・五月・九月に行われます。</dd></dl>
 
-<h2 id="wear">服装に決まりはある？</h2>
+<h2 id="wear">3. 服装に決まりはある？</h2>
 <p>服装の決まりはありません。ふだん着で大丈夫です。日本相撲協会の観戦ガイドにも、服装の決まりは書かれていません。そのうえで、席の種類に合わせて次のことを意識すると快適です。</p>
-<ul>
-<li><b>マス席（1階の座敷席）</b>：床に座布団を敷いて座ります。あぐらや正座をしやすい、ゆったりしたズボンがおすすめです。靴は脱ぐので、脱ぎはきしやすい靴だと楽です。</li>
-<li><b>イス席（2階）</b>：ふつうの客席なので、気をつけることは特にありません。</li>
-<li><b>寒い時期の一月場所</b>：建物の出入りで体が冷えるので、脱ぎ着しやすい上着があると安心です。</li>
-</ul>
+<h3>マス席（1階の座敷席）</h3>
+<p>床に座布団を敷いて座ります。あぐらや正座をしやすい、ゆったりしたズボンがおすすめです。靴は脱ぐので、脱ぎはきしやすい靴だと楽です。</p>
+<h3>イス席（2階）</h3>
+<p>ふつうの客席なので、気をつけることは特にありません。</p>
+<h3>寒い時期の一月場所</h3>
+<p>建物の出入りで体が冷えるので、脱ぎ着しやすい上着があると安心です。</p>
+
 <p>着物で観戦する人もいて、場所によっては和装の来場者向けの企画が行われることもあります。その場所に企画があるかどうかは、公式サイトの案内で確認してください。</p>
 
-<h2 id="bring">持っていくと便利なものは？</h2>
+<h2 id="bring">4. 持っていくと便利なものは？</h2>
 <p>特別なものは必要ありませんが、次のものがあると一日を楽しく過ごせます。</p>
-<ul>
-<li><b>チケット</b>：紙のチケットか、スマートフォンに表示するQRチケット。再入場のときにも使います。</li>
-<li><b>スマートフォンの充電器（モバイルバッテリー）</b>：QRチケットを使う場合、電池切れは困ります。</li>
-<li><b>はおるもの</b>：一日中いると、時間帯によって寒く感じることがあります。</li>
-<li><b>小さめのかばん</b>：マス席はスペースが限られています。大きな荷物は、館内のコインロッカーや有料のクロークに預けると身軽です。</li>
-</ul>
+<h3>チケット</h3>
+<p>紙のチケットか、スマートフォンに表示するQRチケット。再入場のときにも使います。</p>
+<h3>スマートフォンの充電器（モバイルバッテリー）</h3>
+<p>QRチケットを使う場合、電池切れは困ります。</p>
+<h3>はおるもの</h3>
+<p>一日中いると、時間帯によって寒く感じることがあります。</p>
+<h3>小さめのかばん</h3>
+<p>マス席はスペースが限られています。大きな荷物は、館内のコインロッカーや有料のクロークに預けると身軽です。</p>
+
 <p>館内では焼き鳥やお弁当、相撲部屋のちゃんこなども楽しめるので、食べものを用意していかなくても困りません。</p>
 
-<h2 id="inside">館内で知っておきたいことは？</h2>
+<h2 id="inside">5. 館内で知っておきたいことは？</h2>
 <h3>再入場は1日1回まで</h3>
 <p>国技館は、<b>1日1回だけ</b>外に出てまた入ることができます。出入りは<b>南門</b>から。チケットの半券（QRチケットの場合は画面）を見せて入ります。朝から入って、すいている時間に両国の街を歩いてくる、という楽しみ方もできます。</p>
 <h3>マス席では靴を席の後ろにしまう</h3>
@@ -231,7 +273,7 @@ img{max-width:100%;display:block}
 <p>売店や博物館の営業時間は場所ごとに変わります。行く前に、日本相撲協会公式サイトの観戦ガイドで確認しておきましょう。</p>
 <dl class="term"><dt>マス席（ますせき）</dt><dd>1階にある、四角く区切られた座敷の席。数人で一つの枡（ます）を使います。土俵に近く、飲んだり食べたりしながら見られるのが魅力です。</dd></dl>
 
-<h2 id="manner">観戦中に気をつけることは？</h2>
+<h2 id="manner">6. 観戦中に気をつけることは？</h2>
 <p>大相撲の観戦は、むずかしい決まりはありません。まわりの人と気持ちよく楽しむために、日本相撲協会は次のことをお願いしています。</p>
 <ul>
 <li>ヤジや指笛はしない</li>
@@ -258,7 +300,7 @@ img{max-width:100%;display:block}
 <li>日本相撲協会「本場所開催日程」 <a href="https://www.sumo.or.jp/Admission/schedule/" rel="noopener" target="_blank">https://www.sumo.or.jp/Admission/schedule/</a></li>
 <li>日本相撲協会「東京場所 観戦ガイドブック」（令和八年九月場所版。再入場・館内施設・観戦の注意） <a href="https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf" rel="noopener" target="_blank">https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf</a></li>
 </ul></div>
-
+<div class="byline"><b>この記事を書いた人</b>大相撲を楽しもう 編集部。大相撲をはじめて見る人のために、番付や観戦のしかたをやさしく解説しています。番付・日程・成績は日本相撲協会の公式情報で確かめてから書いています。</div>
 </article>
 </main>
 

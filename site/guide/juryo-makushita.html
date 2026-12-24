@@ -128,6 +128,62 @@ img{max-width:100%;display:block}
 .src b{display:block;margin-bottom:4px}
 .src ul{margin:0;padding-left:1.2em}
 
+/* スポット紹介（お店・名所） */
+.spot{margin:0 0 18px;padding:16px 18px 12px;background:rgba(255,252,243,.75);border:1px solid var(--line);border-left:3px solid var(--kin)}
+.spot h3{margin:0 0 4px;font-size:18px}
+.spot__cat{display:inline-block;margin:0 0 6px;padding:0 8px;font-size:11px;letter-spacing:.12em;color:#FFF8EA;background:var(--sumi-2);border-radius:2px}
+.spot p{margin:0 0 8px;font-size:15px}
+.spot__info{margin:0 0 8px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.spot__info b{color:var(--ink)}
+.spot__links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
+.spot__links a::after{content:" ↗";font-size:11px}
+.cards{display:grid;gap:12px;margin:0 0 24px}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.cards a{display:block;padding:14px 16px;background:var(--sumi);color:var(--kinari);text-decoration:none;border-bottom:2px solid var(--kin)}
+.cards a b{display:block;font-family:var(--mincho);font-size:16.5px;color:var(--kin-lt);letter-spacing:.06em}
+.cards a span{font-size:13px;line-height:1.7}
+.flow{list-style:none;margin:0 0 24px;padding:0;border-left:2px solid var(--kin)}
+.flow li{position:relative;margin:0 0 14px;padding:0 0 0 18px}
+.flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
+.flow li b{font-family:var(--mincho)}
+
+/* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
+.art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
+.art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
+.art__lead{padding:0;background:none;border:0;font-size:16px}
+.toc{padding:16px 0 12px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc b{font-size:14px}
+.toc ol{list-style:none;padding:0;font-size:14.5px;line-height:2.1;counter-reset:t}
+.toc li::before{counter-increment:t;content:counter(t) ". ";color:#8A5A1C}
+.toc li:has(a[href="#faq"])::before{content:none}
+.art h2{position:relative;margin:56px 0 18px;padding:13px 14px 13px 24px;border:1px solid rgba(192,139,62,.55);background:#FBF7EE;font-size:clamp(19px,2.4vw,23px)}
+.art h2::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--kin)}
+.art h3{position:relative;margin:30px 0 12px;padding:0 0 6px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+.art h3::before{content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;background:linear-gradient(var(--kin-lt) 50%,var(--hi) 50%)}
+.term{background:none;border-left:3px solid var(--suna);padding:4px 0 4px 14px;border-radius:0}
+.term dt{color:var(--ink)}
+.term dt::before{content:"用語";color:#6B4A18;background:none;border:1px solid #C9A57A;padding:0 6px}
+.spot{padding:16px 18px 12px;background:#FFFDF8;border:1px solid rgba(60,48,28,.14);border-radius:3px;margin:0 0 16px}
+.spot h3{margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.spot__cat{display:none}
+.spot__info{margin:0 0 4px}
+.spot__links{gap:0;font-size:13px}
+.spot__links a::after{content:none}
+.spot__links a+a::before{content:"｜";margin:0 8px;color:#9C9282;display:inline-block}
+.cards{gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+@media (min-width:640px){.cards{grid-template-columns:1fr}}
+.cards a{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.cards a b{color:#8A5A1C;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.cards a span{color:var(--ink-2)}
+.flow{border-left:0}
+.flow li{padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:none}
+.related{background:#FBF7EE;color:var(--ink);border-top:2px solid var(--kin);padding:18px 20px}
+.related b{color:var(--ink)}
+.related a{color:#8A5A1C}
+.byline{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.9}
+.byline b{display:block;font-family:var(--mincho);font-size:14.5px;margin-bottom:4px}
+
 /* フッター */
 .foot{background:var(--sumi);color:var(--kinari-dim);font-size:12px}
 .foot__in{max-width:1240px;margin:0 auto;padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -161,11 +217,11 @@ img{max-width:100%;display:block}
 <li><a href="#faq">よくある質問</a></li>
 </ol></nav>
 
-<h2 id="what">関取とは？</h2>
+<h2 id="what">1. 関取とは？</h2>
 <p>番付は上から、幕内（横綱・大関・関脇・小結・前頭）、十両、幕下、三段目、序二段、序ノ口の順に並んでいます。このうち<b>十両以上の力士</b>を「関取（せきとり）」と呼びます。関取は、力士全体の中でもひと握りです。</p>
 <p>十両と幕下の間には、ちょうど会社員と見習いのような大きな線が引かれています。幕下の上位にいる力士は、実力では十両とほとんど変わらないこともありますが、待遇はまったく別です。</p>
 
-<h2 id="diff">十両と幕下のおもな違い</h2>
+<h2 id="diff">2. 十両と幕下のおもな違い</h2>
 <div class="tbl-wrap"><table class="tbl cmp">
 <thead><tr><th></th><th>十両（関取）</th><th>幕下</th></tr></thead>
 <tbody>
@@ -178,13 +234,13 @@ img{max-width:100%;display:block}
 </tbody></table></div>
 <p class="flow__note">金額は2019年に改定された額として報じられているものです。手当や褒賞金など、ほかの収入は含みません。</p>
 
-<h2 id="money">いちばん大きいのはお金の差</h2>
+<h2 id="money">3. いちばん大きいのはお金の差</h2>
 <p>十両の月給は110万円で、1年同じ地位にいれば1320万円になります。一方、幕下以下には月給がありません。代わりに本場所ごとに「場所手当」が出て、幕下は1場所16万5000円です。年6場所で計算すると、100万円に届きません。</p>
 <p>つまり、十両に上がると収入はおよそ10倍以上になり、逆に幕下に落ちると一気に減ります。部屋で寝泊まりし、食事も出るので生活に困ることはありませんが、この差が「なんとしても関取に」という力士たちの原動力になっています。</p>
 <p>ちなみに、幕内の前頭の月給は140万円、横綱は300万円です。番付が上がるほど給料も上がります。</p>
 <dl class="term"><dt>場所手当（ばしょてあて）</dt><dd>幕下以下の力士に、本場所のたびに支払われるお金。地位によって額が決まっていて、三段目・序二段・序ノ口と下がるほど少なくなります。</dd></dl>
 
-<h2 id="life">身なりと暮らしの差</h2>
+<h2 id="life">4. 身なりと暮らしの差</h2>
 <h3>髪型：大銀杏</h3>
 <p>関取は本場所で「大銀杏」を結います。まげの先をイチョウの葉のように広げた、あの華やかな髪型です。幕下以下は、髪を束ねて折り返しただけのちょんまげで土俵に上がります。テレビで力士の頭を見れば、関取かどうかがすぐにわかります。</p>
 <h3>服装：紋付き羽織袴</h3>
@@ -195,16 +251,17 @@ img{max-width:100%;display:block}
 <p>十両以上の力士は、毎日の取組の前に、豪華な刺しゅうの「化粧まわし」をつけて土俵入りをします。観客の前で名前を呼ばれ、ひとりの「関取」としてお披露目される時間です。</p>
 <dl class="term"><dt>付け人（つけびと）</dt><dd>関取の身の回りの世話をする力士。荷物を持つ、着替えを手伝う、まわしを締めるなど、場所中も巡業中も関取のそばで支えます。</dd></dl>
 
-<h2 id="move">十両と幕下の入れ替えのしくみ</h2>
+<h2 id="move">5. 十両と幕下の入れ替えのしくみ</h2>
 <p>十両に上がれるかどうかは、本場所が終わったあとに日本相撲協会が開く「番付編成会議」で決まります。だいたい、次のような力士が入れ替わります。</p>
-<ul>
-<li><b>上がる</b>：幕下の上位で勝ち越した力士（とくに幕下の上のほうで好成績をあげた力士）</li>
-<li><b>下がる</b>：十両の下のほうで負け越した力士</li>
-</ul>
+<h3>上がる</h3>
+<p>幕下の上位で勝ち越した力士（とくに幕下の上のほうで好成績をあげた力士）</p>
+<h3>下がる</h3>
+<p>十両の下のほうで負け越した力士</p>
+
 <p>十両の定員は決まっているので、上がる人数と下がる人数はおおむね同じになります。新しく十両に上がる力士は、番付発表よりも早く、会議の当日に発表されます。そのため、「新十両」のニュースは番付発表の少し前に出るのがふつうです。</p>
 <dl class="term"><dt>新十両・再十両</dt><dd>はじめて十両に上がることを「新十両」、一度十両から落ちた力士がふたたび上がることを「再十両」といいます。</dd></dl>
 
-<h2 id="now">一月場所の新十両</h2>
+<h2 id="now">6. 一月場所の新十両</h2>
 <p>2027年一月場所では、伊勢ノ海部屋の大碇（碇潟から改名）と武隈部屋の豪刃雄が新十両、大嶽部屋の夢道鵬が再十両になりました。3人にとっては、大銀杏を結い、化粧まわしで土俵入りする、関取としての新しい場所になります。</p>
 <p>番付全体の動きは、<a href="/news/2027-01-banzuke">「初場所の番付をやさしく解説」</a>にまとめています。</p>
 
@@ -221,7 +278,7 @@ img{max-width:100%;display:block}
 <li>日本相撲協会 公式サイト（新十両・再十両力士） <a href="https://www.sumo.or.jp/" rel="noopener" target="_blank">https://www.sumo.or.jp/</a></li>
 <li>給料・場所手当の額：文春オンライン、マネーポストWEB、プレジデントオンラインの報道（2019年改定の額）</li>
 </ul></div>
-
+<div class="byline"><b>この記事を書いた人</b>大相撲を楽しもう 編集部。大相撲をはじめて見る人のために、番付や観戦のしかたをやさしく解説しています。番付・日程・成績は日本相撲協会の公式情報で確かめてから書いています。</div>
 </article>
 </main>
 

@@ -150,6 +150,43 @@ img{max-width:100%;display:block}
 .flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .flow li b{font-family:var(--mincho)}
 
+/* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
+.art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
+.art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
+.art__lead{padding:0;background:none;border:0;font-size:16px}
+.toc{padding:16px 0 12px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc b{font-size:14px}
+.toc ol{list-style:none;padding:0;font-size:14.5px;line-height:2.1;counter-reset:t}
+.toc li::before{counter-increment:t;content:counter(t) ". ";color:#8A5A1C}
+.toc li:has(a[href="#faq"])::before{content:none}
+.art h2{position:relative;margin:56px 0 18px;padding:13px 14px 13px 24px;border:1px solid rgba(192,139,62,.55);background:#FBF7EE;font-size:clamp(19px,2.4vw,23px)}
+.art h2::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--kin)}
+.art h3{position:relative;margin:30px 0 12px;padding:0 0 6px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+.art h3::before{content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;background:linear-gradient(var(--kin-lt) 50%,var(--hi) 50%)}
+.term{background:none;border-left:3px solid var(--suna);padding:4px 0 4px 14px;border-radius:0}
+.term dt{color:var(--ink)}
+.term dt::before{content:"用語";color:#6B4A18;background:none;border:1px solid #C9A57A;padding:0 6px}
+.spot{padding:16px 18px 12px;background:#FFFDF8;border:1px solid rgba(60,48,28,.14);border-radius:3px;margin:0 0 16px}
+.spot h3{margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.spot__cat{display:none}
+.spot__info{margin:0 0 4px}
+.spot__links{gap:0;font-size:13px}
+.spot__links a::after{content:none}
+.spot__links a+a::before{content:"｜";margin:0 8px;color:#9C9282;display:inline-block}
+.cards{gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+@media (min-width:640px){.cards{grid-template-columns:1fr}}
+.cards a{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.cards a b{color:#8A5A1C;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.cards a span{color:var(--ink-2)}
+.flow{border-left:0}
+.flow li{padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:none}
+.related{background:#FBF7EE;color:var(--ink);border-top:2px solid var(--kin);padding:18px 20px}
+.related b{color:var(--ink)}
+.related a{color:#8A5A1C}
+.byline{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.9}
+.byline b{display:block;font-family:var(--mincho);font-size:14.5px;margin-bottom:4px}
+
 /* フッター */
 .foot{background:var(--sumi);color:var(--kinari-dim);font-size:12px}
 .foot__in{max-width:1240px;margin:0 auto;padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -180,24 +217,27 @@ img{max-width:100%;display:block}
 <li><a href="#faq">よくある質問</a></li>
 </ol></nav>
 
-<h2 id="course">観戦の日のモデルコースは？</h2>
+<h2 id="course">1. 観戦の日のモデルコースは？</h2>
 <p>国技館の取組は朝から夕方まで続きます。人気の幕内（いちばん上のクラス）の取組は夕方なので、昼までは街を歩き、午後から国技館に入るのが、はじめての方には楽なコースです。</p>
 <ol class="flow">
-<li><b>午前：相撲の街を歩く</b><br>両国駅西口を出て、国技館通りの力士像と歴代横綱の手形へ。そこから歩いてすぐの回向院（えこういん）は、江戸時代に相撲の興行が行われていたお寺です。→ <a href="/guide/ryogoku-meisho">名所の案内</a></li>
-<li><b>昼：ちゃんこを食べる</b><br>力士の食事「ちゃんこ」の鍋を、両国のお店で。お昼の定食を出しているお店もあります。→ <a href="/guide/ryogoku-chanko">ちゃんことグルメの案内</a></li>
-<li><b>午後：国技館へ</b><br>14時15分ごろに十両の土俵入り、15時40分ごろに幕内と横綱の土俵入り（時間は目安です）。館内の相撲博物館や売店ものぞいてみましょう。→ <a href="/guide/kokugikan">行き方・服装・持ち物</a></li>
-<li><b>夕方：結びの一番、そしてお土産</b><br>最後の取組「結びの一番」は18時ごろ。帰りに相撲グッズのお店や和菓子店へ。→ <a href="/guide/ryogoku-omiyage">お土産の案内</a></li>
+<li><b>午前：相撲の街を歩く</b><br>両国駅西口を出て、国技館通りの力士像と歴代横綱の手形へ。そこから歩いてすぐの回向院（えこういん）は、江戸時代に相撲の興行が行われていたお寺です。くわしくは「<a href="/guide/ryogoku-meisho">名所の案内</a>」へ。</li>
+<li><b>昼：ちゃんこを食べる</b><br>力士の食事「ちゃんこ」の鍋を、両国のお店で。お昼の定食を出しているお店もあります。くわしくは「<a href="/guide/ryogoku-chanko">ちゃんことグルメの案内</a>」へ。</li>
+<li><b>午後：国技館へ</b><br>14時15分ごろに十両の土俵入り、15時40分ごろに幕内と横綱の土俵入り（時間は目安です）。館内の相撲博物館や売店ものぞいてみましょう。くわしくは「<a href="/guide/kokugikan">行き方・服装・持ち物</a>」へ。</li>
+<li><b>夕方：結びの一番、そしてお土産</b><br>最後の取組「結びの一番」は18時ごろ。帰りに相撲グッズのお店や和菓子店へ。くわしくは「<a href="/guide/ryogoku-omiyage">お土産の案内</a>」へ。</li>
 </ol>
 
-<h2 id="tips">一日を楽しむコツは？</h2>
-<ul>
-<li><b>再入場は1日1回</b>：国技館は、1日1回だけ南門から外に出てまた入れます。朝から入って、お昼にちゃんこを食べに出る、という楽しみ方もできます。</li>
-<li><b>場所中のお店は混みやすい</b>：本場所の期間中は、ちゃんこのお店が混み合います。行きたいお店があれば、予約できるか公式サイトで確かめておくと安心です。</li>
-<li><b>相撲博物館は、場所中は入場券が必要</b>：国技館の中の相撲博物館は入館無料ですが、本場所の開催日は大相撲の入場券を持っている人が見学できます。</li>
-<li><b>野見宿禰神社は少し離れています</b>：相撲の神様をまつる神社は、両国駅から歩いて10分ほど。時間に余裕がある日におすすめです。</li>
-</ul>
+<h2 id="tips">2. 一日を楽しむコツは？</h2>
+<h3>再入場は1日1回</h3>
+<p>国技館は、1日1回だけ南門から外に出てまた入れます。朝から入って、お昼にちゃんこを食べに出る、という楽しみ方もできます。</p>
+<h3>場所中のお店は混みやすい</h3>
+<p>本場所の期間中は、ちゃんこのお店が混み合います。行きたいお店があれば、予約できるか公式サイトで確かめておくと安心です。</p>
+<h3>相撲博物館は、場所中は入場券が必要</h3>
+<p>国技館の中の相撲博物館は入館無料ですが、本場所の開催日は大相撲の入場券を持っている人が見学できます。</p>
+<h3>野見宿禰神社は少し離れています</h3>
+<p>相撲の神様をまつる神社は、両国駅から歩いて10分ほど。時間に余裕がある日におすすめです。</p>
 
-<h2 id="series">くわしい案内記事</h2>
+
+<h2 id="series">3. くわしい案内記事</h2>
 <div class="cards">
 <a href="/guide/ryogoku-chanko"><b>ちゃんことグルメ</b><span>ちゃんこって何？　国技館の名物と、両国のちゃんこのお店</span></a>
 <a href="/guide/ryogoku-omiyage"><b>お土産・グッズ</b><span>国技館の売店、相撲グッズのお店、両国の和菓子</span></a>
@@ -218,7 +258,7 @@ img{max-width:100%;display:block}
 </ul></div>
 
 <div class="src" style="overflow-wrap:anywhere"><b>情報源（2026年12月25日確認）</b><ul><li>日本相撲協会「東京場所 観戦ガイドブック」（館内のちゃんこ・売店・博物館・再入場） <a href="https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf" target="_blank" rel="noopener">https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf</a></li><li>日本相撲協会「相撲博物館」 <a href="https://www.sumo.or.jp/KokugikanSumoMuseum/" target="_blank" rel="noopener">https://www.sumo.or.jp/KokugikanSumoMuseum/</a></li><li>東京の観光公式サイト GO TOKYO「回向院」 <a href="https://www.gotokyo.org/jp/spot/912/index.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/spot/912/index.html</a></li><li>GO TOKYO「相撲文化を体感できるスポット」（2026年1月13日） <a href="https://www.gotokyo.org/jp/new-and-now/new-and-trending/260113/topics.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/new-and-now/new-and-trending/260113/topics.html</a></li><li>相撲博物館「相撲の神様 野見宿禰」パンフレット（野見宿禰神社・授与所） <a href="https://sumo.or.jp/pdf/kokugikan/nominosukune_pamphlet.pdf" target="_blank" rel="noopener">https://sumo.or.jp/pdf/kokugikan/nominosukune_pamphlet.pdf</a></li></ul></div>
-
+<div class="byline"><b>この記事を書いた人</b>大相撲を楽しもう 編集部。大相撲をはじめて見る人のために、番付や観戦のしかたをやさしく解説しています。番付・日程・成績は日本相撲協会の公式情報で確かめてから書いています。</div>
 </article>
 </main>
 

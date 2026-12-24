@@ -147,6 +147,43 @@ img{max-width:100%;display:block}
 .flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .flow li b{font-family:var(--mincho)}
 
+/* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
+.art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
+.art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
+.art__lead{padding:0;background:none;border:0;font-size:16px}
+.toc{padding:16px 0 12px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc b{font-size:14px}
+.toc ol{list-style:none;padding:0;font-size:14.5px;line-height:2.1;counter-reset:t}
+.toc li::before{counter-increment:t;content:counter(t) ". ";color:#8A5A1C}
+.toc li:has(a[href="#faq"])::before{content:none}
+.art h2{position:relative;margin:56px 0 18px;padding:13px 14px 13px 24px;border:1px solid rgba(192,139,62,.55);background:#FBF7EE;font-size:clamp(19px,2.4vw,23px)}
+.art h2::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--kin)}
+.art h3{position:relative;margin:30px 0 12px;padding:0 0 6px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+.art h3::before{content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;background:linear-gradient(var(--kin-lt) 50%,var(--hi) 50%)}
+.term{background:none;border-left:3px solid var(--suna);padding:4px 0 4px 14px;border-radius:0}
+.term dt{color:var(--ink)}
+.term dt::before{content:"用語";color:#6B4A18;background:none;border:1px solid #C9A57A;padding:0 6px}
+.spot{padding:16px 18px 12px;background:#FFFDF8;border:1px solid rgba(60,48,28,.14);border-radius:3px;margin:0 0 16px}
+.spot h3{margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.spot__cat{display:none}
+.spot__info{margin:0 0 4px}
+.spot__links{gap:0;font-size:13px}
+.spot__links a::after{content:none}
+.spot__links a+a::before{content:"｜";margin:0 8px;color:#9C9282;display:inline-block}
+.cards{gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+@media (min-width:640px){.cards{grid-template-columns:1fr}}
+.cards a{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.cards a b{color:#8A5A1C;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.cards a span{color:var(--ink-2)}
+.flow{border-left:0}
+.flow li{padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:none}
+.related{background:#FBF7EE;color:var(--ink);border-top:2px solid var(--kin);padding:18px 20px}
+.related b{color:var(--ink)}
+.related a{color:#8A5A1C}
+.byline{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.9}
+.byline b{display:block;font-family:var(--mincho);font-size:14.5px;margin-bottom:4px}
+
 /* フッター */
 .foot{background:var(--sumi);color:var(--kinari-dim);font-size:12px}
 .foot__in{max-width:1240px;margin:0 auto;padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -178,21 +215,21 @@ img{max-width:100%;display:block}
 <li><a href="#faq">よくある質問</a></li>
 </ol></nav>
 
-<h2 id="kokugikan">国技館の中で見られるものは？</h2>
-<div class="spot"><span class="spot__cat">博物館</span><h3>相撲博物館</h3><p>国技館1階にある、相撲の博物館です。錦絵（にしきえ）や番付、化粧廻しなど相撲に関わる資料を集めていて、期間ごとにテーマを変えて展示しています。入館は無料です。</p><p class="spot__info"><b>場所</b>：両国国技館1階／<b>注意</b>：休館日があります。本場所の開催日は、大相撲の入場券を持っている人が見学できます</p><p class="spot__links"><a href="https://www.sumo.or.jp/KokugikanSumoMuseum/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E6%92%B2%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a></p></div>
+<h2 id="kokugikan">1. 国技館の中で見られるものは？</h2>
+<div class="spot"><span class="spot__cat">博物館</span><h3>相撲博物館</h3><p>国技館1階にある、相撲の博物館です。錦絵（にしきえ）や番付、化粧廻しなど相撲に関わる資料を集めていて、期間ごとにテーマを変えて展示しています。入館は無料です。</p><p class="spot__info"><b>場所</b>：両国国技館1階／<b>注意</b>：休館日があります。本場所の開催日は、大相撲の入場券を持っている人が見学できます</p><p class="spot__links"><a href="https://www.sumo.or.jp/KokugikanSumoMuseum/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E6%92%B2%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E7%9B%B8%E6%92%B2%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E4%B8%A1%E5%9B%BD&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
 
-<h2 id="walk">駅から国技館までに見られるものは？</h2>
+<h2 id="walk">2. 駅から国技館までに見られるものは？</h2>
 <div class="spot"><span class="spot__cat">撮影スポット</span><h3>国技館通りの力士像と歴代横綱の手形</h3><p>両国駅西口からすぐの国技館通りには、いろいろなポーズの力士のブロンズ像が並んでいます。台座には歴代横綱の手形があり、自分の手を合わせて大きさをくらべられます。</p><p class="spot__info"><b>場所</b>：両国駅西口から国技館通りぞい</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%9B%BD%E6%8A%80%E9%A4%A8%E9%80%9A%E3%82%8A%20%E5%8A%9B%E5%A3%AB%E5%83%8F%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">撮影スポット</span><h3>-両国- 江戸NORENの土俵</h3><p>両国駅西口のすぐ横にある飲食店街。館内の真ん中に原寸大の土俵があり、土俵の大きさを間近で見られます。</p><p class="spot__info"><b>住所</b>：墨田区横網1-3-20</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%20%E6%B1%9F%E6%88%B8NOREN" target="_blank" rel="noopener">地図で見る</a></p></div>
+<div class="spot"><span class="spot__cat">撮影スポット</span><h3>-両国- 江戸NORENの土俵</h3><p>両国駅西口のすぐ横にある飲食店街。館内の真ん中に原寸大の土俵があり、土俵の大きさを間近で見られます。</p><p class="spot__info"><b>住所</b>：墨田区横網1-3-20</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%20%E6%B1%9F%E6%88%B8NOREN" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E4%B8%A1%E5%9B%BD%20%E6%B1%9F%E6%88%B8NOREN&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
 <dl class="term"><dt>土俵（どひょう）</dt><dd>力士が相撲をとる、土を盛って固めた場所。たわらで囲まれた円の中で取組が行われ、円の外に出たり、足の裏以外が土についたりすると負けです。</dd></dl>
 
-<h2 id="history">相撲の歴史を感じる場所は？</h2>
-<div class="spot"><span class="spot__cat">お寺</span><h3>回向院（えこういん）</h3><p>江戸時代、相撲の興行がよく行われたお寺です。1833年からは春と秋の定場所になり、1909年に初代の国技館ができるまでの76年間、「回向院相撲」の時代が続きました。境内には、1936年に相撲協会が建てた「力塚（ちからづか）」の碑があり、今も新弟子たちが力を授かるよう祈る場所になっています。</p><p class="spot__info"><b>行き方</b>：JR両国駅西口から歩いて約3分</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%9B%9E%E5%90%91%E9%99%A2%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">神社</span><h3>野見宿禰神社（のみのすくねじんじゃ）</h3><p>相撲の神様といわれる野見宿禰（のみのすくね）をまつる神社です。1884年（明治17年）に相撲関係者の力で建てられ、戦後に建て直されたときに「歴代横綱の記念碑」も建てられました。東京で本場所が開かれる前には、日本相撲協会の理事長らが出席してお祭りが行われます。新しい横綱が土俵入りを奉納することでも知られています。</p><p class="spot__info"><b>住所</b>：墨田区亀沢2-8-10／<b>行き方</b>：都営大江戸線 両国駅A4出口から歩いて約6分、JR両国駅東口から約12分／お守りなどは相撲博物館の授与所で</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E9%87%8E%E8%A6%8B%E5%AE%BF%E7%A6%B0%E7%A5%9E%E7%A4%BE%20%E5%A2%A8%E7%94%B0%E5%8C%BA%E4%BA%80%E6%B2%A2" target="_blank" rel="noopener">地図で見る</a></p></div>
+<h2 id="history">3. 相撲の歴史を感じる場所は？</h2>
+<div class="spot"><span class="spot__cat">お寺</span><h3>回向院（えこういん）</h3><p>江戸時代、相撲の興行がよく行われたお寺です。1833年からは春と秋の定場所になり、1909年に初代の国技館ができるまでの76年間、「回向院相撲」の時代が続きました。境内には、1936年に相撲協会が建てた「力塚（ちからづか）」の碑があり、今も新弟子たちが力を授かるよう祈る場所になっています。</p><p class="spot__info"><b>行き方</b>：JR両国駅西口から歩いて約3分</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%9B%9E%E5%90%91%E9%99%A2%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E5%9B%9E%E5%90%91%E9%99%A2%20%E4%B8%A1%E5%9B%BD&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">神社</span><h3>野見宿禰神社（のみのすくねじんじゃ）</h3><p>相撲の神様といわれる野見宿禰（のみのすくね）をまつる神社です。1884年（明治17年）に相撲関係者の力で建てられ、戦後に建て直されたときに「歴代横綱の記念碑」も建てられました。東京で本場所が開かれる前には、日本相撲協会の理事長らが出席してお祭りが行われます。新しい横綱が土俵入りを奉納することでも知られています。</p><p class="spot__info"><b>住所</b>：墨田区亀沢2-8-10／<b>行き方</b>：都営大江戸線 両国駅A4出口から歩いて約6分、JR両国駅東口から約12分／お守りなどは相撲博物館の授与所で</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E9%87%8E%E8%A6%8B%E5%AE%BF%E7%A6%B0%E7%A5%9E%E7%A4%BE%20%E5%A2%A8%E7%94%B0%E5%8C%BA%E4%BA%80%E6%B2%A2" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E9%87%8E%E8%A6%8B%E5%AE%BF%E7%A6%B0%E7%A5%9E%E7%A4%BE%20%E5%A2%A8%E7%94%B0%E5%8C%BA%E4%BA%80%E6%B2%A2&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
 <dl class="term"><dt>定場所（じょうばしょ）</dt><dd>毎回きまって相撲の興行が開かれる場所のこと。今の両国国技館ができる前は、回向院が江戸の相撲の中心でした。</dd></dl>
 
-<h2 id="more">あわせて寄りたい施設は？</h2>
-<div class="spot"><span class="spot__cat">博物館</span><h3>東京都江戸東京博物館</h3><p>江戸から東京への移り変わりを紹介する大きな博物館。約4年間の改修を終えて、2026年3月31日にリニューアルオープンしました。国技館のすぐとなりにあります。</p><p class="spot__info"><b>住所</b>：墨田区横網1-4-1</p><p class="spot__links"><a href="https://www.edo-tokyo-museum.or.jp/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E6%88%B8%E6%9D%B1%E4%BA%AC%E5%8D%9A%E7%89%A9%E9%A4%A8" target="_blank" rel="noopener">地図で見る</a></p></div>
+<h2 id="more">4. あわせて寄りたい施設は？</h2>
+<div class="spot"><span class="spot__cat">博物館</span><h3>東京都江戸東京博物館</h3><p>江戸から東京への移り変わりを紹介する大きな博物館。約4年間の改修を終えて、2026年3月31日にリニューアルオープンしました。国技館のすぐとなりにあります。</p><p class="spot__info"><b>住所</b>：墨田区横網1-4-1</p><p class="spot__links"><a href="https://www.edo-tokyo-museum.or.jp/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E6%88%B8%E6%9D%B1%E4%BA%AC%E5%8D%9A%E7%89%A9%E9%A4%A8" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E6%B1%9F%E6%88%B8%E6%9D%B1%E4%BA%AC%E5%8D%9A%E7%89%A9%E9%A4%A8&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
 <p style="font-size:13.5px;color:var(--ink-2)">※お店や施設の情報は、下の情報源で確認できた範囲で書いています。営業時間・定休日・料金は変わることがあるので、出かける前に各公式サイトや地図アプリで最新の情報を確かめてください。このページに広告やお店からの依頼による掲載はありません。</p>
 
 <h2 id="faq">よくある質問</h2>
@@ -207,7 +244,7 @@ img{max-width:100%;display:block}
 </ul></div>
 
 <div class="src" style="overflow-wrap:anywhere"><b>情報源（2026年12月25日確認）</b><ul><li>日本相撲協会「相撲博物館」 <a href="https://www.sumo.or.jp/KokugikanSumoMuseum/" target="_blank" rel="noopener">https://www.sumo.or.jp/KokugikanSumoMuseum/</a></li><li>GO TOKYO「相撲文化を体感できるスポット」（2026年1月13日） <a href="https://www.gotokyo.org/jp/new-and-now/new-and-trending/260113/topics.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/new-and-now/new-and-trending/260113/topics.html</a></li><li>GO TOKYO「両国の街歩き」（-両国- 江戸NORENの土俵など） <a href="https://www.gotokyo.org/jp/story/walks-and-tours/ryogoku/index.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/story/walks-and-tours/ryogoku/index.html</a></li><li>東京の観光公式サイト GO TOKYO「回向院」 <a href="https://www.gotokyo.org/jp/spot/912/index.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/spot/912/index.html</a></li><li>墨田区「両国まちあるき瓦版 其の伍」（回向院と国技館の歴史） <a href="https://www.city.sumida.lg.jp/bunka_kanko/annnai/kankou/ryougoku_machiaruki.files/kawaraban_5.pdf" target="_blank" rel="noopener">https://www.city.sumida.lg.jp/bunka_kanko/annnai/kankou/ryougoku_machiaruki.files/kawaraban_5.pdf</a></li><li>相撲博物館「相撲の神様 野見宿禰」パンフレット（野見宿禰神社・授与所） <a href="https://sumo.or.jp/pdf/kokugikan/nominosukune_pamphlet.pdf" target="_blank" rel="noopener">https://sumo.or.jp/pdf/kokugikan/nominosukune_pamphlet.pdf</a></li><li>東京都「江戸東京博物館リニューアルオープン」報道発表（2026年3月） <a href="https://www.metro.tokyo.lg.jp/information/press/2026/03/2026030610" target="_blank" rel="noopener">https://www.metro.tokyo.lg.jp/information/press/2026/03/2026030610</a></li></ul></div>
-
+<div class="byline"><b>この記事を書いた人</b>大相撲を楽しもう 編集部。大相撲をはじめて見る人のために、番付や観戦のしかたをやさしく解説しています。番付・日程・成績は日本相撲協会の公式情報で確かめてから書いています。</div>
 </article>
 </main>
 
