@@ -178,7 +178,7 @@ img{max-width:100%;display:block}
 
 MARK = """<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/><circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/><g transform="translate(6.6 6) scale(1.12)"><path d="M12 2.6c3.5 0 6.1 2.3 6.1 5.3S15.5 13.4 12 13.4 5.9 11 5.9 7.9 8.5 2.6 12 2.6Z" fill="#EDE6D8"/><path d="M12 5.4l.8 1.9 2 .2-1.5 1.4.4 2-1.7-1-1.7 1 .4-2L9.2 7.5l2-.2.8-1.9Z" fill="#0C121A"/><path d="M12 13.4v7.4" stroke="#EDE6D8" stroke-width="1.5" stroke-linecap="round"/></g></svg>"""
 
-NAV = """<a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a>"""
+NAV = """<a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a><a href="/#reads">読みもの</a>"""
 
 
 NAV_EN = """<a href="/en/">Home</a><a href="/en/guide/kokugikan">Watching sumo at Kokugikan</a><a href="/en/guide/ryogoku">A day in Ryogoku</a><a href="/">日本語</a>"""

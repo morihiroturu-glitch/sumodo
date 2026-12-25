@@ -3,6 +3,7 @@
 """
 import os
 import sys
+from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from page import page
@@ -16,6 +17,15 @@ def src(items):
     return f'<div class="src" style="overflow-wrap:anywhere"><b>情報源（{CHECKED}）</b><ul>{lis}</ul></div>'
 
 
+def lot(name, text, info, q, url=None, label=None):
+    links = []
+    if url:
+        links.append(f'<a href="{url}" target="_blank" rel="noopener">{label}</a>')
+    links.append(f'<a href="https://www.google.com/maps/search/?api=1&query={quote(q)}" target="_blank" rel="noopener">地図で見る</a>')
+    return (f'<div class="spot"><h3>{name}</h3><p>{text}</p><p class="spot__info">{info}</p>'
+            f'<p class="spot__links">{"".join(links)}</p></div>')
+
+
 def svc(name, text, url, label):
     return (f'<div class="spot"><h3>{name}</h3><p>{text}</p>'
             f'<p class="spot__links"><a href="{url}" target="_blank" rel="noopener">{label}</a></p></div>')
@@ -26,6 +36,9 @@ S_AKIPPA = ("akippa「両国国技館周辺の駐車場」", "https://www.akippa
 S_AKIPPA2 = ("akippa「両国国技館周辺の安いおすすめ駐車場」（台数・営業時間・車の大きさの例）", "https://www.akippa.com/akichan/?p=8522")
 S_TOKUP = ("特P「両国駅周辺の駐車場」", "https://toku-p.earth-car.com/parking-search/35.69579-139.793334-16/%E4%B8%A1%E5%9B%BD%E9%A7%85/ranking-popular")
 S_BTIMES = ("タイムズのB「両国国技館近くの予約できる駐車場」（予約は2週間前から）", "https://btimes.jp/tokyo/spot/510/")
+S_TOKUP2 = ("特P「両国駅周辺の駐車場」（両国駅前・ホテルベルグランデ・エコロパークの台数と料金）", "https://toku-p.earth-car.com/parking-search/35.69579-139.793334-16/%E4%B8%A1%E5%9B%BD%E9%A7%85")
+S_ARCA = ("アルカキット錦糸町「車・バイクでの行き方」", "https://mitsui-shopping-park.com/arcakit/access/access_01.html")
+S_YODO = ("ヨドバシカメラ 錦糸町店「駐車場のご案内」（アルカイースト地下駐車場）", "https://www.yodobashi.com/ec/store/map/0023/index.html")
 S_ODE = ("おでかけ7「両国駅周辺の駐車場」（国技館の開催時は特別料金の場合あり）", "https://odekake7.net/ryogoku-106783/")
 
 BODY = f"""
@@ -35,6 +48,7 @@ BODY = f"""
 <li><a href="#none">国技館に駐車場はある？</a></li>
 <li><a href="#full">なぜ、本場所の日は空いていないの？</a></li>
 <li><a href="#where">どこで予約すればいい？</a></li>
+<li><a href="#big">台数の多い、建物の駐車場は？</a></li>
 <li><a href="#check">予約する前に、何を確かめればいい？</a></li>
 <li><a href="#next">となりの駅に停めるのはどう？</a></li>
 <li><a href="#train">車をやめるなら？</a></li>
@@ -55,6 +69,18 @@ BODY = f"""
 {svc("特P（とくぴー）", "akippaと同じように、予約できる駐車場を探せるサービスです。駐車場ごとに、台数と止められる車の大きさが書かれています。", "https://toku-p.earth-car.com/parking-search/35.69579-139.793334-16/%E4%B8%A1%E5%9B%BD%E9%A7%85/ranking-popular", "両国駅のまわりで探す（特P）")}
 {svc("タイムズのB", "タイムズの予約できる駐車場のサービスです。無料の会員登録をすると、使う日の2週間前から予約できると案内されています。", "https://btimes.jp/tokyo/spot/510/", "国技館の近くで探す（タイムズのB）")}
 <p>予約しないコインパーキングもありますが、本場所の日は満車のことが多く、空きを探して細い道をぐるぐる回ることになりがちです。はじめての方は、予約できる駐車場を選ぶほうが安心です。</p>
+
+
+<h2 id="big">台数の多い、建物の駐車場は？</h2>
+<p>予約サービスの小さな駐車場のほかに、ホテルや駅前の建物、大きな商業施設の駐車場もあります。台数が多いので、予約が取れなかったときの候補になります。ただし、ほとんどは予約ができない「先着順」の駐車場です。本場所の日は早めの時間に着くようにしてください。</p>
+<h3>両国駅のまわり</h3>
+{lot("両国駅前の駐車場（江戸NORENと同じ住所）", "駅の西口のすぐそば、国技館からも近い駐車場です。24時間出し入れできます。ふだんは昼間の上限料金がありますが、大相撲の期間中は料金が上がり、昼間の上限料金もなくなると案内されています。長い時間止めると高くなるので注意してください。", "<b>住所</b>：墨田区横網1-3-20／<b>台数</b>：30台／<b>料金の例</b>：大相撲期間中 7時〜22時は15分400円", "墨田区横網1-3-20 駐車場")}
+{lot("ザ・ホテルベルグランデ 駐車場", "両国駅の南側にあるホテルの駐車場で、宿泊しない人も料金を払えば使えると案内されています。", "<b>住所</b>：墨田区両国2-19-1／<b>台数</b>：24台／<b>料金の例</b>：一般 30分300円", "ザ・ホテルベルグランデ 両国")}
+{lot("エコロパーク 両国第2", "両国駅から歩いて5分ほどの、台数の多いコインパーキングです。24時間の上限料金があり、くりかえし適用されます。", "<b>台数</b>：26台／<b>上限料金の例</b>：月〜土 24時間1,800円、日・祝 24時間900円", "エコロパーク 両国第2")}
+<h3>錦糸町駅のまわり（両国からJRでひと駅）</h3>
+{lot("アルカタワーズ大駐車場（アルカキット錦糸町の提携駐車場）", "錦糸町駅の北口にある大きな自走式の駐車場で、24時間出し入れできます。高さ2.3mまでの車が止められるので、背の高い車でも入りやすい駐車場です。料金は30分ごとにかかり、上限料金は書かれていないので、長く止めると高くなります。アルカキットで買い物をすると、無料の時間がつきます。", "<b>営業時間</b>：24時間／<b>高さ</b>：2.3mまで／<b>料金</b>：30分ごとに270円", "アルカタワーズ大駐車場", "https://mitsui-shopping-park.com/arcakit/access/access_01.html", "駐車場の案内（アルカキット公式）")}
+{lot("アルカイースト地下駐車場", "約118台が止められる地下駐車場です。ただし、高さ1.55m・幅1.75mまでなので、ミニバンやSUVは入りません。乗用車の小さめの車なら候補になります。", "<b>営業時間</b>：7時〜23時30分／<b>台数</b>：約118台／<b>大きさ</b>：高さ1.55m・幅1.75m・長さ4.9mまで／<b>料金</b>：30分270円", "アルカイースト地下駐車場", "https://www.yodobashi.com/ec/store/map/0023/index.html", "駐車場の案内（ヨドバシカメラ）")}
+<p>病院やお店の駐車場の中には、その施設を使う人のための料金や決まりがある所があります。観戦のために止めるときは、だれでも使える一般の駐車場を選んでください。</p>
 
 <h2 id="check">予約する前に、何を確かめればいい？</h2>
 <h3>止められる車の大きさ</h3>
@@ -84,7 +110,7 @@ BODY = f"""
 <li><a href="/guide/chanko-kaerimichi">観戦の帰りに寄りたい、ちゃんこのお店（両国の外）</a></li>
 </ul></div>
 
-{src([S_EPLUS, S_AKIPPA, S_AKIPPA2, S_TOKUP, S_BTIMES, S_ODE])}
+{src([S_EPLUS, S_AKIPPA, S_AKIPPA2, S_TOKUP, S_BTIMES, S_TOKUP2, S_ARCA, S_YODO, S_ODE])}
 """
 FAQ = [
     ("国技館に駐車場はある？", "観客が使える駐車場はありません。まわりのコインパーキングや、予約できる駐車場を自分で探す必要があります。"),
