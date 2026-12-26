@@ -233,6 +233,21 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .card__arrow{ margin-left:auto; width:18px; height:18px; color:var(--kin-lt); transition:transform .3s; }
 .card:hover .card__arrow{ transform:translateX(4px); }
 
+
+/* 新しい読みもの（入口カードのすぐ下。記事を見つけやすくする） */
+.newreads{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gut) clamp(40px,5vw,60px); }
+.newreads__box{ border:1px solid var(--rule); border-radius:3px; padding:16px 20px 14px; background:rgba(12,18,26,.6); }
+.newreads__head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 8px; }
+.newreads__head h2{ margin:0; font-family:var(--mincho); font-size:16px; letter-spacing:.08em; color:var(--kin-lt); }
+.newreads__head a{ font-size:13px; color:var(--kinari); text-decoration:underline; text-underline-offset:3px; }
+.newreads ul{ list-style:none; margin:0; padding:0; }
+.newreads li{ border-top:1px solid rgba(237,230,216,.10); }
+.newreads li:first-child{ border-top:0; }
+.newreads li a{ display:flex; gap:12px; align-items:baseline; padding:10px 0; color:var(--kinari); text-decoration:none; }
+.newreads li a:hover b{ color:var(--kin-lt); }
+.newreads time{ flex:none; font-size:12px; color:var(--suna); letter-spacing:.04em; }
+.newreads b{ font-weight:500; font-size:14.5px; line-height:1.6; }
+
 /* ============================================================
    Load sequence（1回だけの演出）
    ============================================================ */
@@ -986,6 +1001,17 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
     </ul>
   </section>
 
+  <section class="newreads" aria-labelledby="newreads-title">
+    <div class="newreads__box">
+      <div class="newreads__head"><h2 id="newreads-title">新しい読みもの</h2><a href="#reads">記事をすべて見る</a></div>
+      <ul>
+        <li><a href="/news/2027-01-events"><time datetime="2026-12-26">12/26</time><b>力士に会える！ お正月・1月の相撲イベントまとめ</b></a></li>
+        <li><a href="/guide/kokugikan-parking"><time datetime="2026-12-25">12/25</time><b>国技館に車で行くなら？ 駐車場の探し方</b></a></li>
+        <li><a href="/guide/moto-rikishi-mise"><time datetime="2026-12-25">12/25</time><b>元力士のお店をたずねる</b></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="banzuke" id="banzuke" aria-labelledby="banzuke-title">
     <div class="banzuke__paper" aria-hidden="true">
       <img src="assets/banzuke-paper.jpg" alt="">
@@ -1292,7 +1318,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
         <p class="sec-head__note">知りたいことから、記事をえらぶ</p>
       </div>
       <p class="reads__lede">番付の見方から、国技館への行き方、観戦の前後に寄りたい両国のお店まで。はじめての方の「これってどうなの？」に、1つずつ答える記事をまとめました。</p>
-      <div class="reads__group"><h3>今場所のこと</h3><ul class="reads__list"><li><a href="/news/2027-01-events"><b>力士に会える！ 1月のイベント<i class="new">NEW</i></b><span>スカイツリー・東京ドームシティのお正月イベントなど</span></a></li><li><a href="/news/2027-01-banzuke"><b>初場所の番付をやさしく解説</b><span>番付発表のポイントと、注目の力士</span></a></li><li><a href="/guide/juryo-makushita"><b>十両と幕下は何が違う？</b><span>関取になると変わること</span></a></li><li><a href="/rikishi"><b>幕内力士を探す</b><span>しこ名・部屋・出身地から検索</span></a></li></ul></div><div class="reads__group"><h3>観戦の準備</h3><ul class="reads__list"><li><a href="/guide/kokugikan"><b>国技館への行き方と、服装・持ち物</b><span>最寄り駅、再入場のルール、館内の楽しみ</span></a></li><li><a href="/guide/kokugikan-parking"><b>国技館に車で行くなら？　駐車場の探し方<i class="new">NEW</i></b><span>予約のコツ、車の大きさ、建物の大きな駐車場</span></a></li><li><a href="/guide/ryogoku-walk"><b>国技館から歩いて行けるお店・お土産・名所<i class="new">NEW</i></b><span>近い順に、道順リンクつき</span></a></li></ul></div><div class="reads__group"><h3>両国と相撲めし</h3><ul class="reads__list"><li><a href="/guide/ryogoku"><b>両国で相撲を楽しむ一日</b><span>モデルコースと、シリーズのまとめ</span></a></li><li><a href="/guide/ryogoku-chanko"><b>ちゃんこって何？　両国のちゃんこと国技館グルメ</b><span>国技館の名物と、両国のちゃんこ店</span></a></li><li><a href="/guide/chanko-kaerimichi"><b>観戦の帰りに寄りたい、ちゃんこのお店<i class="new">NEW</i></b><span>錦糸町・上野・浅草・銀座など</span></a></li><li><a href="/guide/moto-rikishi-mise"><b>元力士のお店をたずねる<i class="new">NEW</i></b><span>部屋の味を受けつぐ、両国と東京のお店</span></a></li><li><a href="/guide/ryogoku-omiyage"><b>両国の相撲みやげ・グッズ</b><span>国技館の売店と街のお店</span></a></li><li><a href="/guide/ryogoku-meisho"><b>相撲ゆかりの名所</b><span>相撲博物館・回向院・野見宿禰神社</span></a></li></ul></div>
+      <div class="reads__group"><h3>今場所のこと</h3><ul class="reads__list"><li><a href="/news/2027-01-events"><b>力士に会える！ お正月・1月のイベント<i class="new">NEW</i></b><span>スカイツリー・東京ドームシティのお正月イベントなど</span></a></li><li><a href="/news/2027-01-banzuke"><b>初場所の番付をやさしく解説</b><span>番付発表のポイントと、注目の力士</span></a></li><li><a href="/guide/juryo-makushita"><b>十両と幕下は何が違う？</b><span>関取になると変わること</span></a></li><li><a href="/rikishi"><b>幕内力士を探す</b><span>しこ名・部屋・出身地から検索</span></a></li></ul></div><div class="reads__group"><h3>観戦の準備</h3><ul class="reads__list"><li><a href="/guide/kokugikan"><b>国技館への行き方と、服装・持ち物</b><span>最寄り駅、再入場のルール、館内の楽しみ</span></a></li><li><a href="/guide/kokugikan-parking"><b>国技館に車で行くなら？　駐車場の探し方<i class="new">NEW</i></b><span>予約のコツ、車の大きさ、建物の大きな駐車場</span></a></li><li><a href="/guide/ryogoku-walk"><b>国技館から歩いて行けるお店・お土産・名所<i class="new">NEW</i></b><span>近い順に、道順リンクつき</span></a></li></ul></div><div class="reads__group"><h3>両国と相撲めし</h3><ul class="reads__list"><li><a href="/guide/ryogoku"><b>両国で相撲を楽しむ一日</b><span>モデルコースと、シリーズのまとめ</span></a></li><li><a href="/guide/ryogoku-chanko"><b>ちゃんこって何？　両国のちゃんこと国技館グルメ</b><span>国技館の名物と、両国のちゃんこ店</span></a></li><li><a href="/guide/chanko-kaerimichi"><b>観戦の帰りに寄りたい、ちゃんこのお店<i class="new">NEW</i></b><span>錦糸町・上野・浅草・銀座など</span></a></li><li><a href="/guide/moto-rikishi-mise"><b>元力士のお店をたずねる<i class="new">NEW</i></b><span>部屋の味を受けつぐ、両国と東京のお店</span></a></li><li><a href="/guide/ryogoku-omiyage"><b>両国の相撲みやげ・グッズ</b><span>国技館の売店と街のお店</span></a></li><li><a href="/guide/ryogoku-meisho"><b>相撲ゆかりの名所</b><span>相撲博物館・回向院・野見宿禰神社</span></a></li></ul></div>
     </div>
   </section>
 
