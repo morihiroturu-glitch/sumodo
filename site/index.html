@@ -798,10 +798,23 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   .seats div{ grid-template-columns:1fr; gap:4px; }
 }
 
+
+/* 観戦ガイドは生成りの紙の色（2026-12-26 人間の承認：案B） */
+.guide{ background:#F3EEE3; color:#211D17; border-top-color:rgba(40,30,20,.08); --rule:rgba(40,30,20,.16); --rule-soft:rgba(40,30,20,.09); }
+.guide .sec-head h2, .guide .timeline time, .guide .seats dt, .guide .manners b{ color:#211D17; }
+.guide .sec-head__note, .guide h3 span, .guide .timeline time small, .guide .seats dt small{ color:#5C5547; }
+.guide h3, .guide .timeline b, .guide .guide__home b{ color:#8A5419; }
+.guide .timeline .is-peak b{ color:#8A3E10; }
+.guide .timeline .is-peak time{ color:#211D17; }
+.guide__lede{ color:#3A342A; }
+.guide .timeline p, .guide .seats dd, .guide .guide__ticket, .guide .manners li, .guide .guide__home{ color:#3A342A; }
+.guide__note{ color:#6B6355; }
+.guide .guide__ticket a{ color:#8A5419; }
+
 /* ============================================================
    読みもの（記事一覧）
    ============================================================ */
-.reads{ background:var(--kinari); color:#1D1A15; padding:clamp(56px,6.6vw,96px) 0 clamp(60px,7vw,100px); }
+.reads{ background:var(--kinari); color:#1D1A15; border-top:1px solid rgba(40,30,20,.12); padding:clamp(56px,6.6vw,96px) 0 clamp(60px,7vw,100px); }
 .reads__inner{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); }
 .reads .sec-head{ align-items:baseline; flex-wrap:wrap; }
 .reads .sec-head__note{ color:#5E5648; }
