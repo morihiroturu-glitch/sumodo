@@ -132,6 +132,8 @@ img{max-width:100%;display:block}
 .flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .flow li b{font-family:var(--mincho)}
 
+.art__eye{margin:18px 0 28px}
+.art__eye img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:#0C0F14}
 /* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
 .art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
 .art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
@@ -191,6 +193,18 @@ T = {
 }
 
 
+# 記事の見出し画像（アイキャッチ）。site/assets/ の画像を、ページのパスごとに指定する。
+# 新しい画像を組み込んだら、ここに1行足す（og:image にも使われる）。
+IMAGES = {
+    "/news/2027-01-banzuke": ("banzuke-paper.jpg", "墨で文字が書かれた、番付表のような古い紙"),
+    "/guide/juryo-makushita": ("mawashi.jpg", "力士の腰に締められたまわしの寄り"),
+    "/guide/kokugikan": ("kokugikan.jpg", "取組前の両国国技館。土俵と吊り屋根、四方を囲む枡席"),
+    "/guide/ryogoku": ("dohyo.jpg", "照明の当たる土俵と、円を描く俵"),
+    "/en/guide/kokugikan": ("kokugikan.jpg", "Ryogoku Kokugikan before the bouts: the ring, the hanging roof and the box seats"),
+    "/en/guide/ryogoku": ("dohyo.jpg", "A spotlit sumo ring and its circle of straw bales"),
+}
+
+
 def page(*, path, title, description, kicker, h1, published, modified, crumbs, body, faq=None, kind="Article", lang="ja", alternates=None):
     t = T[lang]
     nav = NAV if lang == "ja" else NAV_EN
@@ -200,7 +214,7 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
         "headline": h1, "description": description,
         "datePublished": published, "dateModified": modified,
         "inLanguage": lang, "mainEntityOfPage": url,
-        "image": SITE + "/assets/hero-rikishi.jpg",
+        "image": SITE + "/assets/" + IMAGES.get(path, ("hero-rikishi.jpg", ""))[0],
         "author": {"@type": "Organization", "name": t["site"]},
         "publisher": {"@type": "Organization", "name": "大相撲を楽しもう", "url": SITE + "/", "sameAs": ["https://x.com/sumodo_jp"]},
     }, {
@@ -240,6 +254,10 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
     else:
         import datetime
         pub_disp = datetime.date.fromisoformat(published).strftime("%b %-d, %Y")
+    eye = ""
+    if path in IMAGES:
+        f, ialt = IMAGES[path]
+        eye = f'<figure class="art__eye"><img src="/assets/{f}" alt="{ialt}" decoding="async"></figure>\n'
     alt = ""
     if alternates:
         alt = "".join(f'\n<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in alternates.items())
@@ -258,7 +276,10 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/hero-rikishi.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="{SITE}/assets/{IMAGES.get(path, ('hero-rikishi.jpg', ''))[0]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@sumodo_jp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -280,7 +301,7 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
 <p class="art__kicker">{kicker}</p>
 <h1>{h1}</h1>
 <p class="art__meta"><time datetime="{published}">{pub_disp}</time> {t['by']}</p>
-{body}
+{eye}{body}
 </article>
 </main>
 
