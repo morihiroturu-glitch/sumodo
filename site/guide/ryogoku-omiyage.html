@@ -147,6 +147,43 @@ img{max-width:100%;display:block}
 .flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .flow li b{font-family:var(--mincho)}
 
+/* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
+.art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
+.art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
+.art__lead{padding:0;background:none;border:0;font-size:16px}
+.toc{padding:16px 0 12px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc b{font-size:14px}
+.toc ol{list-style:none;padding:0;font-size:14.5px;line-height:2.1;counter-reset:t}
+.toc li::before{counter-increment:t;content:counter(t) ". ";color:#8A5A1C}
+.toc li:has(a[href="#faq"])::before{content:none}
+.art h2{position:relative;margin:56px 0 18px;padding:13px 14px 13px 24px;border:1px solid rgba(192,139,62,.55);background:#FBF7EE;font-size:clamp(19px,2.4vw,23px)}
+.art h2::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--kin)}
+.art h3{position:relative;margin:30px 0 12px;padding:0 0 6px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+.art h3::before{content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;background:linear-gradient(var(--kin-lt) 50%,var(--hi) 50%)}
+.term{background:none;border-left:3px solid var(--suna);padding:4px 0 4px 14px;border-radius:0}
+.term dt{color:var(--ink)}
+.term dt::before{content:"用語";color:#6B4A18;background:none;border:1px solid #C9A57A;padding:0 6px}
+.spot{padding:16px 18px 12px;background:#FFFDF8;border:1px solid rgba(60,48,28,.14);border-radius:3px;margin:0 0 16px}
+.spot h3{margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.spot__cat{display:none}
+.spot__info{margin:0 0 4px}
+.spot__links{gap:0;font-size:13px}
+.spot__links a::after{content:none}
+.spot__links a+a::before{content:"｜";margin:0 8px;color:#9C9282;display:inline-block}
+.cards{gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+@media (min-width:640px){.cards{grid-template-columns:1fr}}
+.cards a{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.cards a b{color:#8A5A1C;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.cards a span{color:var(--ink-2)}
+.flow{border-left:0}
+.flow li{padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:none}
+.related{background:#FBF7EE;color:var(--ink);border-top:2px solid var(--kin);padding:18px 20px}
+.related b{color:var(--ink)}
+.related a{color:#8A5A1C}
+.byline{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.9}
+.byline b{display:block;font-family:var(--mincho);font-size:14.5px;margin-bottom:4px}
+
 /* フッター */
 .foot{background:var(--sumi);color:var(--kinari-dim);font-size:12px}
 .foot__in{max-width:1240px;margin:0 auto;padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -157,7 +194,7 @@ img{max-width:100%;display:block}
 <body>
 <header class="top"><div class="top__in">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/><circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/><g transform="translate(6.6 6) scale(1.12)"><path d="M12 2.6c3.5 0 6.1 2.3 6.1 5.3S15.5 13.4 12 13.4 5.9 11 5.9 7.9 8.5 2.6 12 2.6Z" fill="#EDE6D8"/><path d="M12 5.4l.8 1.9 2 .2-1.5 1.4.4 2-1.7-1-1.7 1 .4-2L9.2 7.5l2-.2.8-1.9Z" fill="#0C121A"/><path d="M12 13.4v7.4" stroke="#EDE6D8" stroke-width="1.5" stroke-linecap="round"/></g></svg><span><b>大相撲を楽しもう</b><small>はじめての方へ、やさしく解説</small></span></a>
-  <nav aria-label="メインメニュー"><a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a></nav>
+  <nav aria-label="メインメニュー"><a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a><a href="/#reads">読みもの</a></nav>
 </div></header>
 
 <nav class="crumb" aria-label="パンくずリスト"><ol><li><a href="/">ホーム</a></li><li><a href="/#guide">観戦ガイド</a></li><li><a href="/guide/ryogoku">両国で相撲を楽しむ</a></li><li aria-current="page">相撲みやげ・グッズ</li></ol></nav>
@@ -177,23 +214,25 @@ img{max-width:100%;display:block}
 <li><a href="#faq">よくある質問</a></li>
 </ol></nav>
 
-<h2 id="inside">国技館の中では何が買える？</h2>
+<h2 id="inside">1. 国技館の中では何が買える？</h2>
 <div class="spot"><span class="spot__cat">国技館の中</span><h3>日本相撲協会の公式売店</h3><p>国技館の中には、日本相撲協会の公式売店があります。協会の観戦ガイドブックでは、親方が企画して売っているグッズもあると紹介されています。</p><p class="spot__info"><b>場所</b>：両国国技館の館内（本場所の開催日は入場券が必要）</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8" target="_blank" rel="noopener">地図で見る</a></p></div>
 <div class="spot"><span class="spot__cat">国技館の中</span><h3>国技館やきとり</h3><p>国技館の地下で焼かれている名物のやきとり。冷めてもおいしいので、おみやげとして持ち帰る人も多いんです。</p><p class="spot__info"><b>場所</b>：両国国技館の館内の売店など</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">国技館の中</span><h3>相撲博物館の授与所（お守り・おみくじ）</h3><p>国技館1階の相撲博物館では、お守りやおみくじ、絵馬などを扱っています。相撲の神様をまつる野見宿禰神社の授与品も、ここで受けられます。</p><p class="spot__info"><b>場所</b>：両国国技館1階 相撲博物館（休館日あり。本場所の開催日は入場券が必要）</p><p class="spot__links"><a href="https://www.sumo.or.jp/KokugikanSumoMuseum/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E6%92%B2%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a></p></div>
+<div class="spot"><span class="spot__cat">国技館の中</span><h3>相撲博物館の授与所（お守り・おみくじ）</h3><p>国技館1階の相撲博物館では、お守りやおみくじ、絵馬などを扱っています。相撲の神様をまつる野見宿禰神社の授与品も、ここで受けられます。</p><p class="spot__info"><b>場所</b>：両国国技館1階 相撲博物館（休館日あり。本場所の開催日は入場券が必要）</p><p class="spot__links"><a href="https://www.sumo.or.jp/KokugikanSumoMuseum/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E6%92%B2%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E7%9B%B8%E6%92%B2%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E4%B8%A1%E5%9B%BD&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
 
-<h2 id="town">両国の街のお店は？</h2>
-<div class="spot"><span class="spot__cat">相撲グッズ</span><h3>両国 高はし</h3><p>大正元年（1912年）創業。力士が使う、しこ名入りの「場所座布団」などを作ってきたお店で、マグカップや湯のみ、キーホルダー、がま口など、相撲柄のお土産もそろいます。</p><p class="spot__info"><b>住所</b>：墨田区両国4-31-15</p><p class="spot__links"><a href="http://edo-sumo.d.dooo.jp/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%20%E9%AB%98%E3%81%AF%E3%81%97" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">おかき</span><h3>東あられ本舗</h3><p>1910年（明治43年）創業のおかきのお店。いろいろな種類のおかきがあり、両国らしい手みやげになります。</p><p class="spot__info"><b>住所</b>：墨田区亀沢2-15-10</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E3%81%82%E3%82%89%E3%82%8C%E6%9C%AC%E8%88%97%20%E4%BA%80%E6%B2%A2" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">飲食店街</span><h3>-両国- 江戸NOREN</h3><p>両国駅西口のすぐ横にある飲食店街。館内に原寸大の土俵があり、相撲の街らしい写真も撮れます。</p><p class="spot__info"><b>住所</b>：墨田区横網1-3-20</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%20%E6%B1%9F%E6%88%B8NOREN" target="_blank" rel="noopener">地図で見る</a></p></div>
+<h2 id="town">2. 両国の街のお店は？</h2>
+<div class="spot"><span class="spot__cat">相撲グッズ</span><h3>両国 高はし</h3><p>大正元年（1912年）創業。力士が使う、しこ名入りの「場所座布団」などを作ってきたお店で、マグカップや湯のみ、キーホルダー、がま口など、相撲柄のお土産もそろいます。</p><p class="spot__info"><b>住所</b>：墨田区両国4-31-15</p><p class="spot__links"><a href="http://edo-sumo.d.dooo.jp/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%20%E9%AB%98%E3%81%AF%E3%81%97" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E4%B8%A1%E5%9B%BD%20%E9%AB%98%E3%81%AF%E3%81%97&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">おかき</span><h3>東あられ本舗</h3><p>1910年（明治43年）創業のおかきのお店。いろいろな種類のおかきがあり、両国らしい手みやげになります。</p><p class="spot__info"><b>住所</b>：墨田区亀沢2-15-10</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E3%81%82%E3%82%89%E3%82%8C%E6%9C%AC%E8%88%97%20%E4%BA%80%E6%B2%A2" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E6%9D%B1%E3%81%82%E3%82%89%E3%82%8C%E6%9C%AC%E8%88%97%20%E4%BA%80%E6%B2%A2&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">飲食店街</span><h3>-両国- 江戸NOREN</h3><p>両国駅西口のすぐ横にある飲食店街。館内に原寸大の土俵があり、相撲の街らしい写真も撮れます。</p><p class="spot__info"><b>住所</b>：墨田区横網1-3-20</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%20%E6%B1%9F%E6%88%B8NOREN" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E4%B8%A1%E5%9B%BD%20%E6%B1%9F%E6%88%B8NOREN&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
 <p style="font-size:13.5px;color:var(--ink-2)">※お店や施設の情報は、下の情報源で確認できた範囲で書いています。営業時間・定休日・料金は変わることがあるので、出かける前に各公式サイトや地図アプリで最新の情報を確かめてください。このページに広告やお店からの依頼による掲載はありません。</p>
 
-<h2 id="choose">どんなお土産が喜ばれる？</h2>
-<ul>
-<li><b>食べもの</b>：国技館やきとりや、両国のおかき・和菓子は、あまり気をつかわせずに渡せます。</li>
-<li><b>相撲柄の小物</b>：湯のみや手ぬぐい、キーホルダーなどは、相撲を知らない人にも「両国に行ってきたんだ」と伝わります。</li>
-<li><b>お守り・おみくじ</b>：相撲博物館の授与所なら、相撲の神様にちなんだお守りも。勝負ごとの前の人に渡すのもいいかもしれません。</li>
-</ul>
+<h2 id="choose">3. どんなお土産が喜ばれる？</h2>
+<h3>食べもの</h3>
+<p>国技館やきとりや、両国のおかき・和菓子は、あまり気をつかわせずに渡せます。</p>
+<h3>相撲柄の小物</h3>
+<p>湯のみや手ぬぐい、キーホルダーなどは、相撲を知らない人にも「両国に行ってきたんだ」と伝わります。</p>
+<h3>お守り・おみくじ</h3>
+<p>相撲博物館の授与所なら、相撲の神様にちなんだお守りも。勝負ごとの前の人に渡すのもいいかもしれません。</p>
+
 <p>本場所の期間中は、国技館の中のお店は入場券を持っている人だけが利用できます。観戦しない日は、街のお店をのぞいてみてください。</p>
 
 <h2 id="faq">よくある質問</h2>
@@ -202,18 +241,22 @@ img{max-width:100%;display:block}
 <div class="related"><b>「両国で相撲を楽しむ」シリーズ</b><ul>
 <li><a href="/guide/ryogoku">両国で相撲を楽しむ一日（まとめ・モデルコース）</a></li>
 <li><a href="/guide/ryogoku-chanko">ちゃんこって何？　両国のちゃんこと国技館グルメ</a></li>
+<li><a href="/guide/ryogoku-walk">国技館から歩いて行けるお店・お土産・名所</a></li>
+<li><a href="/guide/chanko-kaerimichi">観戦の帰りに寄りたい、ちゃんこのお店（両国の外）</a></li>
+<li><a href="/guide/moto-rikishi-mise">元力士のお店をたずねる</a></li>
 <li><a href="/guide/ryogoku-omiyage">両国の相撲みやげ・グッズ</a></li>
 <li><a href="/guide/ryogoku-meisho">観戦の前後に寄りたい、相撲ゆかりの名所</a></li>
 <li><a href="/guide/kokugikan">両国国技館への行き方と、服装・持ち物のきほん</a></li>
+<li><a href="/guide/kokugikan-parking">国技館に車で行くなら？　駐車場の探し方</a></li>
 </ul></div>
 
 <div class="src" style="overflow-wrap:anywhere"><b>情報源（2026年12月25日確認）</b><ul><li>日本相撲協会「東京場所 観戦ガイドブック」（館内のちゃんこ・売店・博物館・再入場） <a href="https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf" target="_blank" rel="noopener">https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf</a></li><li>現代ビジネス「名物『国技館やきとり』は意外な場所で作られていた」 <a href="https://gendai.media/articles/-/54150" target="_blank" rel="noopener">https://gendai.media/articles/-/54150</a></li><li>相撲博物館「相撲の神様 野見宿禰」パンフレット（野見宿禰神社・授与所） <a href="https://sumo.or.jp/pdf/kokugikan/nominosukune_pamphlet.pdf" target="_blank" rel="noopener">https://sumo.or.jp/pdf/kokugikan/nominosukune_pamphlet.pdf</a></li><li>日本相撲協会「相撲博物館」 <a href="https://www.sumo.or.jp/KokugikanSumoMuseum/" target="_blank" rel="noopener">https://www.sumo.or.jp/KokugikanSumoMuseum/</a></li><li>両国 高はし（高橋商店）公式サイト <a href="http://edo-sumo.d.dooo.jp/" target="_blank" rel="noopener">http://edo-sumo.d.dooo.jp/</a></li><li>GO TOKYO「相撲文化を体感できるスポット」（2026年1月13日） <a href="https://www.gotokyo.org/jp/new-and-now/new-and-trending/260113/topics.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/new-and-now/new-and-trending/260113/topics.html</a></li><li>墨田区「両国まちあるき瓦版 其の肆」（2025年8月。両国のちゃんこ店の紹介） <a href="https://www.city.sumida.lg.jp/bunka_kanko/annnai/kankou/ryougoku_machiaruki.files/kawaraban_4.pdf" target="_blank" rel="noopener">https://www.city.sumida.lg.jp/bunka_kanko/annnai/kankou/ryougoku_machiaruki.files/kawaraban_4.pdf</a></li><li>GO TOKYO「両国の街歩き」（-両国- 江戸NORENの土俵など） <a href="https://www.gotokyo.org/jp/story/walks-and-tours/ryogoku/index.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/story/walks-and-tours/ryogoku/index.html</a></li></ul></div>
-
+<div class="byline"><b>この記事を書いた人</b>大相撲を楽しもう 編集部。大相撲をはじめて見る人のために、番付や観戦のしかたをやさしく解説しています。番付・日程・成績は日本相撲協会の公式情報で確かめてから書いています。</div>
 </article>
 </main>
 
 <footer class="foot"><div class="foot__in">
-  <a href="/">ホーム</a><a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a><a href="https://x.com/sumodo_jp" target="_blank" rel="noopener me">X（@sumodo_jp）</a>
+  <a href="/">ホーム</a><a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a><a href="/#reads">読みもの</a><a href="https://x.com/sumodo_jp" target="_blank" rel="noopener me">X（@sumodo_jp）</a>
   <small>© 2026 大相撲を楽しもう</small>
 </div></footer>
 </body>

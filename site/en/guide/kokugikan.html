@@ -150,6 +150,43 @@ img{max-width:100%;display:block}
 .flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .flow li b{font-family:var(--mincho)}
 
+/* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
+.art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
+.art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
+.art__lead{padding:0;background:none;border:0;font-size:16px}
+.toc{padding:16px 0 12px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc b{font-size:14px}
+.toc ol{list-style:none;padding:0;font-size:14.5px;line-height:2.1;counter-reset:t}
+.toc li::before{counter-increment:t;content:counter(t) ". ";color:#8A5A1C}
+.toc li:has(a[href="#faq"])::before{content:none}
+.art h2{position:relative;margin:56px 0 18px;padding:13px 14px 13px 24px;border:1px solid rgba(192,139,62,.55);background:#FBF7EE;font-size:clamp(19px,2.4vw,23px)}
+.art h2::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--kin)}
+.art h3{position:relative;margin:30px 0 12px;padding:0 0 6px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+.art h3::before{content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;background:linear-gradient(var(--kin-lt) 50%,var(--hi) 50%)}
+.term{background:none;border-left:3px solid var(--suna);padding:4px 0 4px 14px;border-radius:0}
+.term dt{color:var(--ink)}
+.term dt::before{content:"用語";color:#6B4A18;background:none;border:1px solid #C9A57A;padding:0 6px}
+.spot{padding:16px 18px 12px;background:#FFFDF8;border:1px solid rgba(60,48,28,.14);border-radius:3px;margin:0 0 16px}
+.spot h3{margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.spot__cat{display:none}
+.spot__info{margin:0 0 4px}
+.spot__links{gap:0;font-size:13px}
+.spot__links a::after{content:none}
+.spot__links a+a::before{content:"｜";margin:0 8px;color:#9C9282;display:inline-block}
+.cards{gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+@media (min-width:640px){.cards{grid-template-columns:1fr}}
+.cards a{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.cards a b{color:#8A5A1C;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.cards a span{color:var(--ink-2)}
+.flow{border-left:0}
+.flow li{padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:none}
+.related{background:#FBF7EE;color:var(--ink);border-top:2px solid var(--kin);padding:18px 20px}
+.related b{color:var(--ink)}
+.related a{color:#8A5A1C}
+.byline{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.9}
+.byline b{display:block;font-family:var(--mincho);font-size:14.5px;margin-bottom:4px}
+
 /* フッター */
 .foot{background:var(--sumi);color:var(--kinari-dim);font-size:12px}
 .foot__in{max-width:1240px;margin:0 auto;padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -184,7 +221,7 @@ img{max-width:100%;display:block}
 <li><a href="#faq">FAQ</a></li>
 </ol></nav>
 
-<h2 id="where">Where is Ryogoku Kokugikan?</h2>
+<h2 id="where">1. Where is Ryogoku Kokugikan?</h2>
 <div class="tbl-wrap"><table class="tbl cmp"><tbody>
 <tr><th>Address</th><td>1-3-28 Yokoami, Sumida-ku, Tokyo</td></tr>
 <tr><th>Nearest station</th><td>JR Sobu Line, Ryogoku Station (West Exit): about a 2-minute walk<br>Toei Oedo Line, Ryogoku Station: about a 5-minute walk</td></tr>
@@ -192,19 +229,19 @@ img{max-width:100%;display:block}
 </tbody></table></div>
 <p>The JR station is the easiest option. Note that the Oedo Line station has the same name but is in a slightly different place.</p>
 
-<h2 id="tickets">How do I get tickets?</h2>
+<h2 id="tickets">2. How do I get tickets?</h2>
 <p>Buy from the official ticket site, <a href="https://sumo.pia.jp/en/" target="_blank" rel="noopener">Ticket Oosumo</a>, which has an English version. You can find the sale date for each tournament on the <a href="https://www.sumo.or.jp/En/" target="_blank" rel="noopener">Japan Sumo Association's English site</a>.</p>
 <ul>
 <li>Tickets go on sale about a month before each tournament, and weekends and the final day sell out quickly. Check the sale date and be ready when it opens.</li>
 <li>Avoid unofficial resale sites. Prices are often much higher and there is little protection if something goes wrong.</li>
 </ul>
 
-<h2 id="seats">Which seat should I choose?</h2>
+<h2 id="seats">3. Which seat should I choose?</h2>
 <p><b>Box seats (masu-seki)</b> are on the ground floor. Each box is a small square area with floor cushions; you take off your shoes and sit on the floor, and a box is usually shared by a group. They are close to the ring and you can eat and drink while you watch.</p>
 <p><b>Chair seats</b> are on the second floor. You can see the whole ring, many are reasonably priced, and they are comfortable if sitting on the floor for hours sounds hard.</p>
 <dl class="term"><dt>Dohyo</dt><dd>The sumo ring: a raised platform of packed clay with a circle marked by straw bales. A wrestler loses if he steps out of the circle or touches the ground with anything but the soles of his feet.</dd></dl>
 
-<h2 id="time">What time should I arrive?</h2>
+<h2 id="time">4. What time should I arrive?</h2>
 <p>Bouts start in the morning with the youngest, lowest-ranked wrestlers and build up to the top division in the late afternoon. Times are approximate:</p>
 <ol class="flow">
 <li><b>Around 9:00</b> — The first bouts, by wrestlers in the lowest division.</li>
@@ -214,7 +251,7 @@ img{max-width:100%;display:block}
 </ol>
 <p>For a first visit, arriving by early afternoon is enough to see all the highlights.</p>
 
-<h2 id="wear">What should I wear and bring?</h2>
+<h2 id="wear">5. What should I wear and bring?</h2>
 <p>There is no dress code. Everyday clothes are fine. If you have a box seat, loose trousers and shoes that are easy to take off make the day much more comfortable. In January, bring a layer you can put on and take off easily.</p>
 <ul>
 <li>Your ticket (paper, or the QR code on your phone)</li>
@@ -222,15 +259,18 @@ img{max-width:100%;display:block}
 <li>A small bag — space in box seats is limited</li>
 </ul>
 
-<h2 id="inside">What is there inside?</h2>
-<ul>
-<li><b>Re-entry once a day</b>: you can leave and come back in once a day, through the South Gate. Many people step out for lunch in the neighborhood.</li>
-<li><b>Food</b>: the famous Kokugikan yakitori (grilled chicken skewers), bento boxes and, during tournaments, special chanko hot pot. You do not need to bring food.</li>
-<li><b>Sumo Museum</b>: free to enter. During tournaments it is open to ticket holders. Exhibits change through the year.</li>
-<li><b>Official shop</b>: sumo goods sold by the Japan Sumo Association.</li>
-</ul>
+<h2 id="inside">6. What is there inside?</h2>
+<h3>Re-entry once a day</h3>
+<p>you can leave and come back in once a day, through the South Gate. Many people step out for lunch in the neighborhood.</p>
+<h3>Food</h3>
+<p>the famous Kokugikan yakitori (grilled chicken skewers), bento boxes and, during tournaments, special chanko hot pot. You do not need to bring food.</p>
+<h3>Sumo Museum</h3>
+<p>free to enter. During tournaments it is open to ticket holders. Exhibits change through the year.</p>
+<h3>Official shop</h3>
+<p>sumo goods sold by the Japan Sumo Association.</p>
 
-<h2 id="manner">Are there any manners to know?</h2>
+
+<h2 id="manner">7. Are there any manners to know?</h2>
 <p>There are only a few things the Japan Sumo Association asks of spectators:</p>
 <ul>
 <li>No heckling or whistling with your fingers</li>

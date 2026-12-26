@@ -147,6 +147,43 @@ img{max-width:100%;display:block}
 .flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .flow li b{font-family:var(--mincho)}
 
+/* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
+.art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
+.art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
+.art__lead{padding:0;background:none;border:0;font-size:16px}
+.toc{padding:16px 0 12px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc b{font-size:14px}
+.toc ol{list-style:none;padding:0;font-size:14.5px;line-height:2.1;counter-reset:t}
+.toc li::before{counter-increment:t;content:counter(t) ". ";color:#8A5A1C}
+.toc li:has(a[href="#faq"])::before{content:none}
+.art h2{position:relative;margin:56px 0 18px;padding:13px 14px 13px 24px;border:1px solid rgba(192,139,62,.55);background:#FBF7EE;font-size:clamp(19px,2.4vw,23px)}
+.art h2::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--kin)}
+.art h3{position:relative;margin:30px 0 12px;padding:0 0 6px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+.art h3::before{content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;background:linear-gradient(var(--kin-lt) 50%,var(--hi) 50%)}
+.term{background:none;border-left:3px solid var(--suna);padding:4px 0 4px 14px;border-radius:0}
+.term dt{color:var(--ink)}
+.term dt::before{content:"用語";color:#6B4A18;background:none;border:1px solid #C9A57A;padding:0 6px}
+.spot{padding:16px 18px 12px;background:#FFFDF8;border:1px solid rgba(60,48,28,.14);border-radius:3px;margin:0 0 16px}
+.spot h3{margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.spot__cat{display:none}
+.spot__info{margin:0 0 4px}
+.spot__links{gap:0;font-size:13px}
+.spot__links a::after{content:none}
+.spot__links a+a::before{content:"｜";margin:0 8px;color:#9C9282;display:inline-block}
+.cards{gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+@media (min-width:640px){.cards{grid-template-columns:1fr}}
+.cards a{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.cards a b{color:#8A5A1C;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.cards a span{color:var(--ink-2)}
+.flow{border-left:0}
+.flow li{padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:none}
+.related{background:#FBF7EE;color:var(--ink);border-top:2px solid var(--kin);padding:18px 20px}
+.related b{color:var(--ink)}
+.related a{color:#8A5A1C}
+.byline{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.9}
+.byline b{display:block;font-family:var(--mincho);font-size:14.5px;margin-bottom:4px}
+
 /* フッター */
 .foot{background:var(--sumi);color:var(--kinari-dim);font-size:12px}
 .foot__in{max-width:1240px;margin:0 auto;padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -157,7 +194,7 @@ img{max-width:100%;display:block}
 <body>
 <header class="top"><div class="top__in">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/><circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/><g transform="translate(6.6 6) scale(1.12)"><path d="M12 2.6c3.5 0 6.1 2.3 6.1 5.3S15.5 13.4 12 13.4 5.9 11 5.9 7.9 8.5 2.6 12 2.6Z" fill="#EDE6D8"/><path d="M12 5.4l.8 1.9 2 .2-1.5 1.4.4 2-1.7-1-1.7 1 .4-2L9.2 7.5l2-.2.8-1.9Z" fill="#0C121A"/><path d="M12 13.4v7.4" stroke="#EDE6D8" stroke-width="1.5" stroke-linecap="round"/></g></svg><span><b>大相撲を楽しもう</b><small>はじめての方へ、やさしく解説</small></span></a>
-  <nav aria-label="メインメニュー"><a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a></nav>
+  <nav aria-label="メインメニュー"><a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a><a href="/#reads">読みもの</a></nav>
 </div></header>
 
 <nav class="crumb" aria-label="パンくずリスト"><ol><li><a href="/">ホーム</a></li><li><a href="/#guide">観戦ガイド</a></li><li><a href="/guide/ryogoku">両国で相撲を楽しむ</a></li><li aria-current="page">ちゃんこと国技館グルメ</li></ol></nav>
@@ -178,36 +215,39 @@ img{max-width:100%;display:block}
 <li><a href="#faq">よくある質問</a></li>
 </ol></nav>
 
-<h2 id="what">ちゃんこって何？</h2>
+<h2 id="what">1. ちゃんこって何？</h2>
 <p>「ちゃんこ」は、もともと相撲部屋で力士が食べる食事全般のことです。その中でいちばん有名なのが、肉や魚、野菜をたっぷり入れた鍋料理「ちゃんこ鍋」。お店で「ちゃんこ」といえば、ふつうはこの鍋のことです。</p>
 <p>ちゃんこには鶏肉がよく使われます。相撲は手をついたら負けなので、「2本足で立ち、手をつかない鶏は縁起がいい」といわれているんです。</p>
 <dl class="term"><dt>ソップ炊き（そっぷだき）</dt><dd>鶏ガラなどでとったスープで煮る、ちゃんこ鍋の味つけのひとつ。お店によって、しょうゆ味・みそ味・塩味など、いろいろな味があります。</dd></dl>
 
-<h2 id="inside">国技館の中では何が食べられる？</h2>
+<h2 id="inside">2. 国技館の中では何が食べられる？</h2>
 <h3>名物「国技館やきとり」</h3>
 <p>国技館の名物といえば、やきとり。国技館の地下で焼かれていて、冷めてもおいしいと評判です。観戦しながらのおつまみにも、おみやげにも人気です。</p>
 <h3>国技館特製のちゃんこ</h3>
 <p>本場所の期間中は、館内で国技館特製のちゃんこを食べられることが、日本相撲協会の観戦ガイドブックで紹介されています。売り場や内容は場所によって変わるので、当日の館内マップで確かめてください。</p>
 <p>ほかにも、お弁当や軽食を売る売店があります。食べものを持っていかなくても困りません。</p>
 
-<h2 id="shops">両国のちゃんこのお店は？</h2>
+<h2 id="shops">3. 両国のちゃんこのお店は？</h2>
 <p>両国駅のまわりには、ちゃんこのお店がたくさんあります。墨田区が発行している両国の案内（2025年8月）で紹介されているお店から、相撲とのつながりがわかりやすいお店を中心に選びました（並びは順不同です）。</p>
-<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>ちゃんこ川﨑</h3><p>元力士が創業した、両国でも歴史のあるちゃんこ鍋のお店として紹介されています。</p><p class="spot__info"><b>住所</b>：墨田区両国2-13-1</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%B7%9D%E5%B4%8E%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>ちゃんこ霧島 両国本店／-両国- 江戸NOREN店</h3><p>元大関・霧島のお店。豚骨と鶏ガラのスープに、みそ・しょうゆ・塩を合わせた「霧島味」が知られています。江戸NOREN店は両国駅西口のすぐ横です。</p><p class="spot__info"><b>住所</b>：本店 墨田区両国2-13-7／江戸NOREN店 墨田区横網1-3-20</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E9%9C%A7%E5%B3%B6%20%E4%B8%A1%E5%9B%BD%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>ちゃんこ大内</h3><p>元大関・大内山が始めたお店で、時津風部屋の味を受け継いでいるそうです。鶏ガラスープの「鳥ソップ鍋」が看板です。</p><p class="spot__info"><b>住所</b>：墨田区両国2-9-6</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%A4%A7%E5%86%85%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>相撲茶屋 寺尾</h3><p>井筒部屋の味のちゃんこ。鶏ちゃんこ鍋の味を、しょうゆ・みそ・塩・カレー・ポン酢の5種類から選べます。</p><p class="spot__info"><b>住所</b>：墨田区両国2-16-5</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E6%92%B2%E8%8C%B6%E5%B1%8B%20%E5%AF%BA%E5%B0%BE%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>ちゃんこ友路</h3><p>1969年（昭和44年）創業。ゴマみそ味とポン酢味の2種類のちゃんこ鍋のほか、一品料理も多いお店です。</p><p class="spot__info"><b>住所</b>：墨田区両国3-24-4</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%8F%8B%E8%B7%AF%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>安美 両国総本店</h3><p>相撲部屋直伝の、あっさりしたしょうゆ味に、ふわふわのつみれを入れた「安美ちゃんこ」が定番です。</p><p class="spot__info"><b>住所</b>：墨田区両国3-26-6</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%AE%89%E7%BE%8E%20%E4%B8%A1%E5%9B%BD%E7%B7%8F%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地図で見る</a></p></div>
-<div class="spot"><span class="spot__cat">ちゃんこ・土俵あり</span><h3>両国八百八町 花の舞 江戸東京博物館前店</h3><p>店内に本格的な土俵と升席があるお店。土俵を見ながら、気軽にちゃんこ鍋を楽しめます。</p><p class="spot__info"><b>住所</b>：墨田区亀沢1-1-15</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%E5%85%AB%E7%99%BE%E5%85%AB%E7%94%BA%20%E8%8A%B1%E3%81%AE%E8%88%9E%20%E6%B1%9F%E6%88%B8%E6%9D%B1%E4%BA%AC%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">地図で見る</a></p></div>
+<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>ちゃんこ川﨑</h3><p>元力士が創業した、両国でも歴史のあるちゃんこ鍋のお店として紹介されています。</p><p class="spot__info"><b>住所</b>：墨田区両国2-13-1</p><p class="spot__links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%B7%9D%E5%B4%8E%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%B7%9D%E5%B4%8E%20%E4%B8%A1%E5%9B%BD&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>ちゃんこ霧島 両国本店／-両国- 江戸NOREN店</h3><p>元大関・霧島のお店。豚骨と鶏ガラのスープに、みそ・しょうゆ・塩を合わせた「霧島味」が知られています。江戸NOREN店は両国駅西口のすぐ横です。</p><p class="spot__info"><b>住所</b>：本店 墨田区両国2-13-7／江戸NOREN店 墨田区横網1-3-20</p><p class="spot__links"><a href="https://r.gnavi.co.jp/e625300/" target="_blank" rel="noopener">お店の情報（ぐるなび）</a><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E9%9C%A7%E5%B3%B6%20%E4%B8%A1%E5%9B%BD%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E9%9C%A7%E5%B3%B6%20%E4%B8%A1%E5%9B%BD%E6%9C%AC%E5%BA%97&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>ちゃんこ大内</h3><p>元大関・大内山が始めたお店で、時津風部屋の味を受け継いでいるそうです。鶏ガラスープの「鳥ソップ鍋」が看板です。</p><p class="spot__info"><b>住所</b>：墨田区両国2-9-6</p><p class="spot__links"><a href="https://www.hotpepper.jp/strJ000129919/" target="_blank" rel="noopener">お店の情報（ホットペッパー）</a><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%A4%A7%E5%86%85%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%A4%A7%E5%86%85%20%E4%B8%A1%E5%9B%BD&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>相撲茶屋 寺尾</h3><p>元力士・鶴嶺山のお店で、井筒部屋の味のちゃんこ。鶏ちゃんこ鍋の味を、しょうゆ・みそ・塩・カレー・ポン酢の5種類から選べます。</p><p class="spot__info"><b>住所</b>：墨田区両国2-16-5</p><p class="spot__links"><a href="https://r.gnavi.co.jp/endu8nef0000/" target="_blank" rel="noopener">お店の情報（ぐるなび）</a><a href="https://www.google.com/maps/search/?api=1&query=%E7%9B%B8%E6%92%B2%E8%8C%B6%E5%B1%8B%20%E5%AF%BA%E5%B0%BE%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E7%9B%B8%E6%92%B2%E8%8C%B6%E5%B1%8B%20%E5%AF%BA%E5%B0%BE%20%E4%B8%A1%E5%9B%BD&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>ちゃんこ友路</h3><p>1969年（昭和44年）創業。ゴマみそ味とポン酢味の2種類のちゃんこ鍋のほか、一品料理も多いお店です。</p><p class="spot__info"><b>住所</b>：墨田区両国3-24-4</p><p class="spot__links"><a href="https://www.tomoji.co.jp/" target="_blank" rel="noopener">公式サイト</a><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%8F%8B%E8%B7%AF%20%E4%B8%A1%E5%9B%BD" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E5%8F%8B%E8%B7%AF%20%E4%B8%A1%E5%9B%BD&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">ちゃんこ</span><h3>安美 両国総本店</h3><p>相撲部屋直伝の、あっさりしたしょうゆ味に、ふわふわのつみれを入れた「安美ちゃんこ」が定番です。</p><p class="spot__info"><b>住所</b>：墨田区両国3-26-6</p><p class="spot__links"><a href="https://r.gnavi.co.jp/g420328/" target="_blank" rel="noopener">お店の情報（ぐるなび）</a><a href="https://www.google.com/maps/search/?api=1&query=%E5%AE%89%E7%BE%8E%20%E4%B8%A1%E5%9B%BD%E7%B7%8F%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E5%AE%89%E7%BE%8E%20%E4%B8%A1%E5%9B%BD%E7%B7%8F%E6%9C%AC%E5%BA%97&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
+<div class="spot"><span class="spot__cat">ちゃんこ・土俵あり</span><h3>両国八百八町 花の舞 江戸東京博物館前店</h3><p>店内に本格的な土俵と升席があるお店。土俵を見ながら、気軽にちゃんこ鍋を楽しめます。</p><p class="spot__info"><b>住所</b>：墨田区亀沢1-1-15</p><p class="spot__links"><a href="https://r.gnavi.co.jp/g863263/" target="_blank" rel="noopener">お店の情報（ぐるなび）</a><a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%A1%E5%9B%BD%E5%85%AB%E7%99%BE%E5%85%AB%E7%94%BA%20%E8%8A%B1%E3%81%AE%E8%88%9E%20%E6%B1%9F%E6%88%B8%E6%9D%B1%E4%BA%AC%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%89%8D%E5%BA%97" target="_blank" rel="noopener">地図で見る</a><a href="https://www.google.com/maps/dir/?api=1&origin=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&destination=%E4%B8%A1%E5%9B%BD%E5%85%AB%E7%99%BE%E5%85%AB%E7%94%BA%20%E8%8A%B1%E3%81%AE%E8%88%9E%20%E6%B1%9F%E6%88%B8%E6%9D%B1%E4%BA%AC%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%89%8D%E5%BA%97&travelmode=walking" target="_blank" rel="noopener">国技館から歩く道順</a></p></div>
 <p style="font-size:13.5px;color:var(--ink-2)">※お店や施設の情報は、下の情報源で確認できた範囲で書いています。営業時間・定休日・料金は変わることがあるので、出かける前に各公式サイトや地図アプリで最新の情報を確かめてください。このページに広告やお店からの依頼による掲載はありません。</p>
 
-<h2 id="how">お店選びのコツは？</h2>
-<ul>
-<li><b>まずはお昼がおすすめ</b>：お昼の定食を出しているお店なら、夜より手ごろにちゃんこを味わえます。</li>
-<li><b>場所中は予約を考える</b>：本場所の期間中は、観戦の前後でお店が混み合います。予約できるかどうか、公式サイトや予約サイトで確かめておきましょう。</li>
-<li><b>味で選ぶ</b>：同じちゃんこでも、相撲部屋ごとに味がちがいます。しょうゆ、みそ、塩、ゴマみそ……食べくらべるのも両国ならではの楽しみです。</li>
-<li><b>土俵のあるお店も</b>：店内に土俵があるお店や、両国駅西口すぐの「-両国- 江戸NOREN」（原寸大の土俵がある飲食店街）なら、相撲の雰囲気も一緒に楽しめます。</li>
-</ul>
+<h2 id="how">4. お店選びのコツは？</h2>
+<h3>まずはお昼がおすすめ</h3>
+<p>お昼の定食を出しているお店なら、夜より手ごろにちゃんこを味わえます。</p>
+<h3>場所中は予約を考える</h3>
+<p>本場所の期間中は、観戦の前後でお店が混み合います。予約できるかどうか、公式サイトや予約サイトで確かめておきましょう。</p>
+<h3>味で選ぶ</h3>
+<p>同じちゃんこでも、相撲部屋ごとに味がちがいます。しょうゆ、みそ、塩、ゴマみそ……食べくらべるのも両国ならではの楽しみです。</p>
+<h3>土俵のあるお店も</h3>
+<p>店内に土俵があるお店や、両国駅西口すぐの「-両国- 江戸NOREN」（原寸大の土俵がある飲食店街）なら、相撲の雰囲気も一緒に楽しめます。</p>
+
 
 <h2 id="faq">よくある質問</h2>
 <dl class="faq"><dt>ちゃんこ鍋とふつうの鍋はちがうの？</dt><dd>「ちゃんこ」は力士の食事全般のことで、その代表がちゃんこ鍋です。肉や魚、野菜をたっぷり入れるのが特徴で、味つけは相撲部屋やお店ごとにいろいろあります。</dd><dt>国技館の中でちゃんこは食べられる？</dt><dd>本場所の期間中は、館内で国技館特製のちゃんこを食べられることが、日本相撲協会の観戦ガイドブックで紹介されています。売り場や内容は当日の館内マップで確かめてください。</dd><dt>両国でちゃんこを食べるなら予約は必要？</dt><dd>本場所の期間中は混み合うので、行きたいお店が決まっていれば、予約できるか確かめておくと安心です。</dd></dl>
@@ -215,18 +255,22 @@ img{max-width:100%;display:block}
 <div class="related"><b>「両国で相撲を楽しむ」シリーズ</b><ul>
 <li><a href="/guide/ryogoku">両国で相撲を楽しむ一日（まとめ・モデルコース）</a></li>
 <li><a href="/guide/ryogoku-chanko">ちゃんこって何？　両国のちゃんこと国技館グルメ</a></li>
+<li><a href="/guide/ryogoku-walk">国技館から歩いて行けるお店・お土産・名所</a></li>
+<li><a href="/guide/chanko-kaerimichi">観戦の帰りに寄りたい、ちゃんこのお店（両国の外）</a></li>
+<li><a href="/guide/moto-rikishi-mise">元力士のお店をたずねる</a></li>
 <li><a href="/guide/ryogoku-omiyage">両国の相撲みやげ・グッズ</a></li>
 <li><a href="/guide/ryogoku-meisho">観戦の前後に寄りたい、相撲ゆかりの名所</a></li>
 <li><a href="/guide/kokugikan">両国国技館への行き方と、服装・持ち物のきほん</a></li>
+<li><a href="/guide/kokugikan-parking">国技館に車で行くなら？　駐車場の探し方</a></li>
 </ul></div>
 
-<div class="src" style="overflow-wrap:anywhere"><b>情報源（2026年12月25日確認）</b><ul><li>墨田区「両国まちあるき瓦版 其の肆」（2025年8月。両国のちゃんこ店の紹介） <a href="https://www.city.sumida.lg.jp/bunka_kanko/annnai/kankou/ryougoku_machiaruki.files/kawaraban_4.pdf" target="_blank" rel="noopener">https://www.city.sumida.lg.jp/bunka_kanko/annnai/kankou/ryougoku_machiaruki.files/kawaraban_4.pdf</a></li><li>日本相撲協会「東京場所 観戦ガイドブック」（館内のちゃんこ・売店・博物館・再入場） <a href="https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf" target="_blank" rel="noopener">https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf</a></li><li>現代ビジネス「名物『国技館やきとり』は意外な場所で作られていた」 <a href="https://gendai.media/articles/-/54150" target="_blank" rel="noopener">https://gendai.media/articles/-/54150</a></li><li>GO TOKYO「両国の街歩き」（-両国- 江戸NORENの土俵など） <a href="https://www.gotokyo.org/jp/story/walks-and-tours/ryogoku/index.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/story/walks-and-tours/ryogoku/index.html</a></li></ul></div>
-
+<div class="src" style="overflow-wrap:anywhere"><b>情報源（2026年12月25日確認）</b><ul><li>墨田区「両国まちあるき瓦版 其の肆」（2025年8月。両国のちゃんこ店の紹介） <a href="https://www.city.sumida.lg.jp/bunka_kanko/annnai/kankou/ryougoku_machiaruki.files/kawaraban_4.pdf" target="_blank" rel="noopener">https://www.city.sumida.lg.jp/bunka_kanko/annnai/kankou/ryougoku_machiaruki.files/kawaraban_4.pdf</a></li><li>両国協力会「両国にぎわいMAP」（2024年12月） <a href="https://visit-sumida.jp/ryogokunigiwaimap2025" target="_blank" rel="noopener">https://visit-sumida.jp/ryogokunigiwaimap2025</a></li><li>日本相撲協会「東京場所 観戦ガイドブック」（館内のちゃんこ・売店・博物館・再入場） <a href="https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf" target="_blank" rel="noopener">https://www.sumo.or.jp/pdf/honbasho/kansen/tokyo/guidebook.pdf</a></li><li>現代ビジネス「名物『国技館やきとり』は意外な場所で作られていた」 <a href="https://gendai.media/articles/-/54150" target="_blank" rel="noopener">https://gendai.media/articles/-/54150</a></li><li>GO TOKYO「両国の街歩き」（-両国- 江戸NORENの土俵など） <a href="https://www.gotokyo.org/jp/story/walks-and-tours/ryogoku/index.html" target="_blank" rel="noopener">https://www.gotokyo.org/jp/story/walks-and-tours/ryogoku/index.html</a></li></ul></div>
+<div class="byline"><b>この記事を書いた人</b>大相撲を楽しもう 編集部。大相撲をはじめて見る人のために、番付や観戦のしかたをやさしく解説しています。番付・日程・成績は日本相撲協会の公式情報で確かめてから書いています。</div>
 </article>
 </main>
 
 <footer class="foot"><div class="foot__in">
-  <a href="/">ホーム</a><a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a><a href="https://x.com/sumodo_jp" target="_blank" rel="noopener me">X（@sumodo_jp）</a>
+  <a href="/">ホーム</a><a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a><a href="/#reads">読みもの</a><a href="https://x.com/sumodo_jp" target="_blank" rel="noopener me">X（@sumodo_jp）</a>
   <small>© 2026 大相撲を楽しもう</small>
 </div></footer>
 </body>

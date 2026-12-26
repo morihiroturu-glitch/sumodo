@@ -797,6 +797,38 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 @media (max-width:640px){
   .seats div{ grid-template-columns:1fr; gap:4px; }
 }
+
+
+/* 観戦ガイドは生成りの紙の色（2026-12-26 人間の承認：案B） */
+.guide{ background:#F3EEE3; color:#211D17; border-top-color:rgba(40,30,20,.08); --rule:rgba(40,30,20,.16); --rule-soft:rgba(40,30,20,.09); }
+.guide .sec-head h2, .guide .timeline time, .guide .seats dt, .guide .manners b{ color:#211D17; }
+.guide .sec-head__note, .guide h3 span, .guide .timeline time small, .guide .seats dt small{ color:#5C5547; }
+.guide h3, .guide .timeline b, .guide .guide__home b{ color:#8A5419; }
+.guide .timeline .is-peak b{ color:#8A3E10; }
+.guide .timeline .is-peak time{ color:#211D17; }
+.guide__lede{ color:#3A342A; }
+.guide .timeline p, .guide .seats dd, .guide .guide__ticket, .guide .manners li, .guide .guide__home{ color:#3A342A; }
+.guide__note{ color:#6B6355; }
+.guide .guide__ticket a{ color:#8A5419; }
+
+/* ============================================================
+   読みもの（記事一覧）
+   ============================================================ */
+.reads{ background:var(--kinari); color:#1D1A15; border-top:1px solid rgba(40,30,20,.12); padding:clamp(56px,6.6vw,96px) 0 clamp(60px,7vw,100px); }
+.reads__inner{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gut); }
+.reads .sec-head{ align-items:baseline; flex-wrap:wrap; }
+.reads .sec-head__note{ color:#5E5648; }
+.reads__lede{ margin:0 0 clamp(26px,3vw,40px); max-width:60ch; font-size:14.5px; line-height:2.05; color:#3B352C; }
+.reads__group{ margin:0 0 clamp(28px,3.2vw,40px); }
+.reads__group h3{ margin:0 0 12px; font-family:var(--mincho); font-weight:700; font-size:clamp(16px,1.6vw,18px); letter-spacing:.08em; color:#1D1A15; padding-left:12px; border-left:3px solid var(--kin); }
+.reads__list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.reads__list a{ display:block; height:100%; padding:16px 18px; background:#FFFDF8; border:1px solid rgba(60,48,28,.16); border-radius:3px; color:#1D1A15; text-decoration:none; transition:border-color .2s, transform .2s; }
+.reads__list a:hover, .reads__list a:focus-visible{ border-color:var(--kin); transform:translateY(-2px); }
+.reads__list b{ display:block; font-family:var(--mincho); font-weight:700; font-size:15.5px; line-height:1.6; letter-spacing:.03em; }
+.reads__list span{ display:block; margin-top:6px; font-size:12.5px; line-height:1.8; color:#5E5648; }
+.reads__list .new{ display:inline-block; margin-left:6px; padding:0 6px; font-size:10.5px; line-height:1.7; letter-spacing:.08em; color:#fff; background:var(--hi); border-radius:2px; vertical-align:2px; font-family:var(--gothic); font-weight:500; font-style:normal; }
+@media (max-width:980px){ .reads__list{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:640px){ .reads__list{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -873,6 +905,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
     <a href="/rikishi">番付・力士</a>
     <a href="#mikoro">今場所の見どころ</a>
     <a href="#guide">観戦ガイド</a>
+    <a href="#reads">読みもの</a>
   </nav>
 
   <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
@@ -887,6 +920,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   <a href="/rikishi">番付・力士</a>
   <a href="#mikoro">今場所の見どころ</a>
   <a href="#guide">観戦ガイド</a>
+  <a href="#reads">読みもの</a>
 </nav>
 
 <main>
@@ -1225,7 +1259,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
               <dd>土俵全体を見わたせる席。手ごろな価格のものが多く、はじめての観戦にも向いています。</dd>
             </div>
           </dl>
-          <p class="guide__ticket"><b>行き方・服装・持ち物は</b><a href="/guide/kokugikan">「両国国技館への行き方と、服装・持ち物のきほん」</a>にまとめました。観戦の前後に寄りたいちゃんこのお店やお土産、相撲ゆかりの名所は<a href="/guide/ryogoku">「両国で相撲を楽しむ一日」</a>で紹介しています。</p>
+          <p class="guide__ticket"><b>行き方・服装・持ち物は</b><a href="/guide/kokugikan">「両国国技館への行き方と、服装・持ち物のきほん」</a>にまとめました。観戦の前後に寄りたいちゃんこのお店やお土産、相撲ゆかりの名所は<a href="/guide/ryogoku">「両国で相撲を楽しむ一日」</a>で紹介しています。ほかの記事は<a href="#reads">「読みもの」</a>からどうぞ。</p>
           <p class="guide__ticket">チケットは、<a href="https://www.sumo.or.jp/" target="_blank" rel="noopener">日本相撲協会公式サイト</a>の案内から購入できます。発売日は場所ごとに発表され、週末や千秋楽は早く売り切れることがあります。</p>
         </div>
 
@@ -1240,6 +1274,22 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
           <p class="guide__home"><b>会場に行けない日は</b>テレビやネットの中継でも楽しめます。NHKでは夕方を中心に幕内の取組を中継しています。放送・配信の予定は、各局・各サービスでご確認ください。</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="reads" id="reads" aria-labelledby="reads-title">
+    <div class="reads__inner">
+      <div class="sec-head">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/>
+          <circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/>
+          <g transform="translate(8 8)" color="#EDE6D8"><use href="#i-banzuke" width="24" height="24"/></g>
+        </svg>
+        <h2 id="reads-title">読みもの</h2>
+        <p class="sec-head__note">知りたいことから、記事をえらぶ</p>
+      </div>
+      <p class="reads__lede">番付の見方から、国技館への行き方、観戦の前後に寄りたい両国のお店まで。はじめての方の「これってどうなの？」に、1つずつ答える記事をまとめました。</p>
+      <div class="reads__group"><h3>今場所のこと</h3><ul class="reads__list"><li><a href="/news/2027-01-banzuke"><b>初場所の番付をやさしく解説</b><span>番付発表のポイントと、注目の力士</span></a></li><li><a href="/guide/juryo-makushita"><b>十両と幕下は何が違う？</b><span>関取になると変わること</span></a></li><li><a href="/rikishi"><b>幕内力士を探す</b><span>しこ名・部屋・出身地から検索</span></a></li></ul></div><div class="reads__group"><h3>観戦の準備</h3><ul class="reads__list"><li><a href="/guide/kokugikan"><b>国技館への行き方と、服装・持ち物</b><span>最寄り駅、再入場のルール、館内の楽しみ</span></a></li><li><a href="/guide/kokugikan-parking"><b>国技館に車で行くなら？　駐車場の探し方<i class="new">NEW</i></b><span>予約のコツ、車の大きさ、建物の大きな駐車場</span></a></li><li><a href="/guide/ryogoku-walk"><b>国技館から歩いて行けるお店・お土産・名所<i class="new">NEW</i></b><span>近い順に、道順リンクつき</span></a></li></ul></div><div class="reads__group"><h3>両国と相撲めし</h3><ul class="reads__list"><li><a href="/guide/ryogoku"><b>両国で相撲を楽しむ一日</b><span>モデルコースと、シリーズのまとめ</span></a></li><li><a href="/guide/ryogoku-chanko"><b>ちゃんこって何？　両国のちゃんこと国技館グルメ</b><span>国技館の名物と、両国のちゃんこ店</span></a></li><li><a href="/guide/chanko-kaerimichi"><b>観戦の帰りに寄りたい、ちゃんこのお店<i class="new">NEW</i></b><span>錦糸町・上野・浅草・銀座など</span></a></li><li><a href="/guide/moto-rikishi-mise"><b>元力士のお店をたずねる<i class="new">NEW</i></b><span>部屋の味を受けつぐ、両国と東京のお店</span></a></li><li><a href="/guide/ryogoku-omiyage"><b>両国の相撲みやげ・グッズ</b><span>国技館の売店と街のお店</span></a></li><li><a href="/guide/ryogoku-meisho"><b>相撲ゆかりの名所</b><span>相撲博物館・回向院・野見宿禰神社</span></a></li></ul></div>
     </div>
   </section>
 

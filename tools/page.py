@@ -132,6 +132,43 @@ img{max-width:100%;display:block}
 .flow li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .flow li b{font-family:var(--mincho)}
 
+/* ===== ブログ型の見た目（飾りを減らし、線と帯で区切る） ===== */
+.art__kicker{display:inline-block;margin:0 0 10px;padding:1px 10px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--ink-2);background:#E7DEC9;border-radius:1px}
+.art__meta{margin:0 0 26px;font-size:12px;letter-spacing:.06em}
+.art__lead{padding:0;background:none;border:0;font-size:16px}
+.toc{padding:16px 0 12px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc b{font-size:14px}
+.toc ol{list-style:none;padding:0;font-size:14.5px;line-height:2.1;counter-reset:t}
+.toc li::before{counter-increment:t;content:counter(t) ". ";color:#8A5A1C}
+.toc li:has(a[href="#faq"])::before{content:none}
+.art h2{position:relative;margin:56px 0 18px;padding:13px 14px 13px 24px;border:1px solid rgba(192,139,62,.55);background:#FBF7EE;font-size:clamp(19px,2.4vw,23px)}
+.art h2::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;background:var(--kin)}
+.art h3{position:relative;margin:30px 0 12px;padding:0 0 6px 16px;border-bottom:1px solid var(--line);font-size:17.5px}
+.art h3::before{content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;background:linear-gradient(var(--kin-lt) 50%,var(--hi) 50%)}
+.term{background:none;border-left:3px solid var(--suna);padding:4px 0 4px 14px;border-radius:0}
+.term dt{color:var(--ink)}
+.term dt::before{content:"用語";color:#6B4A18;background:none;border:1px solid #C9A57A;padding:0 6px}
+.spot{padding:16px 18px 12px;background:#FFFDF8;border:1px solid rgba(60,48,28,.14);border-radius:3px;margin:0 0 16px}
+.spot h3{margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.spot__cat{display:none}
+.spot__info{margin:0 0 4px}
+.spot__links{gap:0;font-size:13px}
+.spot__links a::after{content:none}
+.spot__links a+a::before{content:"｜";margin:0 8px;color:#9C9282;display:inline-block}
+.cards{gap:0;margin:0 0 24px;border-top:1px solid var(--line)}
+@media (min-width:640px){.cards{grid-template-columns:1fr}}
+.cards a{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.cards a b{color:#8A5A1C;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.cards a span{color:var(--ink-2)}
+.flow{border-left:0}
+.flow li{padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:none}
+.related{background:#FBF7EE;color:var(--ink);border-top:2px solid var(--kin);padding:18px 20px}
+.related b{color:var(--ink)}
+.related a{color:#8A5A1C}
+.byline{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.9}
+.byline b{display:block;font-family:var(--mincho);font-size:14.5px;margin-bottom:4px}
+
 /* フッター */
 .foot{background:var(--sumi);color:var(--kinari-dim);font-size:12px}
 .foot__in{max-width:1240px;margin:0 auto;padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -141,7 +178,7 @@ img{max-width:100%;display:block}
 
 MARK = """<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0C121A" stroke="#C08B3E" stroke-width="1"/><circle cx="20" cy="20" r="15.6" fill="none" stroke="#C08B3E" stroke-width=".6" opacity=".5"/><g transform="translate(6.6 6) scale(1.12)"><path d="M12 2.6c3.5 0 6.1 2.3 6.1 5.3S15.5 13.4 12 13.4 5.9 11 5.9 7.9 8.5 2.6 12 2.6Z" fill="#EDE6D8"/><path d="M12 5.4l.8 1.9 2 .2-1.5 1.4.4 2-1.7-1-1.7 1 .4-2L9.2 7.5l2-.2.8-1.9Z" fill="#0C121A"/><path d="M12 13.4v7.4" stroke="#EDE6D8" stroke-width="1.5" stroke-linecap="round"/></g></svg>"""
 
-NAV = """<a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a>"""
+NAV = """<a href="/#basics">相撲の基礎知識</a><a href="/rikishi">番付・力士</a><a href="/#mikoro">今場所の見どころ</a><a href="/#guide">観戦ガイド</a><a href="/#reads">読みもの</a>"""
 
 
 NAV_EN = """<a href="/en/">Home</a><a href="/en/guide/kokugikan">Watching sumo at Kokugikan</a><a href="/en/guide/ryogoku">A day in Ryogoku</a><a href="/">日本語</a>"""
@@ -178,6 +215,23 @@ def page(*, path, title, description, kicker, h1, published, modified, crumbs, b
         faq_html = f'<h2 id="faq">{t["faq"]}</h2>\n<dl class="faq">' + "".join(
             f"<dt>{q}</dt><dd>{a}</dd>" for q, a in faq) + "</dl>"
         body = body.replace("<!--FAQ-->", faq_html)
+    import re as _re
+    _n = [0]
+    def _num(m):
+        if m.group(1) == "faq":
+            return m.group(0)
+        _n[0] += 1
+        return f'<h2 id="{m.group(1)}">{_n[0]}. '
+    body = _re.sub(r'<h2 id="([^"]+)">', _num, body)
+    def _ul(m):
+        items = _re.findall(r'<li>(.*?)</li>', m.group(1), _re.S)
+        pairs = [_re.match(r'<b>(.+?)</b>(?:：|: )(.*)$', it, _re.S) for it in items]
+        if len(items) < 2 or not all(pairs):
+            return m.group(0)
+        return "".join(f'<h3>{x.group(1)}</h3>\n<p>{x.group(2)}</p>\n' for x in pairs)
+    body = _re.sub(r'<ul>\s*((?:<li>.*?</li>\s*)+)</ul>', _ul, body, flags=_re.S)
+    if lang == "ja":
+        body += '<div class="byline"><b>この記事を書いた人</b>大相撲を楽しもう 編集部。大相撲をはじめて見る人のために、番付や観戦のしかたをやさしく解説しています。番付・日程・成績は日本相撲協会の公式情報で確かめてから書いています。</div>'
     crumb_html = f'<li><a href="{t["homep"]}">{t["home"]}</a></li>' + "".join(
         f'<li><a href="{p}">{n}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{n}</li>'
         for i, (n, p) in enumerate(crumbs))

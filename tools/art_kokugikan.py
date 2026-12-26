@@ -79,6 +79,7 @@ BODY = """
 <div class="related"><b>あわせて読みたい</b><ul>
 <li><a href="/#guide">はじめて国技館へ行く方へ（一日の流れ・席の種類・マナー）</a></li>
 <li><a href="/guide/ryogoku">両国で相撲を楽しむ一日（ちゃんこ・お土産・名所）</a></li>
+<li><a href="/guide/kokugikan-parking">国技館に車で行くなら？　駐車場の探し方</a></li>
 <li><a href="/news/2027-01-banzuke">初場所の番付をやさしく解説</a></li>
 <li><a href="/guide/juryo-makushita">十両と幕下は何が違う？　関取になると変わること</a></li>
 <li><a href="/rikishi">幕内力士を探す</a></li>
