@@ -202,6 +202,13 @@ IMAGES = {
     "/guide/ryogoku": ("dohyo.jpg", "照明の当たる土俵と、円を描く俵"),
     "/en/guide/kokugikan": ("kokugikan.jpg", "Ryogoku Kokugikan before the bouts: the ring, the hanging roof and the box seats"),
     "/en/guide/ryogoku": ("dohyo.jpg", "A spotlit sumo ring and its circle of straw bales"),
+    "/guide/ryogoku-chanko": ("chanko.jpg", "湯気の立つ土鍋のちゃんこ鍋。鶏肉、つくね、白菜、しいたけ、ねぎ、豆腐"),
+    "/guide/chanko-kaerimichi": ("chanko.jpg", "湯気の立つ土鍋のちゃんこ鍋。鶏肉、つくね、白菜、しいたけ、ねぎ、豆腐"),
+    "/guide/ryogoku-omiyage": ("omiyage.jpg", "古い木の台に並べた、手ぬぐい・小さな土鍋・和紙で包んだ箱・木の小物"),
+    "/guide/ryogoku-walk": ("shitamachi.jpg", "夕方の下町の路地。木造の家並みの先に、大きな屋根の建物が見える"),
+    "/guide/ryogoku-meisho": ("shitamachi.jpg", "夕方の下町の路地。木造の家並みの先に、大きな屋根の建物が見える"),
+    "/guide/moto-rikishi-mise": ("noren.jpg", "夜の和食店の入口。紺の暖簾と、明かりのもれる格子戸、俵の飾り"),
+    "/guide/kokugikan-parking": ("parking-night.jpg", "夜の小さな駐車場に止まった一台の車と、奥にライトアップされた大きな屋根"),
 }
 
 
