@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from page import page
 
-CHECKED = "2026年12月26日確認"
+CHECKED = "2026年12月26日確認。新川さくら館は2027年1月2日に再確認"
 DATE = "2026-12-26"
 
 
@@ -37,18 +37,17 @@ BODY = f"""
 <div style="overflow-x:auto"><table class="quick" style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6">
 <thead><tr><th style="text-align:left;border-bottom:2px solid var(--kin);padding:6px 8px;white-space:nowrap">日にち</th><th style="text-align:left;border-bottom:2px solid var(--kin);padding:6px 8px">イベント（場所）</th><th style="text-align:left;border-bottom:2px solid var(--kin);padding:6px 8px;white-space:nowrap">料金</th></tr></thead>
 <tbody>
-<tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/1〜3</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">お相撲さんと力比べ（東京スカイツリー・墨田区）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">天望デッキの入場券は公式で確認</td></tr>
-<tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/2</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">お相撲さんがやって来る！（東京ドームシティ・文京区）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">観覧無料</td></tr>
-<tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/2</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">力士来館・相撲体験会（湘南モールフィル・藤沢市）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">体験会は無料（小学生まで）</td></tr>
+<tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/1〜3</b><br><small><span class="ended" data-end="2027-01-03" hidden>終了</span></small></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">お相撲さんと力比べ（東京スカイツリー・墨田区）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">天望デッキの入場券は公式で確認</td></tr>
+<tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/2</b><br><small><span class="ended" data-end="2027-01-02" hidden>終了</span></small></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">お相撲さんがやって来る！（東京ドームシティ・文京区）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">観覧無料</td></tr>
+<tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/2</b><br><small><span class="ended" data-end="2027-01-02" hidden>終了</span></small></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">力士来館・相撲体験会（湘南モールフィル・藤沢市）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">体験会は無料（小学生まで）</td></tr>
 <tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/9</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">南部市場場所・元力士（ブランチ横浜南部市場・横浜市）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">条件あり</td></tr>
 <tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/30</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">遠藤引退北陣襲名披露大相撲（両国国技館）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">チケット制</td></tr>
 <tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/31</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">千代丸引退断髪式（両国国技館）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">チケット制</td></tr>
 <tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>1/31</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">開運！お相撲さんと遊ぼう（新川さくら館・江戸川区）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">観覧無料／体験は200円・予約制</td></tr>
 <tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>2/6</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">NHK福祉大相撲（両国国技館）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">チケット制</td></tr>
 <tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>2/7</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">日本大相撲トーナメント（両国国技館）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">チケット制</td></tr>
-<tr><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top"><b>4月</b></td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">春巡業（東京・千葉・埼玉・神奈川の各地）</td><td style="border-bottom:1px solid rgba(60,48,28,.15);padding:7px 8px;vertical-align:top">チケット制</td></tr>
 </tbody></table></div>
-<p style="font-size:13.5px;color:var(--ink-2)">くわしい時間や参加の条件は、下のそれぞれの説明と公式の案内で確かめてください。</p>
+<p style="font-size:13.5px;color:var(--ink-2)">くわしい時間や参加の条件は、下のそれぞれの説明と公式の案内で確かめてください。日付が過ぎたイベントには「終了」と表示しています。4月の春巡業（東京・千葉・埼玉・神奈川の各地、チケット制）は、<a href="#later">「その先、力士と触れ合える機会は？」</a>で紹介しています。</p>
 
 <h2 id="how">力士には、どんなところで会えるの？</h2>
 <p>本場所のほかにも、力士が人前に出る機会はいろいろあります。お正月には、観光施設や百貨店、ショッピングセンターのイベントに、近くの相撲部屋の力士が招かれることがよくあります。力比べや写真撮影、餅つきなど、子どもから大人まで楽しめる内容が多いんです。</p>
@@ -61,15 +60,15 @@ BODY = f"""
 <b>初切（しょっきり）</b>…禁じ手などを面白おかしく見せる、笑いの出し物です。</div>
 
 <h2 id="jan">お正月・1月に力士に会えるイベントは？</h2>
-{ev("1月1日〜3日", "東京スカイツリー「お相撲さんと力比べ」", "墨田区の木瀬部屋の力士",
+{ev("1月1日〜3日<span class='ended' data-end='2027-01-03' hidden>（終了）</span>", "東京スカイツリー「お相撲さんと力比べ」", "墨田区の木瀬部屋の力士",
     "お正月のイベントとして、地元・墨田区の木瀬部屋の力士と力比べをして、一緒に写真を撮れます。両国の国技館からも近い、墨田区らしいイベントです。",
     "<b>時間</b>：1月1日は9:00／11:00／13:00／14:30、1月2日・3日は9:30／11:00／13:00／14:00／15:00（各回約15分）<br><b>場所</b>：東京スカイツリー 天望デッキ フロア350<br><b>参加方法</b>：定員になりしだい、開始時間より前に受付が終わることがあります。天望デッキで行われるので、入場券や参加の条件は公式ページで確かめてください",
     "https://www.tokyo-skytree.jp/event/newyear2027/", "公式の案内（東京スカイツリー）")}
-{ev("1月2日（土）", "東京ドームシティ「お相撲さんがやって来る！」", "文京区ゆかりの伊勢ノ海部屋の現役力士",
+{ev("1月2日（土）<span class='ended' data-end='2027-01-02' hidden>（終了）</span>", "東京ドームシティ「お相撲さんがやって来る！」", "文京区ゆかりの伊勢ノ海部屋の現役力士",
     "力士どうしの真剣勝負を目の前で見られるステージイベントです。みんなで相撲健康体操を体験したり、力士に勝負を挑める「挑戦タイム」もあります。",
     "<b>時間</b>：1回目 11:00〜12:00、2回目 14:00〜15:00<br><b>場所</b>：東京ドームシティ ラクーアガーデンステージ<br><b>料金</b>：観覧無料",
     "https://www.tokyo-dome.co.jp/newyear/event", "公式の案内（東京ドームシティ）")}
-{ev("1月2日（土）", "湘南モールフィル「力士来館 湘南モールフィル場所」", "力士（部屋・お名前は案内にありません）",
+{ev("1月2日（土）<span class='ended' data-end='2027-01-02' hidden>（終了）</span>", "湘南モールフィル「力士来館 湘南モールフィル場所」", "力士（部屋・お名前は案内にありません）",
     "力士が館内を練り歩き、子ども向けの相撲体験会も開かれます。",
     "<b>練り歩き</b>：11:00／15:00（各回約60分、館内各所）<br><b>相撲体験会</b>：13:00〜14:30、2階 モンサック前。対象は小学生まで、参加無料、先着75組（1組2名まで）。整理券は会場で10:30から配布<br><b>場所</b>：湘南モールフィル（神奈川県藤沢市）",
     "https://www.shonan-fill.com/event/", "公式の案内（湘南モールフィル）")}
@@ -149,6 +148,7 @@ BODY = f"""
 <li>ぴあ「令和九年 春巡業大相撲 千葉場所」プレスリリース <a href="https://www.zaikei.co.jp/releases/3687550/" target="_blank" rel="noopener">https://www.zaikei.co.jp/releases/3687550/</a></li>
 <li>e+「日本大相撲トーナメント第五十一回大会」 <a href="https://eplus.jp/grandsumo/" target="_blank" rel="noopener">https://eplus.jp/grandsumo/</a></li>
 </ul></div>
+<script>(function(){{var n=Date.now();document.querySelectorAll(".ended[data-end]").forEach(function(e){{if(n>Date.parse(e.getAttribute("data-end")+"T23:59:59+09:00"))e.hidden=false;}});}})();</script>
 """
 FAQ = [
     ("子どもも参加できる？", "参加できるイベントがあります。湘南モールフィル（1月2日）の相撲体験会は小学生までが対象で無料、新川さくら館（1月31日）のちびっこ相撲体験は4歳〜小学6年生が対象で、事前予約制です。"),
@@ -164,7 +164,7 @@ html = page(path=path,
             title="力士に会えるイベント2027｜お正月・1月の相撲イベント一覧【首都圏・日程と参加方法】",
             description="2027年1月から2月はじめに、首都圏で力士に会えるイベントをまとめました。スカイツリーや東京ドームシティのお正月イベント、江戸川区の相撲体験、遠藤の引退相撲、NHK福祉大相撲など。日時・場所・参加方法と公式の案内つき。",
             kicker="イベント情報｜2027年1月", h1="力士に会える！ お正月・1月の相撲イベントまとめ 2027（首都圏）",
-            published=DATE, modified=DATE,
+            published=DATE, modified="2027-01-02",
             crumbs=[("ニュース", "/#reads"), ("力士に会えるイベント", path)], body=BODY, faq=FAQ)
 fn = os.path.join(sys.argv[1], path.lstrip("/") + ".html")
 open(fn, "w", encoding="utf-8").write(html)

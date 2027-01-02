@@ -712,6 +712,20 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   margin:clamp(20px,2.4vw,30px) 0 0; font-size:11.5px; line-height:1.9; color:#7A7263;
 }
 .spotlight a{ color:var(--kin-lt); text-decoration:underline; text-underline-offset:3px; }
+/* 見どころの用語ミニ解説 */
+.mikoro-terms{
+  margin:clamp(18px,2.2vw,26px) 0 0; padding:14px 18px 12px;
+  border-left:3px solid var(--suna); background:rgba(255,253,247,.72);
+  font-size:13px; line-height:1.9; color:#332E25;
+}
+.mikoro-terms > b{ display:block; margin-bottom:4px; font-family:var(--mincho); font-weight:700; letter-spacing:.06em; color:#6B4A18; }
+.mikoro-terms dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 12px; }
+.mikoro-terms dt{ font-weight:700; white-space:nowrap; }
+.mikoro-terms dd{ margin:0; }
+@media (max-width:640px){
+  .mikoro-terms dl{ grid-template-columns:1fr; gap:0; }
+  .mikoro-terms dd{ margin-bottom:6px; }
+}
 .basho-sec__alert{
   margin:0 0 clamp(20px,2.4vw,28px); max-width:64ch;
   padding:12px 16px; border-left:3px solid var(--hi);
@@ -1038,7 +1052,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
             </p>
             <dl>
               <dt>幕内</dt><dd>横綱・大関・関脇・小結・前頭。取組の中心となる最上位</dd>
-              <dt>十両</dt><dd>ここから「関取」。給金が支給され、付け人がつきます</dd>
+              <dt>十両</dt><dd>ここから「関取」。毎月の給料が出て、付け人がつきます</dd>
               <dt>幕下</dt><dd>関取を目指す力士たちの登竜門</dd>
             </dl>
           </div>
@@ -1221,6 +1235,18 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
             <li><b>検索</b><span><a href="/rikishi">幕内力士42人を探す</a></span></li>
           </ul>
         </div>
+      </div>
+
+      <div class="mikoro-terms" role="note" aria-label="ことばのミニ解説">
+        <b>ことばのミニ解説</b>
+        <dl>
+          <dt>カド番（かどばん）</dt><dd>大関が負け越した次の場所。ここでも負け越すと、大関から関脇に下がります。</dd>
+          <dt>新入幕・再入幕</dt><dd>はじめて幕内（番付のいちばん上のグループ）に上がるのが新入幕。一度落ちた力士が戻ってくるのが再入幕です。</dd>
+          <dt>三役（さんやく）</dt><dd>大関・関脇・小結のこと。「三役復帰」は、この地位に戻ってきたという意味です。</dd>
+          <dt>〇場所ぶり</dt><dd>本場所は年6回（2か月に1回）。32場所ぶりは、およそ5年4か月ぶりです。</dd>
+          <dt>前頭17枚目</dt><dd>前頭（まえがしら）は幕内で三役より下の地位。数字が大きいほど下で、17枚目は幕内のいちばん下です。</dd>
+          <dt>新十両・再十両</dt><dd>はじめて十両に上がるのが新十両、戻ってくるのが再十両。十両からは「関取」と呼ばれます。</dd>
+        </dl>
       </div>
 
       <p class="basho-sec__note">番付は令和九年一月場所（2026年12月21日発表）にもとづく、場所前の情報です。最新の番付・成績は日本相撲協会公式サイトでご確認ください。</p>
